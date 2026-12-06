@@ -70,6 +70,7 @@
     }
     function isOpen() {
       if (afterHoursOverride === true) return false;
+      if (afterHoursOverride === false) return true;
       return isOpenAt(nowFn());
     }
     function findService(text) {
@@ -260,7 +261,7 @@
       respond: respond,
       lastBooking: function () { return lastBooking; },
       lastMessage: function () { return lastMessage; },
-      setAfterHours: function (on) { afterHoursOverride = on ? true : null; },
+      setAfterHours: function (on) { afterHoursOverride = on === true ? true : (on === false ? false : null); },
       reset: function () { flow = null; step = null; data = {}; pendingOffer = null; lastBooking = null; lastMessage = null; }
     };
   }
@@ -268,7 +269,7 @@
   /* ── Widget DOM glue (browser only) ─────────────────────────────── */
   var CSS = [
     ".nxr-fab{position:fixed;right:18px;bottom:18px;z-index:9998;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:#dc5000;color:#fff;font-size:26px;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.3)}",
-    ".nxr-panel{position:fixed;right:18px;bottom:88px;z-index:9999;width:min(360px,calc(100vw - 36px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;border:1px solid #e5e0d8;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.28);overflow:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}",
+    ".nxr-panel{position:fixed;right:18px;bottom:88px;z-index:9999;width:min(360px,calc(100vw - 36px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;color:#241a12;border:1px solid #e5e0d8;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.28);overflow:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}",
     ".nxr-panel.open{display:flex}",
     ".nxr-head{background:#100904;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}",
     ".nxr-head b{display:block;font-size:15px}",
@@ -282,7 +283,7 @@
     ".nxr-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#faf7f2}",
     ".nxr-chip{border:1px solid #d8cfc2;background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}",
     ".nxr-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e5e0d8;background:#fff}",
-    ".nxr-form input{flex:1;border:1px solid #d8cfc2;border-radius:10px;padding:10px;font-size:14px;min-width:0}",
+    ".nxr-form input{flex:1;border:1px solid #d8cfc2;border-radius:10px;padding:10px;font-size:14px;min-width:0;background:#fff;color:#241a12}",
     ".nxr-form button{border:0;border-radius:10px;background:#dc5000;color:#fff;padding:10px 14px;font-size:14px;cursor:pointer}",
     ".nxr-mail{display:block;margin:0 14px 12px;text-align:center;font-size:13px;color:#dc5000}",
     ".nxr-note{font-size:11px;color:#888;padding:0 14px 10px;background:#faf7f2}"
@@ -292,6 +293,11 @@
     if (typeof document === "undefined") return null;
     options = options || {};
     var brain = createBrain(options.business, options);
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      if (qs.get("nxr_afterhours") === "1") brain.setAfterHours(true);
+      else if (qs.get("nxr_open") === "1") brain.setAfterHours(false);
+    } catch (e) {}
     var email = options.email || "";
     var style = document.createElement("style");
     style.textContent = CSS;
