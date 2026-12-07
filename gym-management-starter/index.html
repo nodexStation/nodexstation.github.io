@@ -14,8 +14,7 @@
   <meta property="og:title" content="MERN Gym Management Starter — members, plans, payments &amp; expiry alerts">
   <meta property="og:description" content="Every gym asks the same four questions: who is this member, when does their membership end, how much have they paid, how much is still due? This starter answers all four — real MERN source code, $49 one-time.">
   <meta property="og:site_name" content="NodeX Station">
-  <meta property="og:image" content="https://nodexstation.github.io/gym-management-starter/gym-poster.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -206,11 +205,52 @@
       </div>
     </section>
 
-    <section class="section" id="poster" aria-label="Product poster">
+    <section class="section" id="overview" aria-label="Product overview">
       <div class="container poster-wrap">
         <figure class="poster-figure">
-          <img src="gym-poster.jpg" alt="NodeX Gym Management poster — dashboard with member management, membership billing, expiry alerts and revenue analytics" width="960" height="960" loading="lazy">
-          <figcaption>NodeX Gym Management — member records, plans, payments, expiry alerts and revenue analytics in one dashboard.</figcaption>
+          <svg class="dash-svg" viewBox="0 0 560 470" focusable="false" role="img" aria-label="Gym Management dashboard illustration with member list, dues and expiry alerts">
+            <rect class="dash-frame" x="8" y="8" width="544" height="454" rx="20" />
+            <path class="dash-head" d="M8 28a20 20 0 0 1 20-20h504a20 20 0 0 1 20 20v36H8z" />
+            <circle class="dash-dot" cx="36" cy="36" r="5" />
+            <circle class="dash-dot" cx="54" cy="36" r="5" opacity=".55" />
+            <circle class="dash-dot" cx="72" cy="36" r="5" opacity=".3" />
+            <text class="dash-title" x="96" y="41">Members — search by name or phone</text>
+            <rect class="dash-card" x="32" y="84" width="496" height="44" rx="22" />
+            <circle class="dash-dot" cx="58" cy="106" r="5" />
+            <text class="dash-sub" x="74" y="110">01712-XXXXXX — found in seconds, full history on one screen</text>
+            <rect class="dash-card" x="32" y="144" width="496" height="104" rx="14" />
+            <text class="dash-label" x="50" y="168">MEMBER</text>
+            <text class="dash-label" x="250" y="168">PLAN</text>
+            <text class="dash-label" x="360" y="168">EXPIRY</text>
+            <text class="dash-label" x="460" y="168">DUE</text>
+            <text class="dash-row" x="50" y="196">Rafi Hasan</text>
+            <text class="dash-row" x="250" y="196">Monthly</text>
+            <text class="dash-row" x="360" y="196">2 days</text>
+            <text class="dash-due" x="460" y="196">৳500</text>
+            <text class="dash-row" x="50" y="226">Nusrat Jahan</text>
+            <text class="dash-row" x="250" y="226">Quarterly</text>
+            <text class="dash-row" x="360" y="226">5 days</text>
+            <text class="dash-ok" x="460" y="226">৳0 ✓</text>
+            <rect class="dash-card" x="32" y="264" width="240" height="120" rx="14" />
+            <text class="dash-label" x="50" y="290">PAYMENTS BY METHOD</text>
+            <text class="dash-row" x="50" y="320">Cash</text><text class="dash-row" x="200" y="320">৳41,000</text>
+            <text class="dash-row" x="50" y="346">bKash</text><text class="dash-row" x="200" y="346">৳28,500</text>
+            <text class="dash-row" x="50" y="372">Nagad</text><text class="dash-row" x="200" y="372">৳15,000</text>
+            <rect class="dash-card" x="288" y="264" width="240" height="120" rx="14" />
+            <text class="dash-label" x="306" y="290">DUE = CHARGES − PAYMENTS</text>
+            <text class="dash-row" x="306" y="320">Charges</text><text class="dash-row" x="456" y="320">৳97,250</text>
+            <text class="dash-row" x="306" y="346">Payments</text><text class="dash-row" x="456" y="346">৳84,500</text>
+            <text class="dash-due" x="306" y="372">Due</text><text class="dash-due" x="456" y="372">৳12,750</text>
+            <rect class="dash-chip" x="32" y="404" width="118" height="34" rx="17" />
+            <text class="dash-chip-text" x="91" y="426" text-anchor="middle">Expiry alerts</text>
+            <rect class="dash-chip" x="162" y="404" width="106" height="34" rx="17" />
+            <text class="dash-chip-text" x="215" y="426" text-anchor="middle">CSV import</text>
+            <rect class="dash-chip" x="280" y="404" width="112" height="34" rx="17" />
+            <text class="dash-chip-text" x="336" y="426" text-anchor="middle">Renewals</text>
+            <rect class="dash-chip" x="404" y="404" width="124" height="34" rx="17" />
+            <text class="dash-chip-text" x="466" y="426" text-anchor="middle">Revenue chart</text>
+          </svg>
+          <figcaption>NodeX Gym Management — member records, plans, payments, expiry alerts and revenue analytics in one dashboard. Illustration; try the live demo for the real thing.</figcaption>
         </figure>
         <div class="poster-copy">
           <p class="section-label">See it working</p>
