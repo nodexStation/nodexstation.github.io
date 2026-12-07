@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERN Gym Management Starter — Members, Plans, Payments &amp; Expiry Alerts | NodeX Station</title>
+  <meta name="description" content="A complete gym management system in MERN: member search, membership plans, Cash/bKash/Nagad payments with exact due calculation, renewals, expiry alerts and a revenue dashboard. Full source code, $49 one-time. Try the live demo.">
+  <meta name="author" content="NodeX Station">
+  <!-- Gym Management Starter — NodeX Station -->
+  <meta name="theme-color" content="#100904">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nodexstation.github.io/gym-management-starter/">
+  <meta property="og:title" content="MERN Gym Management Starter — members, plans, payments &amp; expiry alerts">
+  <meta property="og:description" content="Every gym asks the same four questions: who is this member, when does their membership end, how much have they paid, how much is still due? This starter answers all four — real MERN source code, $49 one-time.">
+  <meta property="og:site_name" content="NodeX Station">
+  <meta property="og:image" content="https://nodexstation.github.io/gym-management-starter/gym-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MERN Gym Management Starter",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "A complete gym management system in MERN: member records with phone search, membership plans, Cash/bKash/Nagad payment tracking with exact due calculation, expiry watchlists, renewals, CSV member import and a monthly revenue dashboard. Persistent MongoDB data.",
+    "url": "https://nodexstation.github.io/gym-management-starter/",
+    "offers": { "@type": "Offer", "price": "49", "priceCurrency": "USD", "url": "https://nodex5.gumroad.com/l/mern-gym-management-starter" },
+    "author": { "@type": "Organization", "name": "NodeX Station", "url": "https://nodexstation.github.io/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is everything real or mocked?",
+        "acceptedAnswer": { "@type": "Answer", "text": "100% real. Auth, members, plans, charges, payments, dues, renewals and the dashboard all run against MongoDB through the API. Add a member, record a payment, reload the page — the data is still there." } },
+      { "@type": "Question", "name": "How is the due amount calculated?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every membership cycle creates a charge for the plan price. Due is always total charges minus total payments for that member, so partial payments, late payments and advances are all handled without manual bookkeeping." } },
+      { "@type": "Question", "name": "Can I import a gym's existing member list?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Members page imports a CSV (name, phone, plan, dates, paid, due). Missing plans are created automatically and duplicate phone numbers are skipped with a report." } },
+      { "@type": "Question", "name": "What do I need to run it?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Node.js and a free MongoDB Atlas account. The included guide deploys everything on free tiers (Vercel + Atlas), so your running cost is $0 until you have real scale." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="https://nodexstation.github.io/" aria-label="NodeX Station — home">
+        <img src="../favicon.svg" alt="" width="34" height="34" aria-hidden="true">
+        <span>NodeX <strong>Station</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#demo">Live demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://nodex5.gumroad.com/l/mern-gym-management-starter" class="nav-cta">Get it — $49</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-label="Introduction">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">NodeX Station · MERN Starter</p>
+          <h1>Gym members, plans<br>&amp; payments —<br>one front-desk system.</h1>
+          <p class="hero-sub">Every gym runs on the same four questions: who is this member, when does their membership end, how much have they paid, and how much is still due? This starter answers all four in one front-desk-ready system — already built, tested and wired together.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="https://nodex5.gumroad.com/l/mern-gym-management-starter">Get the starter — $49</a>
+            <a class="btn btn-ghost" href="https://muse.ai/s/nodex-gym-management-demo-gk6xqjb5kxgui/i_cSiPIxQHJT4L6Vg3Ibjhfhq8M5GOqJGMuVPJhU4wE">Try the live demo →</a>
+          </div>
+          <p class="hero-note">$49 one-time · Full source code · Persistent MongoDB data · Deploys on free tiers</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="dash-svg" viewBox="0 0 560 420" focusable="false" role="img" aria-label="Gym dashboard illustration">
+            <rect class="dash-frame" x="8" y="8" width="544" height="404" rx="20" />
+            <path class="dash-head" d="M8 28a20 20 0 0 1 20-20h504a20 20 0 0 1 20 20v36H8z" />
+            <circle class="dash-dot" cx="36" cy="36" r="5" />
+            <circle class="dash-dot" cx="54" cy="36" r="5" opacity=".55" />
+            <circle class="dash-dot" cx="72" cy="36" r="5" opacity=".3" />
+            <text class="dash-title" x="96" y="41">PowerHouse Gym — Dashboard</text>
+            <rect class="dash-card" x="32" y="88" width="156" height="92" rx="14" />
+            <text class="dash-label" x="50" y="114">TOTAL MEMBERS</text>
+            <text class="dash-num" x="50" y="150">248</text>
+            <text class="dash-sub" x="50" y="168">212 active</text>
+            <rect class="dash-card" x="202" y="88" width="156" height="92" rx="14" />
+            <text class="dash-label" x="220" y="114">REVENUE · THIS MONTH</text>
+            <text class="dash-num" x="220" y="150">৳84,500</text>
+            <text class="dash-sub" x="220" y="168">vs ৳71,200 last month</text>
+            <rect class="dash-card" x="372" y="88" width="156" height="92" rx="14" />
+            <text class="dash-label" x="390" y="114">TOTAL DUE</text>
+            <text class="dash-num" x="390" y="150">৳12,750</text>
+            <text class="dash-sub" x="390" y="168">9 members with dues</text>
+            <rect class="dash-card" x="32" y="196" width="320" height="188" rx="14" />
+            <text class="dash-label" x="50" y="222">REVENUE — LAST 6 MONTHS</text>
+            <line class="dash-grid" x1="50" y1="330" x2="334" y2="330" />
+            <rect class="dash-bar-soft" x="60" y="292" width="26" height="38" rx="4" />
+            <rect class="dash-bar-soft" x="106" y="276" width="26" height="54" rx="4" />
+            <rect class="dash-bar-soft" x="152" y="284" width="26" height="46" rx="4" />
+            <rect class="dash-bar-soft" x="198" y="258" width="26" height="72" rx="4" />
+            <rect class="dash-bar-soft" x="244" y="266" width="26" height="64" rx="4" />
+            <rect class="dash-bar" x="290" y="240" width="26" height="90" rx="4" />
+            <path class="dash-line" d="M73 292 L119 276 L165 284 L211 258 L257 266 L303 240" />
+            <rect class="dash-card" x="366" y="196" width="162" height="188" rx="14" />
+            <text class="dash-label" x="382" y="222">EXPIRING SOON</text>
+            <text class="dash-row" x="382" y="252">Rafi Hasan</text>
+            <text class="dash-due" x="382" y="270">2 days · due ৳500</text>
+            <text class="dash-row" x="382" y="300">Nusrat Jahan</text>
+            <text class="dash-due" x="382" y="318">5 days · due ৳0</text>
+            <text class="dash-row" x="382" y="348">Tanvir Ahmed</text>
+            <text class="dash-ok" x="382" y="366">6 days · paid ✓</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problem" aria-label="The register-book problem">
+      <div class="container">
+        <p class="section-label">The problem</p>
+        <h2 class="section-title">The register book<br>loses renewals and dues.</h2>
+        <p class="section-lead">Most local gyms still track members in a paper register or a messy spreadsheet. Memberships expire unnoticed, partial payments get forgotten, and month-end revenue is a guessing game. This starter replaces the register with a system the front desk can actually run.</p>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">01</span>
+            <h3>Expiries slip away</h3>
+            <p>Without an expiring-this-week list, members quietly stop coming and nobody calls them. The expiry watch shows who ends in 7, 14 or 30 days — with phone numbers ready.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">02</span>
+            <h3>Dues get forgotten</h3>
+            <p>Partial payments and “pay the rest later” promises vanish from paper records. Here every cycle creates a charge, and due is always charges minus payments — exact, always.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">03</span>
+            <h3>Month-end is guesswork</h3>
+            <p>Cash, bKash and Nagad mixed in one notebook makes revenue impossible to read. The dashboard splits payments by method and charts the last 6 months.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">04</span>
+            <h3>Finding a member takes minutes</h3>
+            <p>Flipping register pages while a member waits at the desk. Search by name or phone finds them in seconds, with their full payment history on one screen.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-label="Features">
+      <div class="container">
+        <p class="section-label">Features</p>
+        <h2 class="section-title">Everything the front desk<br>needs. Nothing it doesn't.</h2>
+        <p class="section-lead">This is not a UI kit and not a demo. Every button works, every flow is real, and data persists in MongoDB across restarts and reloads.</p>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">01</span>
+            <h3>Member search &amp; records</h3>
+            <p>Instant search by name or phone, filters for active / expiring / expired / has-due, and a full payment history per member.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">02</span>
+            <h3>Membership plans</h3>
+            <p>Plans with duration and price, member count per plan, and safe deactivate instead of destructive deletes.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">03</span>
+            <h3>Payments &amp; exact dues</h3>
+            <p>Cash, bKash, Nagad, Card and Bank. Every join or renewal creates a charge; due = charges − payments. Partial payments and advances handled.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">04</span>
+            <h3>One-click renewals</h3>
+            <p>Expiry extends correctly from the current end date and the new charge is added automatically — no date math at the desk.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">05</span>
+            <h3>Expiry watch</h3>
+            <p>Members expiring in 7, 14 or 30 days, plus already expired — with phone numbers ready to call before they drift away.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">06</span>
+            <h3>CSV member import</h3>
+            <p>Bring a gym's existing register in minutes. Missing plans are created automatically; duplicate phone numbers are skipped and reported.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">07</span>
+            <h3>Revenue dashboard</h3>
+            <p>This month vs last month, a 6-month revenue chart in plain SVG, payments split by method, and the top outstanding dues.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">08</span>
+            <h3>Roles, seed data &amp; tests</h3>
+            <p>Admin and staff roles enforced on client and server. Seed data (5 plans, 16 members, 24 payments) and a 51-check API smoke test included.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="poster" aria-label="Product poster">
+      <div class="container poster-wrap">
+        <figure class="poster-figure">
+          <img src="gym-poster.jpg" alt="NodeX Gym Management poster — dashboard with member management, membership billing, expiry alerts and revenue analytics" width="960" height="960" loading="lazy">
+          <figcaption>NodeX Gym Management — member records, plans, payments, expiry alerts and revenue analytics in one dashboard.</figcaption>
+        </figure>
+        <div class="poster-copy">
+          <p class="section-label">See it working</p>
+          <h2 class="section-title">Built to ship from,<br>not to admire.</h2>
+          <p>The starter ships with realistic seed data — 5 plans, 16 members across active, expiring, expired and due states, and 24 payments over 6 months — so the dashboard looks alive the first time you open it.</p>
+          <p>Two deployment paths are in the guide: a one-project Vercel + Atlas setup with auto-seed on first boot, or the classic Render + Vercel split. Both run on free tiers.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="https://muse.ai/s/nodex-gym-management-demo-gk6xqjb5kxgui/i_cSiPIxQHJT4L6Vg3Ibjhfhq8M5GOqJGMuVPJhU4wE">Open the live demo</a>
+            <a class="btn btn-ghost" href="#included">What's included</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo" aria-label="Live demo">
+      <div class="container">
+        <p class="section-label">Live demo</p>
+        <h2 class="section-title">Don't take our word for it.<br>Click through it.</h2>
+        <p class="section-lead">The demo runs as a fictional gym — PowerHouse Gym, Khulna — with seeded members, plans and payments. Try the flows the front desk uses every day:</p>
+        <ul class="demo-steps">
+          <li><strong>Search a member</strong> by name or phone number and open their payment history.</li>
+          <li><strong>Record a payment</strong> (Cash, bKash or Nagad) and watch the due amount update.</li>
+          <li><strong>Check the expiry watch</strong> for members ending this week.</li>
+          <li><strong>Read the dashboard</strong> — this month's revenue, dues and the 6-month chart.</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="https://muse.ai/s/nodex-gym-management-demo-gk6xqjb5kxgui/i_cSiPIxQHJT4L6Vg3Ibjhfhq8M5GOqJGMuVPJhU4wE">Try the live demo →</a>
+        </div>
+        <p class="section-lead" style="margin-top:22px">Demo data is fictional. In the starter, your data persists in MongoDB — add a member, record a payment, reload the page, and it's still there.</p>
+      </div>
+    </section>
+
+    <section class="section" id="included" aria-label="What is included">
+      <div class="container">
+        <p class="section-label">What's included</p>
+        <h2 class="section-title">The full starter,<br>ready to rebrand.</h2>
+        <div class="spec-table" role="table" aria-label="Included in the starter">
+          <div class="spec-row-t" role="row">
+            <span class="spec-key" role="cell">Full source code</span>
+            <span class="spec-val" role="cell">Client and server, yours to rebrand and sell with. Clean MERN structure, commented to teach.</span>
+          </div>
+          <div class="spec-row-t" role="row">
+            <span class="spec-key" role="cell">Setup &amp; deployment guide</span>
+            <span class="spec-val" role="cell">Step-by-step: MongoDB Atlas, then one-project Vercel deploy with auto-seed — or the Render + Vercel split. Free tiers throughout.</span>
+          </div>
+          <div class="spec-row-t" role="row">
+            <span class="spec-key" role="cell">Seed data</span>
+            <span class="spec-val" role="cell">5 plans, 16 members in realistic active / expiring / expired / due states, 24 payments across 6 months.</span>
+          </div>
+          <div class="spec-row-t" role="row">
+            <span class="spec-key" role="cell">51-check smoke test</span>
+            <span class="spec-val" role="cell">An API smoke test that proves auth, members, plans, charges, payments, dues, renewals and import all work before you ship.</span>
+          </div>
+          <div class="spec-row-t" role="row">
+            <span class="spec-key" role="cell">License</span>
+            <span class="spec-val" role="cell">Solo license covers 1 project (yours or one client). The Extended license covers unlimited client projects.</span>
+          </div>
+        </div>
+
+        <p class="section-label" style="margin-top:64px">Tech stack</p>
+        <div class="tech-row">
+          <span class="tech-chip">MongoDB <span>· data</span></span>
+          <span class="tech-chip">Express <span>· API</span></span>
+          <span class="tech-chip">React (Vite) <span>· client</span></span>
+          <span class="tech-chip">Node.js <span>· server</span></span>
+          <span class="tech-chip">TailwindCSS <span>· styling</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="who" aria-label="Who it is for">
+      <div class="container">
+        <p class="section-label">Who it's for</p>
+        <h2 class="section-title">Made for people who<br>sell systems to gyms.</h2>
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">01</span>
+            <h3>Developers selling to local gyms</h3>
+            <p>Walk into a gym with a working system instead of a pitch deck. Rebrand it, import their register, and charge for the setup.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">02</span>
+            <h3>Agencies delivering membership software</h3>
+            <p>The same member / plan / payment core adapts to salons, clubs and coaching centers in an afternoon.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">03</span>
+            <h3>MERN developers building a portfolio</h3>
+            <p>A full-stack project with real business logic — charges, dues, renewals, expiry math — not another to-do app.</p>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-index" aria-hidden="true">04</span>
+            <h3>Gym owners in Bangladesh</h3>
+            <p>Prefer it done for you? We set the system up around your gym's plans and import your member list. <a href="mailto:nodexstation@gmail.com?subject=Gym%20Management%20setup%20enquiry">Email us</a> — setup ৳9,999 for the first 5 gyms, then ৳19,999, plus ৳999/month support.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-label="Pricing">
+      <div class="container">
+        <p class="section-label">Pricing</p>
+        <h2 class="section-title">One payment.<br>Yours to build on.</h2>
+        <p class="section-lead">The starter is a one-time purchase. No subscription, no per-member pricing, no lock-in — the code is yours.</p>
+        <div class="price-cards">
+          <article class="price-card price-card-featured">
+            <p class="price-tagline">MERN Gym Management Starter</p>
+            <p class="price-amount">$49</p>
+            <p class="price-period">one-time · instant download</p>
+            <ul class="price-features">
+              <li>Full source code (client + server)</li>
+              <li>Members, plans, payments &amp; exact dues</li>
+              <li>Renewals, expiry watch &amp; CSV import</li>
+              <li>Revenue dashboard &amp; payments by method</li>
+              <li>Admin &amp; staff roles, seed data included</li>
+              <li>Deployment guide (Vercel + Atlas, free tiers)</li>
+              <li>51-check API smoke test</li>
+            </ul>
+            <a class="btn btn-accent btn-block" href="https://nodex5.gumroad.com/l/mern-gym-management-starter">Buy on Gumroad — $49</a>
+            <p class="price-foot">Secure checkout on Gumroad. Solo license = 1 project; Extended = unlimited client projects.</p>
+          </article>
+        </div>
+        <p class="pricing-note">Running a gym in Bangladesh and want it set up for you instead? Done-for-you setup is ৳9,999 for the first 5 gyms (then ৳19,999) + ৳999/month — member-list import and a Bangla staff-training video included. <a href="mailto:nodexstation@gmail.com?subject=Gym%20Management%20setup%20enquiry">Email nodexstation@gmail.com</a>. We don't promise income or member numbers — the system keeps your records straight; bringing in members is your gym's work.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-label="Frequently asked questions">
+      <div class="container narrow">
+        <p class="section-label">Questions</p>
+        <h2 class="section-title">Before you ask.</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is everything real or mocked?</summary>
+            <p>100% real. Auth, members, plans, charges, payments, dues, renewals and the dashboard all run against MongoDB through the API. Add a member, record a payment, reload the page — the data is still there.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is the due amount calculated?</summary>
+            <p>Every membership cycle creates a charge for the plan price. Due is always total charges minus total payments for that member, so partial payments, late payments and advances are all handled without manual bookkeeping.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I import a gym's existing member list?</summary>
+            <p>Yes. The Members page imports a CSV (name, phone, plan, dates, paid, due). Missing plans are created automatically and duplicate phone numbers are skipped with a report.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do payments work — is there online checkout?</summary>
+            <p>Payments are recorded at the front desk (Cash, bKash, Nagad, Card, Bank), which is how most local gyms actually collect. The setup guide shows where to add an online payment gateway if you want members to pay online.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What do I need to run it?</summary>
+            <p>Node.js and a free MongoDB Atlas account. The included guide deploys everything on free tiers (Vercel + Atlas) — your running cost is $0 until you have real scale.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use it for client projects?</summary>
+            <p>Yes. The Solo license covers 1 project (yours or one client); the Extended license covers unlimited client projects. If you can run npm install and read basic React and Express, the commented code will feel familiar.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-label="Get the starter">
+      <div class="container narrow">
+        <p class="section-label">Get the starter</p>
+        <h2 class="section-title">Your next gym client<br>is one demo away.</h2>
+        <p class="section-lead">Try the demo, then get the full source code and ship your own gym system this week.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent btn-lg" href="https://nodex5.gumroad.com/l/mern-gym-management-starter">Buy on Gumroad — $49</a>
+          <a class="btn btn-ghost btn-lg" href="https://muse.ai/s/nodex-gym-management-demo-gk6xqjb5kxgui/i_cSiPIxQHJT4L6Vg3Ibjhfhq8M5GOqJGMuVPJhU4wE">Try the live demo</a>
+        </div>
+        <p class="contact-note">Questions? <a href="mailto:nodexstation@gmail.com?subject=MERN%20Gym%20Management%20Starter">Email nodexstation@gmail.com</a>. Built by <a href="https://nodexstation.github.io/">NodeX Station</a> — software studio, Khulna, Bangladesh, working worldwide.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="https://nodexstation.github.io/" aria-label="NodeX Station — home">
+        <img src="../favicon.svg" alt="" width="28" height="28" aria-hidden="true">
+        <span>NodeX <strong>Station</strong></span>
+      </a>
+      <p>© 2026 NodeX Station · MERN Gym Management Starter · <a href="mailto:nodexstation@gmail.com">nodexstation@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
