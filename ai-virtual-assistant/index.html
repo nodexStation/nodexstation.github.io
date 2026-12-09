@@ -5,133 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NodeX AI Virtual Assistant — Human Judgment, AI Speed</title>
 <meta name="description" content="NodeX Station AI-powered Virtual Assistant service: inbox & calendar, research & data, social & content, CRM & leads, WordPress/WooCommerce support, and AI automation setup. Introductory trial from $49.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0b0614;--bg2:#120a24;--card:#1a1033;--card2:#211540;
-  --purple:#7c3aed;--purple2:#a78bfa;--violet:#c4b5fd;--pink:#e879f9;
-  --text:#f5f0ff;--muted:#b8a9d9;--muted2:#8f7fb8;
-  --line:rgba(167,139,250,.22);--green:#34d399;--amber:#fbbf24;
-  --radius:18px;--max:1120px;
+  --bg:#0d0518;--bg2:#170a2e;--bg3:#1f0d3d;
+  --card:#1d1138;--card2:#26154a;--card3:#2d1a58;
+  --purple:#7c3aed;--violet:#a78bfa;--lilac:#c4b5fd;--fuchsia:#e879f9;--amber:#fbbf24;--amber2:#f59e0b;
+  --text:#f7f2ff;--muted:#c3b3e6;--muted2:#9a86c4;
+  --line:rgba(167,139,250,.20);--line2:rgba(167,139,250,.38);
+  --green:#34d399;--rose:#fda4af;
+  --r:20px;--r-sm:14px;--max:1180px;
+  --shadow:0 24px 60px rgba(4,0,12,.5);
+  --shadow-sm:0 10px 30px rgba(4,0,12,.35);
 }
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--violet);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
-h3{font-size:19px;margin-bottom:8px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.display{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin-bottom:8px}
 p{color:var(--muted)}
-.lead{font-size:18px;color:#d9cdf5;max-width:680px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);border:1px solid var(--line);background:rgba(124,58,237,.14);padding:6px 12px;border-radius:999px;margin-bottom:18px}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
-/* header */
-header{position:sticky;top:0;z-index:50;background:rgba(11,6,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+a{color:var(--lilac);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.lead{font-size:18px;color:#ddd0f7;max-width:700px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac);border:1px solid var(--line2);background:rgba(124,58,237,.16);padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 10px var(--green)}
+section{padding:88px 0;position:relative}
+section.alt{background:linear-gradient(180deg,rgba(124,58,237,.07),rgba(124,58,237,.02) 60%,transparent)}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--purple),#9333ea 55%,var(--fuchsia));color:#fff!important;font-weight:700;font-size:15px;padding:14px 26px;border-radius:14px;border:0;cursor:pointer;box-shadow:0 12px 32px rgba(124,58,237,.45);transition:transform .18s,box-shadow .18s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(124,58,237,.55);text-decoration:none}
+.btn-ghost{background:rgba(124,58,237,.08);border:1px solid var(--line2);color:var(--text)!important;box-shadow:none}
+.btn-ghost:hover{background:rgba(124,58,237,.18);border-color:var(--violet)}
+.btn-sm{padding:10px 18px;font-size:14px;border-radius:11px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--lilac);background:rgba(124,58,237,.16);border:1px solid var(--line);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:100;background:rgba(13,5,24,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;color:var(--text)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--text)}
 .logo:hover{text-decoration:none}
-.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.45)}
-.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.navlinks{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:600}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--fuchsia));display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.5);flex:none}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:14.5px;font-weight:600}
 .navlinks a{color:var(--muted)}
 .navlinks a:hover{color:var(--text);text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--purple),#9333ea);color:#fff!important;font-weight:700;font-size:15px;padding:13px 24px;border-radius:12px;border:0;cursor:pointer;box-shadow:0 10px 28px rgba(124,58,237,.4);transition:transform .15s,box-shadow .15s;text-align:center}
-.btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(124,58,237,.5);text-decoration:none}
-.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)!important;box-shadow:none}
-.btn-ghost:hover{border-color:var(--purple2);background:rgba(124,58,237,.12)}
-.btn-sm{padding:10px 18px;font-size:14px}
-@media(max-width:760px){.navlinks a:not(.btn){display:none}}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:78px 0 64px;background:radial-gradient(900px 480px at 85% -10%,rgba(232,121,249,.20),transparent 60%),radial-gradient(800px 500px at 5% 0%,rgba(124,58,237,.32),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900;margin-bottom:18px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
-.trust{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.burger{display:none;background:rgba(124,58,237,.14);border:1px solid var(--line2);border-radius:11px;width:44px;height:44px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{border-top:1px solid var(--line);padding:14px 0 20px}
+.mobile-menu a{display:block;padding:12px 6px;font-size:16px;font-weight:600;color:var(--text);border-bottom:1px solid var(--line)}
+.mobile-menu a:last-of-type{border-bottom:0}
+.mobile-menu .btn{width:100%;margin-top:14px;color:#fff!important}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:92px 0 84px;background:radial-gradient(1000px 520px at 88% -12%,rgba(232,121,249,.22),transparent 60%),radial-gradient(860px 540px at 4% -4%,rgba(124,58,237,.36),transparent 58%),radial-gradient(600px 400px at 55% 110%,rgba(245,158,11,.10),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.055) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(900px 560px at 50% 0%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(900px 560px at 50% 0%,#000 30%,transparent 78%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--lilac),var(--fuchsia) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 20px}
+.trust{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .trust span{display:inline-flex;gap:6px;align-items:center}
 .trust b{color:var(--green)}
-.hero-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.hero-card h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
-.math-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.math-row:last-of-type{border-bottom:0}
-.math-row b{color:var(--text);white-space:nowrap}
-.math-row .bad{color:#fda4af}.math-row .good{color:var(--green)}
-.hero-card .note{font-size:12.5px;color:var(--muted2);margin-top:12px}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.mini div{background:rgba(124,58,237,.12);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:12.5px;color:var(--muted)}
-.mini b{display:block;color:var(--text);font-size:16px}
-/* sections */
-section{padding:72px 0}
-section.alt{background:linear-gradient(180deg,rgba(124,58,237,.06),transparent)}
-.sec-head{max-width:720px;margin-bottom:36px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.grid3,.grid2{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.card p{font-size:14.5px}
-.icon{width:44px;height:44px;border-radius:12px;background:rgba(124,58,237,.18);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:14px;color:var(--violet)}
-.icon svg{width:22px;height:22px}
-.card ul{list-style:none;margin-top:12px}
-.card li{font-size:13.5px;color:var(--muted);padding:5px 0 5px 20px;position:relative}
-.card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
-.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);background:rgba(124,58,237,.15);border:1px solid var(--line);padding:3px 9px;border-radius:999px;margin-bottom:10px}
-/* pain */
-.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:760px){.pain-grid{grid-template-columns:1fr}}
-.compare{border-radius:var(--radius);padding:26px;border:1px solid var(--line)}
-.compare.old{background:#1c0f1e}
-.compare.new{background:linear-gradient(180deg,rgba(124,58,237,.22),var(--card));border-color:rgba(167,139,250,.45)}
-.compare h3{margin-bottom:14px}
-.compare ul{list-style:none}
-.compare li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
-.compare li:last-child{border-bottom:0}
-.compare li b{color:var(--text)}
-.honest{margin-top:18px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:16px 18px;font-size:14px;color:#fde68a}
+/* dashboard mockup */
+.dash{position:relative;background:linear-gradient(180deg,rgba(45,26,88,.92),rgba(29,17,56,.96));border:1px solid var(--line2);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.dash::before{content:"";position:absolute;inset:-40px -30px auto auto;width:220px;height:220px;background:radial-gradient(circle,rgba(232,121,249,.28),transparent 65%);filter:blur(10px);pointer-events:none}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dash-title{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lilac)}
+.dash-badge{font-size:11px;font-weight:700;color:#0d0518;background:linear-gradient(90deg,var(--amber),#fcd34d);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.dcard{background:rgba(13,5,24,.55);border:1px solid var(--line);border-radius:16px;padding:15px}
+.dcard.wide{grid-column:1/-1}
+.dcard h4{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--violet);margin-bottom:11px;display:flex;justify-content:space-between;align-items:center}
+.dcard h4 span{color:var(--muted2);letter-spacing:0;text-transform:none;font-weight:600}
+.trow{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;color:#e6dcfb}
+.trow:last-child{border-bottom:0;padding-bottom:2px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pill{margin-left:auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill.hot{background:rgba(253,164,175,.16);color:var(--rose);border:1px solid rgba(253,164,175,.4)}
+.pill.mid{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid rgba(251,191,36,.4)}
+.pill.ok{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.4)}
+.bar{height:8px;border-radius:99px;background:rgba(167,139,250,.18);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--fuchsia))}
+.score-num{font-family:Sora,sans-serif;font-weight:800;font-size:26px;color:var(--text)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal b,.cal i{font-style:normal;text-align:center;font-size:11px;padding:5px 0;border-radius:7px;color:var(--muted)}
+.cal b{color:var(--violet);font-size:10px;letter-spacing:.05em}
+.cal i{background:rgba(124,58,237,.12)}
+.cal i.on{background:linear-gradient(135deg,var(--purple),var(--fuchsia));color:#fff;font-weight:800}
+.cal i.soft{background:rgba(251,191,36,.18);color:var(--amber);font-weight:700}
+.dash-foot{margin-top:14px;font-size:12px;color:var(--muted2);text-align:center;position:relative}
+/* ---------- honest math ---------- */
+.math-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:auto -30% -55% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.25),transparent 65%)}
+.stat .k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:10px}
+.stat .v{font-family:Sora,sans-serif;font-size:clamp(30px,3.4vw,40px);font-weight:800;line-height:1.05;margin-bottom:8px}
+.stat .v small{font-size:16px;color:var(--muted);font-weight:600}
+.stat.bad .v{color:var(--rose)}
+.stat.good{border-color:rgba(52,211,153,.45)}
+.stat.good .v{color:var(--green)}
+.stat p{font-size:14px;position:relative;z-index:1}
+.honest{margin-top:20px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.35);border-radius:16px;padding:18px 22px;font-size:14.5px;color:#fde68a}
 .honest b{color:#fcd34d}
-/* pricing */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-@media(max-width:900px){.price-grid{grid-template-columns:1fr}}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
-.plan.pop{background:linear-gradient(180deg,#2a1660,var(--card));border-color:var(--purple2);box-shadow:0 20px 50px rgba(124,58,237,.35);position:relative}
-.pop-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
-.plan .price{font-size:42px;font-weight:900;margin:10px 0 2px}
-.plan .price small{font-size:15px;color:var(--muted);font-weight:600}
-.plan .eff{font-size:13px;color:var(--violet);font-weight:700;margin-bottom:14px}
-.plan ul{list-style:none;margin:14px 0 22px;flex:1}
-.plan li{font-size:14px;color:var(--muted);padding:6px 0 6px 22px;position:relative}
-.plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
-.setup{margin-top:18px;background:var(--card);border:1px dashed rgba(167,139,250,.5);border-radius:16px;padding:20px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.setup b{font-size:20px}
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.step .num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:12px}
+/* ---------- compare ---------- */
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.compare{border-radius:var(--r);padding:28px;border:1px solid var(--line)}
+.compare.old{background:#1c0f24}
+.compare.new{background:linear-gradient(180deg,rgba(124,58,237,.24),var(--card));border-color:var(--line2);box-shadow:var(--shadow-sm)}
+.compare ul{list-style:none}
+.compare li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.compare li:last-child{border-bottom:0}
+.compare li b{color:var(--text);text-align:right}
+/* ---------- services ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.card p{font-size:14.5px}
+.icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(232,121,249,.18));border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:16px;color:var(--lilac)}
+.icon svg{width:23px;height:23px}
+.card ul{list-style:none;margin-top:12px}
+.card li{font-size:13.5px;color:var(--muted);padding:5px 0 5px 21px;position:relative}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+/* ---------- niches ---------- */
+.niche-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.niche{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;color:var(--text)}
+.niche svg{width:19px;height:19px;color:var(--amber)}
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.steps::before{content:"";position:absolute;top:26px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--line2),var(--line2),transparent)}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;position:relative;box-shadow:var(--shadow-sm)}
+.step .num{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--fuchsia));color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:19px;display:grid;place-items:center;margin-bottom:16px;box-shadow:0 10px 24px rgba(124,58,237,.5);position:relative;z-index:1}
 .step p{font-size:14px}
-/* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700;color:var(--text);list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--violet);font-size:20px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;font-size:14.5px}
-/* cta */
-.cta-box{background:linear-gradient(135deg,#2a1660,#160b33);border:1px solid rgba(167,139,250,.45);border-radius:24px;padding:44px 34px;text-align:center}
-.cta-box h2{margin-bottom:10px}
-.cta-box p{max-width:560px;margin:0 auto}
-footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color:var(--muted2)}
-.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.foot a{color:var(--muted)}
+/* ---------- pricing ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+.plan.pop{background:linear-gradient(180deg,#341a72,var(--card) 70%);border-color:var(--violet);box-shadow:0 26px 60px rgba(124,58,237,.4);position:relative}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--amber2),var(--amber));color:#241100;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(245,158,11,.4)}
+.plan .price{font-family:Sora,sans-serif;font-size:46px;font-weight:800;margin:12px 0 2px}
+.plan .price small{font-size:15px;color:var(--muted);font-weight:600}
+.plan .eff{font-size:13px;color:var(--lilac);font-weight:700;margin-bottom:14px}
+.plan ul{list-style:none;margin:14px 0 24px;flex:1}
+.plan li{font-size:14px;color:var(--muted);padding:6px 0 6px 23px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.setup{margin-top:20px;background:linear-gradient(135deg,rgba(124,58,237,.2),var(--card));border:1px dashed var(--line2);border-radius:18px;padding:24px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.setup b{font-size:21px;font-family:Sora,sans-serif}
+.fine{font-size:13px;margin-top:16px;color:var(--muted2)}
+/* ---------- samples ---------- */
 .sample-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:900px){.sample-list{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.sample-list{grid-template-columns:1fr}}
-.sample{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.sample .file{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--violet);word-break:break-all;margin-top:8px}
+.sample{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s}
+.sample:hover{transform:translateY(-3px);border-color:var(--line2)}
+.sample p{font-size:14px}
+.sample .file{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--lilac);background:rgba(13,5,24,.6);border:1px solid var(--line);border-radius:9px;padding:7px 10px;word-break:break-all;margin-top:12px}
+/* ---------- faq ---------- */
+.faq-item{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;cursor:pointer;text-align:left;padding:19px 22px;font-family:inherit;font-size:16px;font-weight:700;color:var(--text)}
+.faq-q .fx{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--lilac);font-size:19px;line-height:1;transition:transform .25s,background .25s}
+.faq-q[aria-expanded="true"] .fx{transform:rotate(45deg);background:rgba(124,58,237,.25)}
+.faq-a{padding:0 22px 20px}
+.faq-a p{font-size:14.5px}
+/* ---------- cta / footer ---------- */
+.cta-box{position:relative;overflow:hidden;background:linear-gradient(135deg,#341a72,#160b33 65%);border:1px solid var(--line2);border-radius:26px;padding:54px 36px;text-align:center;box-shadow:var(--shadow)}
+.cta-box::before{content:"";position:absolute;inset:-60px auto auto 50%;transform:translateX(-50%);width:520px;height:260px;background:radial-gradient(circle,rgba(232,121,249,.3),transparent 65%);filter:blur(8px)}
+.cta-box>*{position:relative}
+.cta-box p{max-width:580px;margin:0 auto}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:13px;color:var(--muted2);background:rgba(13,5,24,.6)}
+.foot{display:flex;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .dash{max-width:620px}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
+}
+@media(max-width:900px){
+  .grid3{grid-template-columns:1fr 1fr}
+  .price-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .math-grid{grid-template-columns:1fr}
+  .sample-list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  section{padding:64px 0}
+  .navlinks{display:none}
+  .burger{display:flex}
+  .pain-grid{grid-template-columns:1fr}
+  .hero{padding:64px 0 60px}
+}
+@media(max-width:560px){
+  .grid3,.sample-list,.steps{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .cta-row .btn{width:100%}
+  .cta-box{padding:40px 22px}
+  .plan .price{font-size:40px}
+}
+@media(max-width:480px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:34px}
+  .lead{font-size:16.5px}
+  .stat,.card,.plan,.step{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -150,6 +235,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
       <a href="#faq">FAQ</a>
       <a class="btn btn-sm" href="mailto:nodexstation@gmail.com?subject=NodeX%20AI%20Virtual%20Assistant%20%E2%80%94%20Trial%20request">Start $49 Trial</a>
     </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="wrap">
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#samples">Samples</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="mailto:nodexstation@gmail.com?subject=NodeX%20AI%20Virtual%20Assistant%20%E2%80%94%20Trial%20request">Start $49 Trial</a>
+    </nav>
   </div>
 </header>
 
@@ -158,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
 <!-- HERO -->
 <div class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="reveal">
       <span class="eyebrow"><i></i> Now taking first clients · Introductory rates</span>
       <h1>Your back office, done. <em>Human judgment, AI speed.</em></h1>
       <p class="lead">NodeX is an AI-powered Virtual Assistant team for busy founders, realtors, coaches, clinics, and online stores. We clear your inbox, run your calendar, build your lead lists, keep your CRM clean, post your content, and set up the AI automations that make every hour go further — then a human checks every deliverable before you see it.</p>
@@ -173,34 +269,71 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
         <span><b>✓</b> Reply within 1 business day</span>
       </div>
     </div>
-    <aside class="hero-card" aria-label="The honest math">
-      <h3>The honest math</h3>
-      <div class="math-row"><span>16 hrs overtime (video example)</span><b class="bad">৳2,000 · ৳125/hr</b></div>
-      <div class="math-row"><span>“$400 in 16 hours” claim online</span><b>$25/hr — unverified</b></div>
-      <div class="math-row"><span>Typical Bangladesh VA rate</span><b>$6–$10/hr</b></div>
-      <div class="math-row"><span>NodeX introductory effective rate</span><b class="good">≈ $10/hr</b></div>
-      <p class="note">We don't promise $25/hr on day one — nobody honest can. We start at a fair introductory rate, prove the work with real deliverables, and raise rates only as results and reviews justify it. AI setup is what makes your paid hours produce more.</p>
-      <div class="mini">
-        <div><b>5 hrs</b>$49 trial — see real work first</div>
-        <div><b>24–48h</b>typical first delivery</div>
-        <div><b>6</b>service lines, one team</div>
-        <div><b>100%</b>human-checked output</div>
+    <div class="dash reveal" role="img" aria-label="Example workflow dashboard showing inbox triage, a lead score, and a weekly calendar">
+      <div class="dash-head">
+        <span class="dash-title">NodeX VA · Daily Ops</span>
+        <span class="dash-badge">Example workflow</span>
       </div>
-    </aside>
+      <div class="dash-grid">
+        <div class="dcard wide">
+          <h4>Inbox triage <span>today</span></h4>
+          <div class="trow"><span class="dot" style="background:var(--rose)"></span>New client enquiry — draft reply ready<span class="pill hot">Priority</span></div>
+          <div class="trow"><span class="dot" style="background:var(--amber)"></span>Invoice question — answer drafted<span class="pill mid">Review</span></div>
+          <div class="trow"><span class="dot" style="background:var(--green)"></span>Newsletter &amp; receipts — filed<span class="pill ok">Done</span></div>
+        </div>
+        <div class="dcard">
+          <h4>Lead score</h4>
+          <div class="score-num">84<span style="font-size:14px;color:var(--muted)"> / 100</span></div>
+          <div class="bar"><i style="width:84%"></i></div>
+          <div style="font-size:12px;color:var(--muted)">Fit score — contact first</div>
+        </div>
+        <div class="dcard">
+          <h4>Calendar</h4>
+          <div class="cal" aria-hidden="true">
+            <b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>
+            <i>8</i><i class="on">9</i><i>10</i><i class="soft">11</i><i>12</i><i>13</i><i>14</i>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px">Calls booked &amp; reminders set</div>
+        </div>
+        <div class="dcard wide">
+          <h4>Next deliverables</h4>
+          <div class="trow"><span class="dot" style="background:var(--violet)"></span>Lead list — scored &amp; ready<span class="pill ok">Ready</span></div>
+          <div class="trow"><span class="dot" style="background:var(--violet)"></span>Content week — captions drafted<span class="pill mid">In progress</span></div>
+        </div>
+      </div>
+      <p class="dash-foot">Illustration with example data — your real dashboard is a shared sheet + daily email update.</p>
+    </div>
   </div>
 </div>
 
-<!-- PAIN -->
+<!-- HONEST MATH -->
 <section id="why">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Why founders hire a VA</span>
+    <div class="sec-head reveal">
+      <span class="eyebrow">The honest math</span>
       <h2>The same office work. A completely different price tag.</h2>
       <p class="lead">Email, scheduling, data entry, follow-ups — the work doesn't change. What changes is who it serves. Done for a foreign client with AI leverage, those hours are worth far more than local overtime rates — for them, and for you.</p>
     </div>
+    <div class="math-grid">
+      <article class="stat bad reveal">
+        <div class="k">16 hrs overtime (video example)</div>
+        <div class="v">৳125<small>/hr</small></div>
+        <p>16 hours of overtime brings ৳2,000 extra — the local ceiling this service exists to beat.</p>
+      </article>
+      <article class="stat reveal">
+        <div class="k">“$400 in 16 hours” claim online</div>
+        <div class="v">$25<small>/hr</small></div>
+        <p><strong style="color:var(--amber)">Unverified.</strong> We don't promise $25/hr on day one — nobody honest can. Typical Bangladesh VA rates run $6–$10/hr.</p>
+      </article>
+      <article class="stat good reveal">
+        <div class="k">NodeX introductory rate</div>
+        <div class="v">≈ $10<small>/hr</small></div>
+        <p>A fair introductory rate, proven with real deliverables. Rates rise only as results and reviews justify it — AI setup is what makes your paid hours produce more.</p>
+      </article>
+    </div>
     <div class="pain-grid">
-      <div class="compare old">
-        <h3>😩 Doing it all yourself</h3>
+      <div class="compare old reveal">
+        <h3>Doing it all yourself</h3>
         <ul>
           <li><span>Inbox triage every morning</span><b>1–2 hrs/day</b></li>
           <li><span>Chasing leads &amp; updating CRM</span><b>Never quite done</b></li>
@@ -209,8 +342,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
           <li><span>Cost of your time</span><b>Your highest rate</b></li>
         </ul>
       </div>
-      <div class="compare new">
-        <h3>🚀 With NodeX AI VA</h3>
+      <div class="compare new reveal">
+        <h3>With NodeX AI VA</h3>
         <ul>
           <li><span>Inbox zero system + draft replies</span><b>Daily</b></li>
           <li><span>Lead lists &amp; CRM kept clean</span><b>Weekly</b></li>
@@ -220,56 +353,56 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
         </ul>
       </div>
     </div>
-    <div class="honest"><b>Honest note:</b> A VA doesn't guarantee revenue. What we guarantee is the work itself — delivered on time, checked by a human, and reported clearly so you can see exactly what your hours bought. If the trial doesn't impress you, don't continue. That's the deal.</div>
+    <div class="honest reveal"><b>Honest note:</b> A VA doesn't guarantee revenue. What we guarantee is the work itself — delivered on time, checked by a human, and reported clearly so you can see exactly what your hours bought. If the trial doesn't impress you, don't continue. That's the deal.</div>
   </div>
 </section>
 
 <!-- SERVICES -->
 <section class="alt" id="services">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="eyebrow">Services</span>
       <h2>One team. Six ways we give your week back.</h2>
       <p class="lead">Built on the same skill stack taught in leading VA + AI programs — Google Workspace, Notion, ClickUp/Trello, Canva, Mailchimp, Calendly, CRM and lead generation, WordPress/WooCommerce — plus NodeX's own AI chatbot and automation builds.</p>
     </div>
     <div class="grid3">
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
         <span class="tag">Inbox &amp; Calendar</span>
         <h3>Inbox &amp; calendar management</h3>
         <p>Your mornings back. We triage, label, draft, and schedule — you approve and send.</p>
         <ul><li>Daily inbox triage + priority flags</li><li>Draft replies in your voice</li><li>Calendar scheduling &amp; reminders</li><li>Meeting notes → action lists</li></ul>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
         <span class="tag">Research &amp; Data</span>
         <h3>Research, data &amp; spreadsheets</h3>
         <p>Messy inputs in, decision-ready sheets out. Cleaned, deduped, and formatted.</p>
         <ul><li>Web &amp; competitor research</li><li>Data entry, cleaning &amp; dedupe</li><li>Google Sheets / Excel reporting</li><li>Transcription &amp; summarization</li></ul>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
         <span class="tag">Social &amp; Content</span>
         <h3>Social media &amp; content</h3>
         <p>A month of content planned, written, designed, and scheduled — consistently.</p>
         <ul><li>30-day content calendar</li><li>Captions, hooks &amp; hashtags</li><li>Canva graphics (your brand)</li><li>Meta Business Suite scheduling</li></ul>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <span class="tag">CRM &amp; Leads</span>
         <h3>CRM &amp; lead generation</h3>
         <p>Prospect lists that are verified, scored, and ready for your outreach.</p>
         <ul><li>B2B lead lists (name, role, email)</li><li>CRM updates (HubSpot &amp; Sheets)</li><li>Cold-email &amp; LinkedIn drafts</li><li>Follow-up tracking — nothing slips</li></ul>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
         <span class="tag">Stores &amp; Sites</span>
         <h3>WordPress &amp; WooCommerce support</h3>
         <p>Product uploads, page edits, and store housekeeping — done by a MERN developer's team.</p>
         <ul><li>Product listing &amp; updates</li><li>Page/content edits (Elementor)</li><li>Order &amp; customer support help</li><li>Basic site health checks</li></ul>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg></div>
         <span class="tag">AI Automation</span>
         <h3>AI automation &amp; chatbot setup</h3>
         <p>The “AI Master” layer: systems that keep working after the VA hours end.</p>
@@ -279,16 +412,50 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
   </div>
 </section>
 
+<!-- NICHES -->
+<section id="niches" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Built for teams that run on follow-up.</h2>
+      <p class="lead">NodeX already builds AI receptionists for clinics and runs client-hunting systems for local services — those playbooks are proven, not theoretical.</p>
+    </div>
+    <div class="niche-row reveal">
+      <span class="niche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>Realtors</span>
+      <span class="niche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Clinics</span>
+      <span class="niche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Coaches</span>
+      <span class="niche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>E-commerce</span>
+      <span class="niche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Agencies</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="alt" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Process</span>
+      <h2>From first email to first delivery in days.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Tell us the tasks</h3><p>Email us your task list — messy is fine. We reply within 1 business day with a plan and exact hours.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Approve the trial</h3><p>Pay the $49 trial through Fiverr, Upwork, or Whop. No passwords shared — we work via shared docs and delegated access you control.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Watch it get done</h3><p>Daily email updates with links to finished work. AI drafts at machine speed; a human reviews everything.</p></div>
+      <div class="step reveal"><div class="num">4</div><h3>Scale what works</h3><p>Happy? Move to Growth or AI Master. Not happy? Stop — no contract, no hard feelings, keep the deliverables.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- PACKAGES -->
 <section id="packages">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="eyebrow">Packages</span>
       <h2>Introductory pricing. Real hours. No lock-in.</h2>
       <p class="lead">Start with a 5-hour trial and judge us on delivered work, not promises. Effective rate ≈ $10/hr at launch — below the $25/hr figures in viral videos, and honest about it. Rates rise as our review base grows; early clients keep their rate for 3 months.</p>
     </div>
     <div class="price-grid">
-      <article class="plan">
+      <article class="plan reveal">
         <span class="tag">Trial</span>
         <h3>Starter Trial</h3>
         <div class="price">$49<small> / one-time</small></div>
@@ -303,7 +470,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
         </ul>
         <a class="btn btn-ghost" href="mailto:nodexstation@gmail.com?subject=NodeX%20AI%20VA%20%E2%80%94%20Starter%20Trial%20%2449&body=Hi%20NodeX%2C%0A%0AI%27d%20like%20the%20Starter%20Trial%20(%2449%2C%205%20hours).%0A%0AMy%20business%3A%0ATasks%3A%0ADeadline%3A%0A%0AThanks!">Book the $49 trial</a>
       </article>
-      <article class="plan pop">
+      <article class="plan pop reveal">
         <span class="pop-badge">Most popular</span>
         <span class="tag">Monthly</span>
         <h3>Growth</h3>
@@ -320,7 +487,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
         </ul>
         <a class="btn" href="mailto:nodexstation@gmail.com?subject=NodeX%20AI%20VA%20%E2%80%94%20Growth%20%24199%2Fmo&body=Hi%20NodeX%2C%0A%0AI%27m%20interested%20in%20the%20Growth%20plan%20(%24199%2Fmo%2C%2020%20hours).%0A%0AMy%20business%3A%0ATop%20tasks%3A%0A%0AThanks!">Start Growth</a>
       </article>
-      <article class="plan">
+      <article class="plan reveal">
         <span class="tag">Monthly + AI</span>
         <h3>AI Master</h3>
         <div class="price">$399<small> / month</small></div>
@@ -337,75 +504,80 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
         <a class="btn btn-ghost" href="mailto:nodexstation@gmail.com?subject=NodeX%20AI%20VA%20%E2%80%94%20AI%20Master%20%24399%2Fmo&body=Hi%20NodeX%2C%0A%0AI%27m%20interested%20in%20the%20AI%20Master%20plan%20(%24399%2Fmo%2C%2040%20hours).%0A%0AMy%20business%3A%0ATop%20tasks%3A%0A%0AThanks!">Start AI Master</a>
       </article>
     </div>
-    <div class="setup">
+    <div class="setup reveal">
       <div>
         <span class="tag">One-time add-on</span>
         <div><b>AI Setup — $149 one-time</b></div>
-        <p style="font-size:14px;max-width:620px">Website AI chat/receptionist, custom prompt system, or one automation workflow — built, tested, and handed over with a simple SOP. Works with any plan, or standalone.</p>
+        <p style="font-size:14px;max-width:640px">Website AI chat/receptionist, custom prompt system, or one automation workflow — built, tested, and handed over with a simple SOP. Works with any plan, or standalone.</p>
       </div>
       <a class="btn" href="mailto:nodexstation@gmail.com?subject=NodeX%20%E2%80%94%20AI%20Setup%20%24149&body=Hi%20NodeX%2C%0A%0AI%27d%20like%20the%20AI%20Setup%20(%24149%20one-time).%0A%0AMy%20website%2Fbusiness%3A%0AWhat%20I%20want%20automated%3A%0A%0AThanks!">Add AI Setup</a>
     </div>
-    <p style="font-size:13px;margin-top:16px;color:var(--muted2)">Payment via Fiverr, Upwork, or Whop checkout (your choice) — you pay through the platform, never by informal transfer. Unused monthly hours roll over 30 days. No income or revenue guarantee is made or implied; you are buying skilled hours and systems, delivered and reported transparently.</p>
+    <p class="fine">Payment via Fiverr, Upwork, or Whop checkout (your choice) — you pay through the platform, never by informal transfer. Unused monthly hours roll over 30 days. No income or revenue guarantee is made or implied; you are buying skilled hours and systems, delivered and reported transparently.</p>
   </div>
 </section>
 
 <!-- SAMPLES -->
 <section class="alt" id="samples">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="eyebrow">Proof of work</span>
       <h2>Sample deliverables — judge the work, not the pitch.</h2>
       <p class="lead">Every NodeX client gets files like these. Samples below are built with fictional demo data so you can see the exact format and quality before paying anything.</p>
     </div>
     <div class="sample-list">
-      <article class="sample"><span class="tag">Inbox</span><h3>Inbox triage + draft replies</h3><p>Emails sorted by priority with ready-to-send draft replies and a daily digest format.</p><div class="file">samples/01-inbox-triage-sample.md</div></article>
-      <article class="sample"><span class="tag">Leads</span><h3>B2B lead list with scoring</h3><p>Prospects with contact details, a transparent 0–100 fit score, and a suggested outreach angle for each.</p><div class="file">samples/02-lead-list-sample.csv</div></article>
-      <article class="sample"><span class="tag">Content</span><h3>Content calendar</h3><p>Two weeks of post ideas with hooks, captions, hashtags, and best posting times — scaled to 30 days on paid plans.</p><div class="file">samples/03-content-calendar-sample.md</div></article>
-      <article class="sample"><span class="tag">Research</span><h3>Research report</h3><p>A one-page competitor snapshot with sources, key findings, and recommended next steps.</p><div class="file">samples/04-research-report-sample.md</div></article>
-      <article class="sample"><span class="tag">Automation</span><h3>AI automation SOP</h3><p>Lead → reply → booking → follow-up workflow on free tools, documented so your team can run it without us.</p><div class="file">samples/05-automation-sop.md</div></article>
-      <article class="sample"><span class="tag">Method</span><h3>How we score &amp; report</h3><p>Our lead-scoring method explained in plain language — plus the weekly report format every client receives.</p><div class="file">samples/README.md</div></article>
+      <article class="sample reveal"><span class="tag">Inbox</span><h3>Inbox triage + draft replies</h3><p>Emails sorted by priority with ready-to-send draft replies and a daily digest format.</p><div class="file">samples/01-inbox-triage-sample.md</div></article>
+      <article class="sample reveal"><span class="tag">Leads</span><h3>B2B lead list with scoring</h3><p>Prospects with contact details, a transparent 0–100 fit score, and a suggested outreach angle for each.</p><div class="file">samples/02-lead-list-sample.csv</div></article>
+      <article class="sample reveal"><span class="tag">Content</span><h3>Content calendar</h3><p>Two weeks of post ideas with hooks, captions, hashtags, and best posting times — scaled to 30 days on paid plans.</p><div class="file">samples/03-content-calendar-sample.md</div></article>
+      <article class="sample reveal"><span class="tag">Research</span><h3>Research report</h3><p>A one-page competitor snapshot with sources, key findings, and recommended next steps.</p><div class="file">samples/04-research-report-sample.md</div></article>
+      <article class="sample reveal"><span class="tag">Automation</span><h3>AI automation SOP</h3><p>Lead → reply → booking → follow-up workflow on free tools, documented so your team can run it without us.</p><div class="file">samples/05-automation-sop.md</div></article>
+      <article class="sample reveal"><span class="tag">Method</span><h3>How we score &amp; report</h3><p>Our lead-scoring method explained in plain language — plus the weekly report format every client receives.</p><div class="file">samples/README.md</div></article>
     </div>
-    <p style="margin-top:18px;font-size:14px">Want the actual sample files? <a href="mailto:nodexstation@gmail.com?subject=Please%20send%20NodeX%20AI%20VA%20sample%20files&body=Hi%20NodeX%2C%0A%0APlease%20send%20me%20the%20AI%20VA%20sample%20files.%0A%0AThanks!">Email us and we'll send them free</a> — no sales call required.</p>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Process</span>
-      <h2>From first email to first delivery in days.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Tell us the tasks</h3><p>Email us your task list — messy is fine. We reply within 1 business day with a plan and exact hours.</p></div>
-      <div class="step"><div class="num">2</div><h3>Approve the trial</h3><p>Pay the $49 trial through Fiverr, Upwork, or Whop. No passwords shared — we work via shared docs and delegated access you control.</p></div>
-      <div class="step"><div class="num">3</div><h3>Watch it get done</h3><p>Daily email updates with links to finished work. AI drafts at machine speed; a human reviews everything.</p></div>
-      <div class="step"><div class="num">4</div><h3>Scale what works</h3><p>Happy? Move to Growth or AI Master. Not happy? Stop — no contract, no hard feelings, keep the deliverables.</p></div>
-    </div>
+    <p style="margin-top:20px;font-size:14.5px">Want the actual sample files? <a href="mailto:nodexstation@gmail.com?subject=Please%20send%20NodeX%20AI%20VA%20sample%20files&body=Hi%20NodeX%2C%0A%0APlease%20send%20me%20the%20AI%20VA%20sample%20files.%0A%0AThanks!">Email us and we'll send them free</a> — no sales call required.</p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="alt" id="faq">
+<section id="faq">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <span class="eyebrow">FAQ</span>
       <h2>Straight answers.</h2>
     </div>
-    <details><summary>Who actually does the work — a human or AI?</summary><p>Both. AI handles drafting, research, formatting, and first-pass analysis at speed. A human (NodeX's team, led by a MERN developer) plans the work, checks every output, and is accountable for quality. You always know which is which in our reports.</p></details>
-    <details><summary>Do I need to share my passwords?</summary><p>No — never. We work through shared Google Docs/Sheets, delegated calendar access, and platform invites (Meta Business Suite, HubSpot, etc.) that you can revoke anytime. Anyone asking for your raw passwords is a red flag; we won't.</p></details>
-    <details><summary>What time zone do you work in?</summary><p>We're based in Bangladesh (GMT+6) and overlap comfortably with US mornings and EU afternoons. Standard turnaround is 24–48 hours; urgent tasks are flagged in your daily update.</p></details>
-    <details><summary>How do I pay?</summary><p>Through Fiverr, Upwork, or a Whop checkout link — whichever you prefer. Platform payment protects you: funds release only when work is delivered. We never ask for informal transfers.</p></details>
-    <details><summary>Can you guarantee results or income?</summary><p>No — and be careful with anyone who does. We guarantee deliverables: hours worked, files produced, deadlines met, and transparent reporting. Revenue depends on your offer and market; our job is to remove the operational drag slowing you down.</p></details>
-    <details><summary>What if I need more than 40 hours?</summary><p>Extra hours are billed at your plan's effective rate (≈ $10/hr introductory), agreed before we start them — never a surprise invoice.</p></details>
-    <details><summary>Which niches do you know best?</summary><p>Realtors, coaches &amp; consultants, dental/medical clinics, e-commerce stores, and small agencies. NodeX already builds AI receptionists for clinics and runs client-hunting systems for local services, so those playbooks are proven, not theoretical.</p></details>
+    <div class="faq-item reveal">
+      <h3 style="margin:0"><button class="faq-q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Who actually does the work — a human or AI?<span class="fx" aria-hidden="true">+</span></button></h3>
+      <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden><p>Both. AI handles drafting, research, formatting, and first-pass analysis at speed. A human (NodeX's team, led by a MERN developer) plans the work, checks every output, and is accountable for quality. You always know which is which in our reports.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <h3 style="margin:0"><button class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Do I need to share my passwords?<span class="fx" aria-hidden="true">+</span></button></h3>
+      <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden><p>No — never. We work through shared Google Docs/Sheets, delegated calendar access, and platform invites (Meta Business Suite, HubSpot, etc.) that you can revoke anytime. Anyone asking for your raw passwords is a red flag; we won't.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <h3 style="margin:0"><button class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">What time zone do you work in?<span class="fx" aria-hidden="true">+</span></button></h3>
+      <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden><p>We're based in Bangladesh (GMT+6) and overlap comfortably with US mornings and EU afternoons. Standard turnaround is 24–48 hours; urgent tasks are flagged in your daily update.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <h3 style="margin:0"><button class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">How do I pay?<span class="fx" aria-hidden="true">+</span></button></h3>
+      <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden><p>Through Fiverr, Upwork, or a Whop checkout link — whichever you prefer. Platform payment protects you: funds release only when work is delivered. We never ask for informal transfers.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <h3 style="margin:0"><button class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Can you guarantee results or income?<span class="fx" aria-hidden="true">+</span></button></h3>
+      <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden><p>No — and be careful with anyone who does. We guarantee deliverables: hours worked, files produced, deadlines met, and transparent reporting. Revenue depends on your offer and market; our job is to remove the operational drag slowing you down.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <h3 style="margin:0"><button class="faq-q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">What if I need more than 40 hours?<span class="fx" aria-hidden="true">+</span></button></h3>
+      <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden><p>Extra hours are billed at your plan's effective rate (≈ $10/hr introductory), agreed before we start them — never a surprise invoice.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <h3 style="margin:0"><button class="faq-q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Which niches do you know best?<span class="fx" aria-hidden="true">+</span></button></h3>
+      <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden><p>Realtors, coaches &amp; consultants, dental/medical clinics, e-commerce stores, and small agencies. NodeX already builds AI receptionists for clinics and runs client-hunting systems for local services, so those playbooks are proven, not theoretical.</p></div>
+    </div>
   </div>
 </section>
 
 <!-- CTA -->
-<section>
+<section style="padding-top:8px">
   <div class="wrap">
-    <div class="cta-box">
+    <div class="cta-box reveal">
       <span class="eyebrow"><i></i> First 5 clients keep intro rates for 3 months</span>
       <h2>Give us 5 hours. Judge us on the work.</h2>
       <p>Email your task list today. You'll get a plan, exact hours, and a payment link within one business day — and finished, human-checked work within the week.</p>
@@ -422,10 +594,46 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:13px;color
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 NodeX Station — AI Virtual Assistant service. Introductory rates; no income guarantee.</span>
+    <span>© 2026 NodeX Station — AI Virtual Assistant service. Introductory rates; no income guarantee. Sample deliverables shown on this page use fictional demo data and are examples of format and quality.</span>
     <span><a href="#services">Services</a> · <a href="#packages">Packages</a> · <a href="#faq">FAQ</a> · <a href="mailto:nodexstation@gmail.com">nodexstation@gmail.com</a></span>
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* Mobile menu */
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  function setMenu(open){
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    if(open){menu.removeAttribute('hidden');}else{menu.setAttribute('hidden','');}
+  }
+  burger.addEventListener('click',function(){setMenu(menu.hasAttribute('hidden'));});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hasAttribute('hidden')){setMenu(false);burger.focus();}});
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var panel=document.getElementById(btn.getAttribute('aria-controls'));
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      if(open){panel.setAttribute('hidden','');}else{panel.removeAttribute('hidden');}
+    });
+  });
+  /* Scroll reveals — graceful fallback: content stays visible without GSAP */
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.gsap&&window.ScrollTrigger&&!reduced){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.fromTo(el,{y:26,opacity:0},{y:0,opacity:1,duration:.7,ease:'power2.out',
+        scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+    });
+    gsap.fromTo('.dash',{y:20,opacity:0},{y:0,opacity:1,duration:.9,ease:'power2.out',delay:.15});
+  }
+})();
+</script>
 </body>
 </html>
