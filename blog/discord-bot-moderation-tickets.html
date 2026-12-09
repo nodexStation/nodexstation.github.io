@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord bot for your server: moderation, tickets and leveling — NodeX Station Blog</title>
+<meta name="description" content="A Discord bot for moderation, tickets and leveling helps a growing server stay tidy, answer support requests privately, and reward active members — without your moderators doing everything by hand.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="../index.html"><span>NodeX <strong>Station</strong></span></a>
+<nav class="site-nav"><a href="../index.html">Home</a><a href="index.html">Blog</a></nav>
+</div></header>
+<main class="blog"><article class="article container">
+<p class="meta">9 Dec 2026 · Main keyword: discord bot moderation tickets</p>
+<h1>Discord bot for your server: moderation, tickets and leveling</h1>
+<p class="lead">A small Discord server runs itself. A growing one does not: spam arrives at 2am, support questions bury the chat, and your most active members get no recognition. A Discord bot for moderation, tickets and leveling handles those three jobs consistently, so your moderators spend their time on people instead of housekeeping.</p>
+<p>This article is for community owners, creators and small teams whose server has outgrown manual moderation. It covers what a useful bot actually needs, the order to set it up in, and the mistakes that turn a helpful bot into an annoyance members mute on day one.</p>
+<h2>What you actually need</h2>
+<ul>
+<li><strong>Moderation actions with a paper trail.</strong> Warn, mute, kick and ban commands, each logged with who acted, on whom, and why. When a member disputes an action, the log settles it in seconds.</li>
+<li><strong>Automatic filters for the obvious problems.</strong> Spam links, invite links to other servers, repeated messages and mass mentions caught automatically, with the message removed and the member warned — before a moderator even sees it.</li>
+<li><strong>A ticket system for private support.</strong> A button or command opens a private channel between the member and your staff, so account problems, payment questions and reports never play out in public chat. Closed tickets keep a transcript.</li>
+<li><strong>Leveling that rewards real activity.</strong> Experience points for genuine participation, levels members can check, and roles granted automatically at milestones. It gives regulars a reason to stay and newcomers a visible path in.</li>
+<li><strong>Welcome and role basics.</strong> A clear welcome message, rules in one place, and self-assignable or automatic roles so new members land in the right channels without staff help.</li>
+<li><strong>Settings your staff can change without code.</strong> Prefix or slash commands, log channel, ticket category and level rewards adjustable in configuration — because your server's needs will change after launch week.</li>
+</ul>
+<h2>Step by step: setting up discord bot moderation tickets</h2>
+<ol>
+<li>Write your server rules first, in plain language, and pin them. A bot enforces rules; it cannot invent them. Every automatic action should point back to a rule members can read.</li>
+<li>Create the bot application and invite it with only the permissions it needs. Give it a role below your staff roles, so it can act on regular members but never outrank your moderators.</li>
+<li>Set up moderation first: commands, the mod-log channel, and the automatic filters. Test each action on a test account, and confirm every action lands in the log with a reason.</li>
+<li>Add tickets next. Create the ticket category, decide which staff roles can see tickets, and test the full flow — open, reply, close — checking that the transcript is saved where staff can find it.</li>
+<li>Turn on leveling last, with modest rewards. Set experience gains so steady participation beats message spam, and add level roles that mean something in your community, not just bigger numbers.</li>
+<li>Announce the bot to members with a short guide: what it does, how to open a ticket, and how levels work. Then watch the mod log daily for the first week and tune the filters to your server's real traffic.</li>
+</ol>
+<h2>Mistakes to avoid</h2>
+<ul>
+<li><strong>Giving the bot administrator permission “just in case”.</strong> If the bot token ever leaks, an admin bot hands over your whole server. Grant the specific permissions each feature needs, nothing more.</li>
+<li><strong>Filters so strict they punish normal chat.</strong> A filter that deletes ordinary messages teaches members to distrust the bot. Start with clear abuse — spam, scam links, mass mentions — and tighten only where real problems appear.</li>
+<li><strong>Tickets with no staff routine behind them.</strong> A ticket system that nobody checks is worse than none, because members expect an answer. Agree who watches tickets and how fast, before you switch the feature on.</li>
+<li><strong>Leveling that rewards spam.</strong> If experience comes from message count alone, members will farm it. Add cooldowns between gains and reward participation spread over time, not bursts of noise.</li>
+</ul>
+<h2>How NodeX's starter helps</h2>
+<p>The Discord Bot Starter is a complete Discord bot in Node.js with discord.js v14, covering the three jobs above: moderation commands and logging, a ticket system for private support, and leveling with member progress. It is built full, not a demo, so you configure it for your server — your rules, your channels, your roles — instead of writing the moderation, ticket and leveling plumbing from scratch.</p><div class="cta-box">
+<h2>Start from a complete Discord bot</h2>
+<p>The Discord Bot Starter gives your server moderation, tickets and leveling in one Node.js bot — $39.</p>
+<p><a class="btn btn-accent" href="https://nodex5.gumroad.com/l/discord-bot-starter">Get the Discord Bot Starter →</a></p>
+<p>Want it custom-built for your community instead? Email <a href="mailto:nodexstation@gmail.com">nodexstation@gmail.com</a>.</p>
+</div>
+<p class="back"><a href="index.html">← All blog posts</a></p>
+</article></main>
+</body></html>
