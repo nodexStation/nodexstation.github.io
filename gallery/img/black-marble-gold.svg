@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/>
+</filter>
+<radialGradient id="vig" cx="50%" cy="46%" r="78%">
+  <stop offset="58%" stop-color="#000" stop-opacity="0"/>
+  <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+</radialGradient>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>
+<filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d0b10"/><stop offset="100%" stop-color="#1c1512"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<circle cx="820" cy="420" r="420" fill="#ff9a3c" opacity="0.14" filter="url(#soft)"/>
+<circle cx="220" cy="1560" r="380" fill="#d9a441" opacity="0.10" filter="url(#soft)"/>
+<polyline points="635,-40 703,120 683,280 716,440 728,600 817,760 830,920 840,1080 789,1240 719,1400 760,1560 796,1720 778,1880" fill="none" stroke="#d9a441" stroke-width="3.4" opacity="0.56"/><polyline points="752,-40 738,120 824,280 828,440 811,600 797,760 766,920 743,1080 683,1240 766,1400 774,1560 712,1720 747,1880" fill="none" stroke="#8d8578" stroke-width="2.4" opacity="0.59"/><polyline points="480,-40 466,120 394,280 410,440 479,600 483,760 445,920 357,1080 329,1240 364,1400 319,1560 364,1720 282,1880" fill="none" stroke="#8d8578" stroke-width="2.9" opacity="0.50"/><polyline points="-69,-40 -7,120 16,280 -22,440 -24,600 11,760 59,920 -22,1080 65,1240 150,1400 148,1560 150,1720 169,1880" fill="none" stroke="#d9a441" stroke-width="4.1" opacity="0.75"/><polyline points="590,-40 524,120 459,280 484,440 434,600 381,760 360,920 289,1080 246,1240 313,1400 241,1560 252,1720 263,1880" fill="none" stroke="#8d8578" stroke-width="2.5" opacity="0.36"/><polyline points="223,-40 175,120 260,280 281,440 324,600 372,760 310,920 374,1080 324,1240 314,1400 282,1560 353,1720 378,1880" fill="none" stroke="#8d8578" stroke-width="2.7" opacity="0.46"/><polyline points="347,-40 297,120 294,280 339,440 295,600 229,760 245,920 262,1080 190,1240 141,1400 132,1560 139,1720 106,1880" fill="none" stroke="#d9a441" stroke-width="3.1" opacity="0.52"/><polyline points="572,-40 486,120 487,280 492,440 445,600 510,760 511,920 486,1080 413,1240 411,1400 500,1560 502,1720 430,1880" fill="none" stroke="#8d8578" stroke-width="3.2" opacity="0.69"/><polyline points="998,-40 984,120 971,280 1024,440 1021,600 1023,760 958,920 1002,1080 1086,1240 1171,1400 1198,1560 1152,1720 1228,1880" fill="none" stroke="#8d8578" stroke-width="1.5" opacity="0.57"/><polyline points="791,-40 806,120 828,280 902,440 952,600 905,760 912,920 935,1080 937,1240 1004,1400 1088,1560 1068,1720 1119,1880" fill="none" stroke="#d9a441" stroke-width="2.8" opacity="0.54"/><polyline points="965,-40 943,120 1015,280 1101,440 1075,600 1001,760 922,920 925,1080 1005,1240 1089,1400 1061,1560 1118,1720 1032,1880" fill="none" stroke="#8d8578" stroke-width="4.1" opacity="0.80"/><polyline points="798,-40 770,120 698,280 621,440 611,600 653,760 613,920 632,1080 619,1240 610,1400 660,1560 668,1720 731,1880" fill="none" stroke="#8d8578" stroke-width="3.5" opacity="0.31"/><polyline points="-39,-40 -122,120 -116,280 -47,440 -37,600 -13,760 70,920 57,1080 68,1240 14,1400 -55,1560 -122,1720 -54,1880" fill="none" stroke="#d9a441" stroke-width="2.1" opacity="0.76"/><polyline points="44,-40 6,120 -50,280 3,440 88,600 109,760 182,920 127,1080 176,1240 135,1400 112,1560 121,1720 74,1880" fill="none" stroke="#8d8578" stroke-width="3.7" opacity="0.32"/><polyline points="881,-40 955,120 951,280 906,440 875,600 869,760 929,920 984,1080 922,1240 931,1400 847,1560 909,1720 981,1880" fill="none" stroke="#8d8578" stroke-width="3.3" opacity="0.59"/>
+
+<rect width="1080" height="1920" filter="url(#grain)" opacity="0.10"/>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
