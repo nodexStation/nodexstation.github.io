@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- resume-builder-v2.2 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -81,12 +82,13 @@ select.role-select{max-width:340px}
 .page-badge{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;color:var(--cream)}
 .page-badge.over{border-color:#ff9d6b;color:#ff9d6b}
 .preview-bar .spacer{flex:1}
-.sheet-viewport{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:14px;padding:16px;overflow:hidden}
+.sheet-viewport{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:14px;padding:16px;overflow:auto;-webkit-overflow-scrolling:touch}
 .sheet-scale{transform-origin:top left}
 .resume-sheet{--rs-accent:#b33f00;width:794px;min-height:1123px;background:#fff;color:#1c1c1c;border-radius:4px;padding:54px 58px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.52;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow-wrap:break-word}
 .resume-sheet h1{font-size:31px;margin:0;color:#111;line-height:1.15;letter-spacing:0}
 .resume-sheet .rs-title{font-size:16.5px;font-weight:700;color:#444;margin:4px 0 7px}
-.resume-sheet .rs-contact{font-size:13.5px;color:#555}
+.resume-sheet .rs-contact{font-size:13.5px;color:#555;overflow-wrap:anywhere}
+.resume-sheet h1{overflow-wrap:anywhere}
 .resume-sheet h2{font-size:14.5px;text-transform:uppercase;letter-spacing:.13em;color:#111;border-bottom:1.5px solid #111;padding-bottom:5px;margin:24px 0 10px}
 .resume-sheet p{margin:0 0 9px;color:#222}
 .resume-sheet ul{margin:5px 0 12px 20px;padding:0;color:#222}
@@ -99,8 +101,9 @@ select.role-select{max-width:340px}
 .resume-sheet .rs-ghost-line.mid{width:78%}
 /* Templates (all single-column, standard headings = ATS-safe) */
 .resume-sheet.tpl-classic h1,.resume-sheet.tpl-classic .rs-title,.resume-sheet.tpl-classic .rs-contact{text-align:center}
-.resume-sheet.tpl-classic h1{font-family:Georgia,'Times New Roman',serif;font-size:34px}
-.resume-sheet.tpl-classic h2{text-align:center;border-bottom:1px solid #999}
+.resume-sheet.tpl-classic h1{font-family:Georgia,'Times New Roman',serif;font-size:34px;color:var(--rs-accent)}
+.resume-sheet.tpl-classic .rs-title{color:var(--rs-accent)}
+.resume-sheet.tpl-classic h2{text-align:center;border-bottom:2px solid var(--rs-accent)}
 .resume-sheet.tpl-modern{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
 .resume-sheet.tpl-modern h1{color:var(--rs-accent)}
 .resume-sheet.tpl-modern .rs-title{color:var(--rs-accent);font-weight:600}
@@ -108,7 +111,7 @@ select.role-select{max-width:340px}
 .resume-sheet.tpl-minimal{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14.5px}
 .resume-sheet.tpl-minimal h1{font-weight:600;letter-spacing:.01em}
 .resume-sheet.tpl-minimal .rs-title{color:var(--rs-accent);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
-.resume-sheet.tpl-minimal h2{border-bottom:1px solid #ddd;color:#888;font-size:12.5px;letter-spacing:.22em}
+.resume-sheet.tpl-minimal h2{border-bottom:1.5px solid var(--rs-accent);color:var(--rs-accent);font-size:12.5px;letter-spacing:.22em}
 .resume-sheet.tpl-developer{font-family:Verdana,Geneva,Arial,sans-serif;font-size:13.8px;line-height:1.45;padding:44px 50px}
 .resume-sheet.tpl-developer h1{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:27px;color:var(--rs-accent)}
 .resume-sheet.tpl-developer .rs-title{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:#333}
@@ -156,22 +159,36 @@ select.role-select{max-width:340px}
 .kw-chip.matched{border-color:#5d8a3c;background:rgba(155,225,93,.1)}
 .kw-chip button{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0 0 0 7px;min-height:28px}
 
-/* v2.1: minimal hero so builder+preview are visible immediately */
-.tools-main{padding-top:104px}
-.tools-main h1{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:8px 0 8px}
-.tools-main p.lead{font-size:1.02rem;margin-bottom:10px}
-.start-row{margin:12px 0 2px}
-body{padding-bottom:76px}
-.action-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:90;display:flex;gap:8px;background:rgba(23,13,5,.96);border:1px solid var(--border);border-radius:999px;padding:8px;box-shadow:0 16px 44px rgba(0,0,0,.55);max-width:calc(100vw - 20px)}
-.action-bar button{background:transparent;border:1px solid var(--border);color:var(--cream);font:inherit;font-weight:700;font-size:.9rem;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;white-space:nowrap}
+/* v2.2: compact hero — builder + preview visible immediately, tool first */
+html{scroll-padding-top:92px;scroll-padding-bottom:128px}
+.tools-main{padding-top:84px;padding-bottom:120px}
+.tools-main .meta{font-size:.85rem;margin:0}
+.tools-main h1{font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.15;margin:2px 0 4px}
+.tools-main p.lead{font-size:.96rem;line-height:1.45;margin:0}
+.privacy-note{display:none}
+.start-row{margin:9px 0 0;gap:8px}
+.start-row .btn{min-height:42px;padding:8px 16px;font-size:.9rem}
+#builderPanel{margin-top:12px;padding:18px}
+.progress-wrap{margin-bottom:12px}
+section,.step-card,.preview-col,#scorePanel{scroll-margin-top:92px;scroll-margin-bottom:128px}
+@media(min-width:980px){.preview-col{max-height:calc(100vh - 200px);overflow-y:auto;padding-right:2px}}
+@media(max-width:979px){.mobile-tabs{margin:8px 0;padding:4px}.mobile-tabs button{min-height:40px;padding:8px 6px}}
+body{padding-bottom:118px}
+.action-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:90;display:flex;gap:6px;background:rgba(23,13,5,.96);border:1px solid var(--border);border-radius:999px;padding:6px;box-shadow:0 16px 44px rgba(0,0,0,.55);max-width:calc(100vw - 16px)}
+.action-bar button{background:transparent;border:1px solid var(--border);color:var(--cream);font:inherit;font-weight:700;font-size:.88rem;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;white-space:nowrap}
 .action-bar button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .action-bar button:hover{border-color:var(--accent)}
-@media(max-width:560px){.action-bar button{padding:10px 11px;font-size:.84rem}}
-.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:92px;z-index:95;background:#241708;border:1px solid var(--accent);color:var(--cream);border-radius:14px;padding:13px 20px;font-weight:700;font-size:.95rem;box-shadow:0 16px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.restored-banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;padding:14px 18px;margin:14px 0;color:var(--cream);font-weight:600}
-.restored-banner .btn{min-height:44px;padding:9px 18px;font-size:.92rem}
-@media print{.action-bar,.toast{display:none!important}body{padding-bottom:0}}
+@media(max-width:560px){.action-bar button{padding:8px 10px;font-size:.83rem}}
+.toast{position:fixed;top:84px;right:16px;left:auto;transform:translateY(-10px);z-index:96;background:#241708;border:1px solid var(--accent);color:var(--cream);border-radius:14px;padding:12px 18px;font-weight:700;font-size:.95rem;box-shadow:0 16px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(420px,calc(100vw - 32px));text-align:left}
+.toast.show{opacity:1;transform:translateY(0)}
+/* Custom confirm modal (never native confirm/alert) */
+.modal-overlay{position:fixed;inset:0;z-index:120;background:rgba(5,2,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-card{background:#1d1006;border:1px solid var(--accent);border-radius:18px;padding:26px;max-width:440px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.modal-card h3{margin:0 0 8px;color:var(--cream);font-size:1.2rem}
+.modal-card p{margin:0 0 20px;color:var(--muted-text);line-height:1.55}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.modal-actions .btn{min-height:46px;padding:10px 20px;font-size:.94rem}
+@media print{.action-bar,.toast,.modal-overlay{display:none!important}body{padding-bottom:0}}
 @media print{
   body{background:#fff!important;color:#111!important}
   body::after{display:none!important}
@@ -477,6 +494,16 @@ body{padding-bottom:76px}
 <button type="button" id="barDocBtn" class="primary">⬇ Word</button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-overlay" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card">
+<h3 id="modalTitle"></h3>
+<p id="modalMsg"></p>
+<div class="modal-actions">
+<button type="button" class="btn btn-ghost" id="modalCancelBtn">Cancel</button>
+<button type="button" class="btn btn-accent" id="modalConfirmBtn">Replace</button>
+</div>
+</div>
+</div>
 
 <!-- Print-only resume sheet: filled by JS, the only thing that prints -->
 <div id="printSheet" aria-hidden="true"></div>
@@ -871,31 +898,40 @@ function parseResumeText(text) {
   return d;
 }
 
-function completeness(d) {
-  var pts = 0;
-  if (d.fullName) pts += 10;
-  if (d.jobTitle) pts += 8;
-  if (/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(d.email || "")) pts += 8;
+function completenessInfo(d) {
+  var pts = 0, missing = [];
+  var hasName = !!(d.fullName && d.fullName.trim());
+  var hasEmail = /^[\w.+-]+@[\w-]+\.[\w.]+$/.test((d.email || "").trim());
+  if (hasName) pts += 10; else missing.push("your name");
+  if (d.jobTitle) pts += 6;
+  if (hasEmail) pts += 8; else missing.push("a valid email");
   if ((d.phone || "").replace(/\D/g, "").length >= 9) pts += 7;
-  if (d.location) pts += 3;
-  if (d.website) pts += 4;
+  if (d.location) pts += 2;
+  if (d.website) pts += 3;
   var sw = wordCount(d.summary);
-  pts += sw >= 40 ? 14 : sw >= 15 ? 8 : sw > 0 ? 4 : 0;
+  pts += sw >= 40 ? 12 : sw >= 15 ? 7 : sw > 0 ? 3 : 0;
   var exp = (d.experience || []).filter(function (e) { return e.role || e.company; });
   var expBullets = exp.reduce(function (a, e) { return a + cleanLines(e.bullets).length; }, 0);
-  pts += exp.length ? 10 + Math.min(10, expBullets * 2) : 0;
+  pts += exp.length ? 8 + Math.min(10, expBullets * 2) : 0;
   var proj = (d.projects || []).filter(function (p) { return p.name; });
-  pts += proj.length ? 8 : 0;
+  pts += proj.length ? 7 : 0;
   var edu = (d.education || []).filter(function (e) { return e.degree || e.school; });
-  pts += edu.length ? 8 : 0;
+  pts += edu.length ? 7 : 0;
   var skillCount = (d.skills || "").split(",").filter(function (s) { return s.trim(); }).length;
   pts += skillCount >= 8 ? 10 : skillCount >= 4 ? 6 : skillCount > 0 ? 3 : 0;
-  return Math.min(100, pts);
+  if (d.languages && d.languages.trim()) pts += 5;
+  if (d.certifications && d.certifications.trim()) pts += 5;
+  pts = Math.min(100, pts);
+  /* Required gate: no name/email = never "ready", capped below the ready line */
+  if (missing.length === 1) pts = Math.min(pts, 84);
+  if (missing.length >= 2) pts = Math.min(pts, 74);
+  return { pct: pts, missing: missing, ready: !missing.length && pts >= 90 };
 }
+function completeness(d) { return completenessInfo(d).pct; }
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { scoreResume: scoreResume, extractJobKeywords: extractJobKeywords,
-    resumeToText: resumeToText, parseResumeText: parseResumeText, completeness: completeness };
+    resumeToText: resumeToText, parseResumeText: parseResumeText, completeness: completeness, completenessInfo: completenessInfo };
 }
 </script>
 
@@ -1141,9 +1177,10 @@ if (typeof document !== "undefined") {
     var avail = viewport.clientWidth - 32;
     var scale = zoomMode === "fit" ? Math.min(1, avail / 794) : 1;
     scaleEl.style.transform = "scale(" + scale + ")";
-    scaleEl.style.width = "794px";
+    scaleEl.style.width = zoomMode === "actual" ? "810px" : "794px";
     viewport.style.height = (sheet.offsetHeight * scale + 32) + "px";
     viewport.style.overflowX = zoomMode === "actual" ? "auto" : "hidden";
+    viewport.style.overflowY = "hidden";
     var pages = Math.max(1, Math.ceil((sheet.offsetHeight - 40) / 1123));
     var badge = $("pageBadge");
     badge.textContent = "≈ " + pages + (pages === 1 ? " page" : " pages");
@@ -1177,11 +1214,18 @@ if (typeof document !== "undefined") {
     sheet.innerHTML = renderResume(d);
     fitPreview();
     /* completeness + step badges */
-    var pct = completeness(d);
+    var info = completenessInfo(d), pct = info.pct;
     $("progressBar").style.width = pct + "%";
     $("progressBarWrap").setAttribute("aria-valuenow", pct);
-    $("progressLabel").textContent = "Resume completeness: " + pct + "%" +
-      (pct >= 90 ? " — ready to download 🎉" : pct >= 60 ? " — nearly there" : "");
+    var pageCount = Math.max(1, Math.ceil((sheet.offsetHeight - 40) / 1123));
+    var totalWords = wordCount(resumeToText(d));
+    var note = "";
+    if (info.missing.length) note = " — add " + info.missing.join(" and ") + " to finish";
+    else if (info.ready && pageCount > 1) note = " — complete, but ≈" + pageCount + " pages: trim to one page if you can";
+    else if (info.ready && totalWords < 400) note = " — complete, but thin (" + totalWords + " words): add results to bullets";
+    else if (info.ready) note = " — ready to download 🎉";
+    else if (pct >= 60) note = " — nearly there";
+    $("progressLabel").textContent = "Resume completeness: " + pct + "%" + note;
     $("doneContact").hidden = !(d.fullName && d.jobTitle && /@/.test(d.email) && d.phone.replace(/\D/g, "").length >= 9);
     $("doneSummary").hidden = wordCount(d.summary) < 25;
     $("doneExp").hidden = !d.experience.some(function (e) { return (e.role || e.company) && cleanLines(e.bullets).length >= 2; });
@@ -1246,11 +1290,17 @@ if (typeof document !== "undefined") {
     $("summaryStarters").querySelectorAll("[data-starter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var text = help.starters[Number(btn.dataset.starter)];
-        if ($("summary").value.trim() && !confirm("Replace your current summary with this starter?")) return;
-        $("summary").value = text;
-        update();
-        $("summary").focus();
-        feedback("Starter inserted — replace the [brackets] with your real numbers ✓");
+        var applyStarter = function () {
+          $("summary").value = text;
+          update();
+          $("summary").focus();
+          feedback("Starter inserted — replace the [brackets] with your real numbers ✓");
+        };
+        if ($("summary").value.trim()) {
+          askConfirm("Replace your summary?", "Your current summary will be replaced by this starter text.",
+            "Replace", "Keep mine", applyStarter,
+            function () { toast("Kept your summary ✓"); });
+        } else applyStarter();
       });
     });
     $("skillChips").innerHTML = help.skills.map(function (s) {
@@ -1322,7 +1372,7 @@ if (typeof document !== "undefined") {
       'aria-label="Accent colour: ' + a.name + '" title="' + a.name + '" style="background:' + a.hex + '"></button>';
   }).join("");
   $("swatchRow").querySelectorAll(".swatch").forEach(function (s) {
-    s.addEventListener("click", function () { accent = s.dataset.hex; syncSwatches(); update(); });
+    s.addEventListener("click", function () { accent = s.dataset.hex; syncSwatches(); update(); toast("Accent: " + s.title + " ✓"); });
   });
 
   /* ---------- Mobile tabs ---------- */
@@ -1365,18 +1415,44 @@ if (typeof document !== "undefined") {
     toast(msg);
     setTimeout(function () { $("actionFeedback").textContent = ""; }, 3500);
   }
+  var modalOnYes = null, modalOnNo = null;
+  function askConfirm(title, msg, confirmLabel, cancelLabel, onYes, onNo) {
+    $("modalTitle").textContent = title;
+    $("modalMsg").textContent = msg;
+    $("modalConfirmBtn").textContent = confirmLabel;
+    $("modalCancelBtn").textContent = cancelLabel;
+    modalOnYes = onYes; modalOnNo = onNo;
+    $("confirmModal").hidden = false;
+    $("modalConfirmBtn").focus();
+  }
+  function closeModal(yes) {
+    $("confirmModal").hidden = true;
+    var fn = yes ? modalOnYes : modalOnNo;
+    modalOnYes = modalOnNo = null;
+    if (fn) fn();
+  }
+  $("modalConfirmBtn").addEventListener("click", function () { closeModal(true); });
+  $("modalCancelBtn").addEventListener("click", function () { closeModal(false); });
+  $("confirmModal").addEventListener("click", function (e) { if (e.target === this) closeModal(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("confirmModal").hidden) closeModal(false);
+  });
   function loadSample() {
-    if (hasContent(collect()) && !confirm("Load the sample? Your current draft will be replaced (it auto-saves, so this overwrites it).")) return;
-    loadData(JSON.parse(JSON.stringify(SAMPLE)));
-    feedback("Sample loaded — edit anything, it's yours now ✓");
-    if (window.innerWidth < 980) setTab("preview");
-    $("builderPanel").scrollIntoView({ behavior: "smooth" });
+    var doLoad = function () {
+      loadData(JSON.parse(JSON.stringify(SAMPLE)));
+      toast("Sample loaded ✓");
+      if (window.innerWidth < 980) setTab("preview");
+      document.querySelector(".preview-col").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    if (hasContent(collect())) {
+      askConfirm("Replace draft with sample?",
+        "Your current draft will be replaced by the finished example (it auto-saves, so this overwrites it).",
+        "Replace", "Cancel", doLoad,
+        function () { toast("Kept your draft ✓"); });
+    } else doLoad();
   }
   $("sampleBtn").addEventListener("click", loadSample);
-  $("startSampleBtn").addEventListener("click", function () {
-    loadSample();
-    $("builderPanel").scrollIntoView({ behavior: "smooth" });
-  });
+  $("startSampleBtn").addEventListener("click", loadSample);
   $("startBlankBtn").addEventListener("click", function () {
     $("builderPanel").scrollIntoView({ behavior: "smooth" });
     setTab("edit");
@@ -1398,7 +1474,18 @@ if (typeof document !== "undefined") {
       msg.className = "field-msg bad";
       return;
     }
-    if (hasContent(collect()) && !confirm("Import will replace your current draft. Continue?")) return;
+    if (hasContent(collect())) {
+      askConfirm("Replace draft with import?",
+        "Importing will replace your current draft with the pasted resume.",
+        "Replace", "Cancel",
+        function () { doImport(text); },
+        function () { toast("Kept your draft ✓"); });
+      return;
+    }
+    doImport(text);
+  });
+  function doImport(text) {
+    var msg = $("importMsg");
     var d = parseResumeText(text);
     d.template = template; d.accent = accent; d.role = $("roleSelect").value;
     loadData(d);
@@ -1415,14 +1502,23 @@ if (typeof document !== "undefined") {
     msg.className = "field-msg good";
     feedback("Resume imported ✓");
     if (window.innerWidth < 980) setTab("preview");
-  });
+  }
   $("clearBtn").addEventListener("click", function () {
-    if (hasContent(collect()) && !confirm("Clear everything and start over? Your saved draft will be deleted.")) return;
+    if (hasContent(collect())) {
+      askConfirm("Clear everything?",
+        "Your whole draft, including the saved copy in this browser, will be deleted.",
+        "Clear it", "Keep my draft", doClear,
+        function () { toast("Kept your draft ✓"); });
+      return;
+    }
+    doClear();
+  });
+  function doClear() {
     try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OLD_KEY); } catch (e) {}
     loadData({ experience: [{}], projects: [{}], education: [{}] });
     feedback("Cleared — fresh start ✓");
     setTab("edit");
-  });
+  }
   ["exp","proj","edu"].forEach(function (kind) {
     var btnId = kind === "exp" ? "addExpBtn" : kind === "proj" ? "addProjBtn" : "addEduBtn";
     $(btnId).addEventListener("click", function () {
@@ -1442,9 +1538,18 @@ if (typeof document !== "undefined") {
   }
   $("printBtn").addEventListener("click", function () {
     var d = update();
-    if (!d.fullName.trim() && !confirm("Your name is empty — the PDF will say “Your Name”. Download anyway?")) return;
-    $("printSheet").innerHTML = '<div class="resume-sheet tpl-' + template + '" style="--rs-accent:' + accent + '">' + renderResume(d) + "</div>";
-    window.print();
+    var doPrint = function () {
+      $("printSheet").innerHTML = '<div class="resume-sheet tpl-' + template + '" style="--rs-accent:' + accent + '">' + renderResume(collect()) + "</div>";
+      window.print();
+    };
+    if (!d.fullName.trim()) {
+      askConfirm("Your name is empty",
+        "The PDF will say “Your Name” at the top. Download anyway, or add your name first?",
+        "Download anyway", "Add name first", doPrint,
+        function () { setTab("edit"); $("fullName").focus(); toast("Add your name, then download ✓"); });
+      return;
+    }
+    doPrint();
   });
   $("docBtn").addEventListener("click", function () {
     var d = update();
