@@ -155,6 +155,23 @@ select.role-select{max-width:340px}
 .kw-chip{border:1px solid var(--accent);color:var(--cream);border-radius:999px;padding:6px 14px;font-size:.87rem;font-weight:600}
 .kw-chip.matched{border-color:#5d8a3c;background:rgba(155,225,93,.1)}
 .kw-chip button{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0 0 0 7px;min-height:28px}
+
+/* v2.1: minimal hero so builder+preview are visible immediately */
+.tools-main{padding-top:104px}
+.tools-main h1{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:8px 0 8px}
+.tools-main p.lead{font-size:1.02rem;margin-bottom:10px}
+.start-row{margin:12px 0 2px}
+body{padding-bottom:76px}
+.action-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:90;display:flex;gap:8px;background:rgba(23,13,5,.96);border:1px solid var(--border);border-radius:999px;padding:8px;box-shadow:0 16px 44px rgba(0,0,0,.55);max-width:calc(100vw - 20px)}
+.action-bar button{background:transparent;border:1px solid var(--border);color:var(--cream);font:inherit;font-weight:700;font-size:.9rem;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;white-space:nowrap}
+.action-bar button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.action-bar button:hover{border-color:var(--accent)}
+@media(max-width:560px){.action-bar button{padding:10px 11px;font-size:.84rem}}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:92px;z-index:95;background:#241708;border:1px solid var(--accent);color:var(--cream);border-radius:14px;padding:13px 20px;font-weight:700;font-size:.95rem;box-shadow:0 16px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.restored-banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;padding:14px 18px;margin:14px 0;color:var(--cream);font-weight:600}
+.restored-banner .btn{min-height:44px;padding:9px 18px;font-size:.92rem}
+@media print{.action-bar,.toast{display:none!important}body{padding-bottom:0}}
 @media print{
   body{background:#fff!important;color:#111!important}
   body::after{display:none!important}
@@ -185,7 +202,7 @@ select.role-select{max-width:340px}
 <div class="prose">
 <p class="meta"><a href="index.html">Free tools</a> · For job seekers &amp; freelancers</p>
 <h1>Free ATS Resume Builder &amp; Score Checker</h1>
-<p class="lead">Build a clean, ATS-friendly resume with a live A4 preview, writing help and 4 templates — download PDF or Word free — then score it against the job you actually want, with line-by-line fixes and keyword match. No signup, no watermark, no download limits.</p>
+<p class="lead">Live A4 preview · 4 templates · writing help · PDF &amp; Word download · score vs the job you want. No signup, no watermark, no download limits.</p>
 <p class="privacy-note">Free forever — your resume never leaves your browser</p>
 <div class="start-row">
 <button type="button" class="btn btn-accent" id="startSampleBtn">▶ See a finished example</button>
@@ -194,26 +211,18 @@ select.role-select{max-width:340px}
 </div>
 </div>
 
-<!-- adsterra:728x90 -->
-<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
-<script>
-  atOptions = {
-    'key' : 'cf922e502436c84c9008061857750944',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/cf922e502436c84c9008061857750944"></script>
-</div>
-<!-- /adsterra:728x90 -->
 
 <nav class="mobile-tabs" aria-label="Builder views">
 <button type="button" id="tabEdit" aria-pressed="true">✏️ Edit</button>
 <button type="button" id="tabPreview" aria-pressed="false">👁 Preview</button>
 <button type="button" id="tabScore" aria-pressed="false">🎯 Score</button>
 </nav>
+
+<div class="restored-banner" id="restoredBanner" hidden>
+<span>📄 Your saved draft was restored from this browser.</span>
+<button type="button" class="btn btn-ghost" id="restoredFreshBtn">Start fresh</button>
+<button type="button" class="btn btn-ghost" id="restoredKeepBtn">Keep editing it</button>
+</div>
 
 <section class="tool-panel" aria-label="ATS resume builder tool" id="builderPanel">
 <div class="progress-wrap">
@@ -316,8 +325,9 @@ select.role-select{max-width:340px}
 <div class="step-card">
 <div class="step-head"><span class="step-num">8</span><h3>Download — free, no watermark</h3></div>
 <div class="btn-row" style="margin-top:6px">
-<button type="button" class="btn btn-accent" id="printBtn">⬇ Download PDF</button>
+<button type="button" class="btn btn-accent" id="printBtn">🖨 Print / Save as PDF</button>
 <button type="button" class="btn btn-ghost" id="docBtn">⬇ Download Word (.doc)</button>
+<button type="button" class="btn btn-ghost" id="txtBtn">⬇ Download .txt</button>
 <button type="button" class="btn btn-ghost" id="copyTextBtn">Copy plain text</button>
 </div>
 <div class="btn-row">
@@ -325,7 +335,7 @@ select.role-select{max-width:340px}
 <button type="button" class="btn btn-ghost" id="clearBtn">Clear / start over</button>
 <span class="copy-feedback" id="actionFeedback" role="status" aria-live="polite"></span>
 </div>
-<p class="hint">PDF: in the print dialog choose “Save as PDF” — only the clean resume prints. Your draft auto-saves in this browser only; nothing is uploaded, ever.</p>
+<p class="hint">Word and .txt save a file in one click. For PDF, the print dialog opens — choose “Save as PDF” there; only the clean resume prints. Your draft auto-saves in this browser only; nothing is uploaded, ever.</p>
 </div>
 
 </div><!-- /editor-col -->
@@ -390,6 +400,21 @@ select.role-select{max-width:340px}
 </div>
 </section>
 
+<!-- adsterra:728x90 -->
+<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
+<script>
+  atOptions = {
+    'key' : 'cf922e502436c84c9008061857750944',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/cf922e502436c84c9008061857750944"></script>
+</div>
+<!-- /adsterra:728x90 -->
+
 <div class="prose">
 <h2>How to build a resume that survives the ATS</h2>
 <ol>
@@ -445,14 +470,17 @@ select.role-select{max-width:340px}
 <nav aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../blog/index.html">Blog</a><a href="index.html">Free tools</a><a href="mailto:nodexstation@gmail.com">Email</a></nav>
 </div></footer>
 
+<nav class="action-bar" aria-label="Quick actions">
+<button type="button" id="barSampleBtn">▶ Sample</button>
+<button type="button" id="barTemplateBtn">🎨 Templates</button>
+<button type="button" id="barScoreBtn">🎯 Score</button>
+<button type="button" id="barDocBtn" class="primary">⬇ Word</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <!-- Print-only resume sheet: filled by JS, the only thing that prints -->
 <div id="printSheet" aria-hidden="true"></div>
 
-<!-- adsterra:socialbar -->
-<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
-<script data-cfasync="false" src="https://bauval.org/14/157284458b40cbce32599e404352006d"></script>
-</div>
-<!-- /adsterra:socialbar -->
 
 <script>
 "use strict";
@@ -690,6 +718,24 @@ function scoreResume(text, jobText) {
   var earned = checks.reduce(function (a, c) { return a + c.points; }, 0);
   var possible = checks.reduce(function (a, c) { return a + c.max; }, 0);
   var total = possible ? Math.round(100 * earned / possible) : 0;
+  if (possible !== 100) {
+    /* Rescale category points/maxima so the breakdown sums exactly to the total */
+    var factor = 100 / possible, accMax = 0;
+    checks.forEach(function (c, i) {
+      var last = i === checks.length - 1;
+      c.max = last ? 100 - accMax : Math.round(c.max * factor);
+      accMax += c.max;
+      c.points = Math.max(0, Math.min(c.max, Math.round(c.points * factor)));
+    });
+    var diff = total - checks.reduce(function (a, c) { return a + c.points; }, 0);
+    var byRoom = checks.slice().sort(function (a, b) { return b.max - a.max; });
+    for (var i = 0; diff !== 0 && i < byRoom.length; i++) {
+      var room = diff > 0 ? byRoom[i].max - byRoom[i].points : byRoom[i].points;
+      var adj = Math.max(-room, Math.min(room, diff));
+      byRoom[i].points += adj;
+      diff -= adj;
+    }
+  }
   var verdict = total >= 85 ? "Strong — ready to send" :
     total >= 70 ? "Good — a few fixes from great" :
     total >= 50 ? "Fair — fix the items below before applying" :
@@ -1262,6 +1308,7 @@ if (typeof document !== "undefined") {
       template = card.dataset.tpl;
       syncTemplateGallery();
       update();
+      toast("Template: " + card.querySelector(".tpl-name").textContent + " ✓");
       if (window.innerWidth < 980) setTab("preview");
     });
   });
@@ -1305,8 +1352,17 @@ if (typeof document !== "undefined") {
   window.addEventListener("resize", fitPreview);
 
   /* ---------- Actions ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  }
   function feedback(msg) {
     $("actionFeedback").textContent = msg;
+    toast(msg);
     setTimeout(function () { $("actionFeedback").textContent = ""; }, 3500);
   }
   function loadSample() {
@@ -1314,6 +1370,7 @@ if (typeof document !== "undefined") {
     loadData(JSON.parse(JSON.stringify(SAMPLE)));
     feedback("Sample loaded — edit anything, it's yours now ✓");
     if (window.innerWidth < 980) setTab("preview");
+    $("builderPanel").scrollIntoView({ behavior: "smooth" });
   }
   $("sampleBtn").addEventListener("click", loadSample);
   $("startSampleBtn").addEventListener("click", function () {
@@ -1426,6 +1483,34 @@ if (typeof document !== "undefined") {
     ta.remove();
   }
 
+  $("txtBtn").addEventListener("click", function () {
+    var d = collect();
+    var blob = new Blob([resumeToText(d)], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileBase(d) + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    feedback("Text file downloaded ✓");
+  });
+
+  /* Sticky action bar */
+  $("barSampleBtn").addEventListener("click", loadSample);
+  $("barTemplateBtn").addEventListener("click", function () {
+    setTab("edit");
+    $("templateGallery").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("barScoreBtn").addEventListener("click", function () { $("scoreBuiltBtn").click(); });
+  $("barDocBtn").addEventListener("click", function () { $("docBtn").click(); });
+
+  /* Draft-restored notice */
+  $("restoredKeepBtn").addEventListener("click", function () { $("restoredBanner").hidden = true; });
+  $("restoredFreshBtn").addEventListener("click", function () {
+    $("restoredBanner").hidden = true;
+    $("clearBtn").click();
+  });
+
   /* ---------- Score checker UI ---------- */
   function runScore() {
     var text = $("scoreText").value;
@@ -1529,8 +1614,10 @@ if (typeof document !== "undefined") {
     } catch (e) {}
   }
   loadData(restored || { experience: [{}], projects: [{}], education: [{}] });
-  if (restored && hasContent(collect()))
+  if (restored && hasContent(collect())) {
     $("saveState").textContent = "✓ Draft restored from this browser";
+    $("restoredBanner").hidden = false;
+  }
 }
 </script>
 </body>
