@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free ATS Resume Builder &amp; Resume Score Checker — No Signup | NodeX</title>
-<meta name="description" content="Free ATS resume builder with live preview and two clean single-column templates, plus a resume score checker that rates sections, action verbs, quantified bullets and keyword match against a job description. No signup, no watermark — runs in your browser.">
+<meta name="description" content="Free ATS resume builder with live A4 preview, 4 templates, writing help, paste-to-import and PDF/Word export — plus a score checker with line-by-line fixes and keyword match against a job description. No signup, no watermark, no download limits.">
 <link rel="canonical" href="https://nodexstation.github.io/tools/ats-resume-builder.html">
 <meta name="theme-color" content="#100904">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nodexstation.github.io/tools/ats-resume-builder.html">
 <meta property="og:title" content="Free ATS Resume Builder &amp; Resume Score Checker">
-<meta property="og:description" content="Build an ATS-friendly resume with live preview, download as PDF, and check your resume score against a job description. Free, no signup, no watermark.">
+<meta property="og:description" content="Build an ATS-friendly resume with live preview, download PDF or Word free, and check your score against a job description. No signup, no watermark.">
 <meta property="og:site_name" content="NodeX Station">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,80 +21,178 @@
 <link rel="stylesheet" href="tools.css">
 <style>
 [hidden]{display:none!important}
-/* Resume builder layout */
-.resume-grid{display:grid;gap:24px;margin-top:8px}
-@media(min-width:980px){.resume-grid{grid-template-columns:1fr 1fr;align-items:start}.preview-wrap{position:sticky;top:110px}}
-.entry-card{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;background:rgba(0,0,0,.18)}
-.entry-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* Wider canvas for the builder; prose stays readable */
+.tools-main .container{max-width:1260px}
+.prose{max-width:840px}
+.start-row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.start-row .btn{min-height:50px;padding:12px 24px;font-size:.97rem}
+
+/* Mobile Edit / Preview / Score tabs */
+.mobile-tabs{display:none}
+@media(max-width:979px){
+  .mobile-tabs{display:flex;gap:8px;position:sticky;top:76px;z-index:40;background:rgba(16,9,4,.94);border:1px solid var(--border);border-radius:999px;padding:6px;margin:14px 0}
+  .mobile-tabs button{flex:1;background:transparent;border:0;color:var(--muted-text);font:inherit;font-weight:700;font-size:.95rem;border-radius:999px;padding:11px 6px;cursor:pointer;min-height:46px}
+  .mobile-tabs button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  body[data-tab="edit"] .preview-col{display:none}
+  body[data-tab="preview"] .editor-col{display:none}
+}
+
+/* Builder layout */
+.builder-grid{display:grid;gap:26px;align-items:start}
+@media(min-width:980px){.builder-grid{grid-template-columns:minmax(0,1fr) 560px}.preview-col{position:sticky;top:96px}}
+.step-card{border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px;background:rgba(0,0,0,.18)}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent);color:var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.95rem}
+.step-head h3{margin:0!important;font-size:1.12rem}
+.step-done{margin-left:auto;color:#9be15d;font-weight:700;font-size:.88rem}
+.step-card .hint{margin-top:2px}
+.entry-card{border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0;background:rgba(0,0,0,.22)}
+.entry-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .entry-head strong{color:var(--cream)}
-.preview-label{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-/* A4-style resume preview (also the print sheet content) */
-.resume-sheet{background:#fff;color:#1a1a1a;border-radius:6px;padding:34px 36px;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.5;box-shadow:0 18px 50px rgba(0,0,0,.45);min-height:560px;overflow-wrap:break-word}
-.resume-sheet h1{font-size:26px;margin:0;color:#111;letter-spacing:0;line-height:1.15}
-.resume-sheet .rs-title{font-size:14.5px;font-weight:700;color:#444;margin:3px 0 6px}
-.resume-sheet .rs-contact{font-size:12.5px;color:#555}
-.resume-sheet h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#111;border-bottom:1.5px solid #111;padding-bottom:4px;margin:20px 0 9px}
-.resume-sheet p{margin:0 0 8px;color:#222}
-.resume-sheet ul{margin:4px 0 10px 18px;padding:0;color:#222}
-.resume-sheet li{margin-bottom:3px}
+.entry-tools{display:flex;gap:8px}
+.icon-btn{background:transparent;border:1px solid var(--border);color:var(--muted-text);border-radius:999px;width:42px;height:42px;font-size:1rem;cursor:pointer;line-height:1}
+.icon-btn:hover{border-color:var(--accent);color:#fff}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.field-msg{font-size:.86rem;margin-top:5px;font-weight:600}
+.field-msg.bad{color:#ff9d6b}.field-msg.good{color:#9be15d}
+.counter{font-size:.82rem;color:var(--muted-text);text-align:right;margin-top:4px}
+.bullet-hint{font-size:.87rem;margin-top:6px;color:var(--muted-text)}
+.bullet-hint b{color:var(--cream)}
+.chip-bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip-bank .chip{padding:8px 14px;min-height:40px;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.starter-card{display:block;width:100%;text-align:left;background:#170d05;border:1px solid var(--border);border-radius:12px;color:var(--muted-text);font:inherit;font-size:.93rem;line-height:1.55;padding:14px 16px;margin:10px 0;cursor:pointer}
+.starter-card:hover{border-color:var(--accent);color:var(--cream)}
+.starter-card b{color:var(--accent);display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.help-box{border:1px dashed var(--border);border-radius:14px;padding:16px;margin-top:16px}
+.help-box h4{margin:0 0 6px;color:var(--cream);font-size:1rem}
+select.role-select{max-width:340px}
+
+/* Completeness + save state */
+.progress-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 18px}
+.progress-bar{flex:1;min-width:160px;height:11px;border-radius:999px;background:#170d05;border:1px solid var(--border);overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dc5000,#f58a3c);border-radius:999px;transition:width .35s ease}
+.progress-label{font-weight:700;color:var(--cream);font-size:.95rem}
+.save-state{font-size:.88rem;color:var(--muted-text)}
+
+/* Preview */
+.preview-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.preview-label{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.page-badge{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;color:var(--cream)}
+.page-badge.over{border-color:#ff9d6b;color:#ff9d6b}
+.preview-bar .spacer{flex:1}
+.sheet-viewport{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:14px;padding:16px;overflow:hidden}
+.sheet-scale{transform-origin:top left}
+.resume-sheet{--rs-accent:#b33f00;width:794px;min-height:1123px;background:#fff;color:#1c1c1c;border-radius:4px;padding:54px 58px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.52;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow-wrap:break-word}
+.resume-sheet h1{font-size:31px;margin:0;color:#111;line-height:1.15;letter-spacing:0}
+.resume-sheet .rs-title{font-size:16.5px;font-weight:700;color:#444;margin:4px 0 7px}
+.resume-sheet .rs-contact{font-size:13.5px;color:#555}
+.resume-sheet h2{font-size:14.5px;text-transform:uppercase;letter-spacing:.13em;color:#111;border-bottom:1.5px solid #111;padding-bottom:5px;margin:24px 0 10px}
+.resume-sheet p{margin:0 0 9px;color:#222}
+.resume-sheet ul{margin:5px 0 12px 20px;padding:0;color:#222}
+.resume-sheet li{margin-bottom:4px}
 .resume-sheet .rs-role{font-weight:700;color:#111}
-.resume-sheet .rs-meta{color:#555;font-size:12.5px}
-.resume-sheet .rs-skills{color:#222}
-.resume-sheet .rs-empty{color:#999;font-style:italic}
-/* Template: modern — accent rule, left-aligned headings in accent colour */
-.resume-sheet.tpl-modern{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
-.resume-sheet.tpl-modern h1{color:#b33f00}
-.resume-sheet.tpl-modern .rs-title{color:#b33f00;font-weight:600}
-.resume-sheet.tpl-modern h2{color:#b33f00;border-bottom:2px solid #dc5000;letter-spacing:.16em}
-/* Template: classic — centred header, serif name */
+.resume-sheet .rs-meta{color:#555;font-size:13.5px}
+.resume-sheet .rs-ghost{color:#b9b9b9}
+.resume-sheet .rs-ghost-line{height:11px;border-radius:6px;background:#ececec;margin:9px 0}
+.resume-sheet .rs-ghost-line.short{width:55%}
+.resume-sheet .rs-ghost-line.mid{width:78%}
+/* Templates (all single-column, standard headings = ATS-safe) */
 .resume-sheet.tpl-classic h1,.resume-sheet.tpl-classic .rs-title,.resume-sheet.tpl-classic .rs-contact{text-align:center}
-.resume-sheet.tpl-classic h1{font-family:Georgia,'Times New Roman',serif;font-size:28px}
+.resume-sheet.tpl-classic h1{font-family:Georgia,'Times New Roman',serif;font-size:34px}
+.resume-sheet.tpl-classic h2{text-align:center;border-bottom:1px solid #999}
+.resume-sheet.tpl-modern{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
+.resume-sheet.tpl-modern h1{color:var(--rs-accent)}
+.resume-sheet.tpl-modern .rs-title{color:var(--rs-accent);font-weight:600}
+.resume-sheet.tpl-modern h2{color:var(--rs-accent);border-bottom:2.5px solid var(--rs-accent);letter-spacing:.17em}
+.resume-sheet.tpl-minimal{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14.5px}
+.resume-sheet.tpl-minimal h1{font-weight:600;letter-spacing:.01em}
+.resume-sheet.tpl-minimal .rs-title{color:var(--rs-accent);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+.resume-sheet.tpl-minimal h2{border-bottom:1px solid #ddd;color:#888;font-size:12.5px;letter-spacing:.22em}
+.resume-sheet.tpl-developer{font-family:Verdana,Geneva,Arial,sans-serif;font-size:13.8px;line-height:1.45;padding:44px 50px}
+.resume-sheet.tpl-developer h1{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:27px;color:var(--rs-accent)}
+.resume-sheet.tpl-developer .rs-title{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:#333}
+.resume-sheet.tpl-developer h2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-bottom:2px solid var(--rs-accent);color:#111;font-size:13.5px}
+.resume-sheet.tpl-developer h2::before{content:"// ";color:var(--rs-accent)}
+.template-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0 6px}
+@media(min-width:640px){.template-gallery{grid-template-columns:repeat(4,1fr)}}
+.tpl-card{background:#170d05;border:2px solid var(--border);border-radius:14px;padding:14px 12px;cursor:pointer;font:inherit;text-align:left;color:var(--cream)}
+.tpl-card:hover{border-color:var(--accent)}
+.tpl-card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tpl-card .tpl-name{font-weight:800;display:block;margin-bottom:3px}
+.tpl-card .tpl-desc{font-size:.82rem;color:var(--muted-text);line-height:1.4;display:block}
+.tpl-mini{height:52px;background:#fff;border-radius:6px;margin-bottom:10px;padding:8px 10px;overflow:hidden}
+.tpl-mini i{display:block;height:6px;border-radius:3px;background:#ddd;margin-bottom:5px}
+.tpl-mini i.dark{background:#333;width:62%}
+.tpl-mini i.accent{background:var(--accent);width:44%}
+.tpl-mini i.short{width:52%}
+.swatch-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:var(--cream);box-shadow:0 0 0 2px var(--accent)}
+
 /* Score checker */
-.score-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:6px 0 18px}
-.score-ring{width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#170d05;border:6px solid var(--accent);flex-shrink:0}
-.score-ring .score-num{font-size:2.1rem;font-weight:800;color:var(--cream);line-height:1}
-.score-ring .score-of{font-size:.78rem;color:var(--muted-text);letter-spacing:.08em}
-.score-verdict{font-size:1.15rem;font-weight:700;color:var(--cream);margin:0 0 4px}
-.score-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin-bottom:14px}
-.score-row .sr-label{font-weight:600;color:var(--cream);font-size:.95rem}
+.score-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:6px 0 20px}
+.dial-wrap{position:relative;width:140px;height:140px;flex-shrink:0}
+.dial-wrap svg{transform:rotate(-90deg)}
+.dial-bg{fill:none;stroke:#170d05;stroke-width:12}
+.dial-fg{fill:none;stroke:var(--accent);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.dial-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial-num{font-size:2.5rem;font-weight:800;color:var(--cream);line-height:1}
+.dial-of{font-size:.78rem;color:var(--muted-text);letter-spacing:.08em}
+.score-verdict{font-size:1.25rem;font-weight:800;color:var(--cream);margin:0 0 5px}
+.score-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin-bottom:16px}
+.score-row .sr-label{font-weight:700;color:var(--cream);font-size:.97rem}
 .score-row .sr-points{color:var(--muted-text);font-size:.9rem;font-variant-numeric:tabular-nums}
-.score-bar{grid-column:1/-1;height:9px;border-radius:999px;background:#170d05;border:1px solid var(--border);overflow:hidden}
-.score-bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
-.score-row .sr-note{grid-column:1/-1;font-size:.88rem;color:var(--muted-text)}
+.score-bar{grid-column:1/-1;height:10px;border-radius:999px;background:#170d05;border:1px solid var(--border);overflow:hidden}
+.score-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .8s ease}
+.score-row .sr-note{grid-column:1/-1;font-size:.89rem;color:var(--muted-text)}
 .fix-list{margin:0 0 6px 20px}
-.kw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-.kw-chip{border:1px solid var(--accent);color:var(--cream);border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:600}
-@media(max-width:640px){.resume-sheet{padding:24px 20px;min-height:0}}
+.flag-card{border:1px solid var(--border);border-left:4px solid #ff9d6b;border-radius:12px;padding:13px 16px;margin-bottom:11px;background:rgba(0,0,0,.2)}
+.flag-card .flag-line{color:var(--cream);font-weight:600;margin:0 0 4px}
+.flag-card .flag-why{color:var(--muted-text);font-size:.9rem;margin:0}
+.good-card{border-left-color:#9be15d}
+.kw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.kw-chip{border:1px solid var(--accent);color:var(--cream);border-radius:999px;padding:6px 14px;font-size:.87rem;font-weight:600}
+.kw-chip.matched{border-color:#5d8a3c;background:rgba(155,225,93,.1)}
+.kw-chip button{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0 0 0 7px;min-height:28px}
 @media print{
   body{background:#fff!important;color:#111!important}
   body::after{display:none!important}
-  .site-header,.tools-main,.site-footer,.tools-footer,.adsterra-slot{display:none!important}
+  .site-header,.tools-main,.site-footer,.tools-footer,.adsterra-slot,.mobile-tabs{display:none!important}
   #printSheet{display:block!important;padding:0}
-  #printSheet .resume-sheet{box-shadow:none;border-radius:0;min-height:0;padding:6mm 4mm;font-size:12.5px}
-  @page{margin:12mm}
+  #printSheet .resume-sheet{width:auto;min-height:0;box-shadow:none;border-radius:0;padding:4mm 2mm}
+  @page{size:A4;margin:13mm}
 }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What makes a resume ATS-friendly?","acceptedAnswer":{"@type":"Answer","text":"A single-column layout, standard section headings (Summary, Experience, Education, Skills), plain text instead of images or tables, and keywords that match the job description. Both templates in this free builder follow those rules."}},
-{"@type":"Question","name":"How does the resume score checker work?","acceptedAnswer":{"@type":"Answer","text":"It is a transparent rule-based checker, not AI. It scores whether the standard sections are present, whether contact details are included, how many bullets start with action verbs, how many bullets carry numbers or results, overall length, and — if you paste a job description — what percentage of its keywords appear in your resume. Each check comes with a specific fix."}},
-{"@type":"Question","name":"Is this ATS resume builder really free, with no watermark?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, no signup, no watermark and no limit. The page carries small ads and links to NodeX products, which is how it stays free. Your resume data never leaves your browser; the draft only auto-saves in your own browser storage."}},
-{"@type":"Question","name":"How do I download my resume as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Press Download / Print PDF and choose 'Save as PDF' as the destination in the print dialog. Only the clean resume prints — no website header, ads or buttons appear on the PDF."}},
-{"@type":"Question","name":"How long should my resume be?","acceptedAnswer":{"@type":"Answer","text":"For most people one page (roughly 400 to 800 words) is right; senior roles with long histories can justify two. The score checker flags resumes that are far below or above that range."}}
+{"@type":"Question","name":"What makes a resume ATS-friendly?","acceptedAnswer":{"@type":"Answer","text":"A single-column layout, standard section headings (Summary, Experience, Education, Skills), plain text instead of images or tables, and keywords that match the job description. All four templates in this free builder follow those rules."}},
+{"@type":"Question","name":"How does the resume score checker work?","acceptedAnswer":{"@type":"Answer","text":"It is a transparent rule-based checker, not AI, and not the score any employer's ATS assigns. It scores sections and contact details, action-verb bullets, quantified results, length and readability, filler wording, and — if you paste a job description — hard-skill, soft-skill and keyword match, with line-by-line flags and fixes ordered by impact."}},
+{"@type":"Question","name":"Is this ATS resume builder really free, with no watermark?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, no signup, no watermark and no download limit, including PDF and Word export. The page carries small ads and links to NodeX products, which is how it stays free. Your resume data never leaves your browser; the draft only auto-saves in your own browser storage."}},
+{"@type":"Question","name":"How do I download my resume as PDF or Word?","acceptedAnswer":{"@type":"Answer","text":"Press Download PDF and choose 'Save as PDF' in the print dialog — only the clean resume prints. Or press Download Word (.doc) for an editable Word file, or Copy plain text for application forms that ask you to paste your resume."}},
+{"@type":"Question","name":"Can I import my existing resume?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press 'Import my resume', paste the text of your current resume, and the builder fills in your name, contact details, summary, skills, experience and education as a starting draft you can edit. It is a best-effort parse that runs entirely in your browser."}},
+{"@type":"Question","name":"How long should my resume be?","acceptedAnswer":{"@type":"Answer","text":"For most people one page (roughly 400 to 800 words) is right; senior roles with long histories can justify two. The builder shows a live page estimate and the score checker flags resumes that are far below or above that range."}}
 ]}
 </script>
 </head>
-<body>
+<body data-tab="edit">
 <header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="../index.html" aria-label="NodeX Station — home"><img src="../favicon.svg" alt="" width="34" height="34" aria-hidden="true"><span>NodeX <strong>Station</strong></span></a>
 <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../blog/index.html">Blog</a><a href="index.html">Tools</a><a href="mailto:nodexstation@gmail.com">Contact</a></nav>
 </div></header>
 
 <main class="tools-main"><div class="container">
+<div class="prose">
 <p class="meta"><a href="index.html">Free tools</a> · For job seekers &amp; freelancers</p>
 <h1>Free ATS Resume Builder &amp; Score Checker</h1>
-<p class="lead">Build a clean, ATS-friendly resume with a live preview, download it as a PDF, then check its score against the job you actually want — sections, action verbs, quantified results and keyword match, with specific fixes. No signup, no watermark.</p>
-<p class="privacy-note">Free, no signup — your resume never leaves your browser</p>
+<p class="lead">Build a clean, ATS-friendly resume with a live A4 preview, writing help and 4 templates — download PDF or Word free — then score it against the job you actually want, with line-by-line fixes and keyword match. No signup, no watermark, no download limits.</p>
+<p class="privacy-note">Free forever — your resume never leaves your browser</p>
+<div class="start-row">
+<button type="button" class="btn btn-accent" id="startSampleBtn">▶ See a finished example</button>
+<button type="button" class="btn btn-ghost" id="startImportBtn">Import my existing resume</button>
+<button type="button" class="btn btn-ghost" id="startBlankBtn">Start from scratch</button>
+</div>
+</div>
 
 <!-- adsterra:728x90 -->
 <div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
@@ -111,97 +209,200 @@
 </div>
 <!-- /adsterra:728x90 -->
 
-<section class="tool-panel" aria-label="ATS resume builder tool">
-<div class="resume-grid">
-<div>
-<h3 style="margin-top:0">1 · Your details</h3>
+<nav class="mobile-tabs" aria-label="Builder views">
+<button type="button" id="tabEdit" aria-pressed="true">✏️ Edit</button>
+<button type="button" id="tabPreview" aria-pressed="false">👁 Preview</button>
+<button type="button" id="tabScore" aria-pressed="false">🎯 Score</button>
+</nav>
+
+<section class="tool-panel" aria-label="ATS resume builder tool" id="builderPanel">
+<div class="progress-wrap">
+<span class="progress-label" id="progressLabel">Resume completeness: 0%</span>
+<div class="progress-bar" role="progressbar" aria-label="Resume completeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap"><i id="progressBar"></i></div>
+<span class="save-state" id="saveState" role="status" aria-live="polite"></span>
+</div>
+
+<div class="builder-grid">
+<div class="editor-col">
+
+<div class="step-card" id="importCard" hidden>
+<div class="step-head"><span class="step-num">⇩</span><h3>Import your existing resume</h3></div>
+<p class="hint">Paste the text of your current resume (copy it from your PDF or Word file). We fill in the fields below as a draft — check and edit everything after. Nothing is uploaded.</p>
+<label for="importText">Your current resume text</label>
+<textarea id="importText" style="min-height:170px" placeholder="Paste your whole resume here…"></textarea>
+<div class="btn-row">
+<button type="button" class="btn btn-accent" id="importBtn">Fill the builder from this</button>
+<button type="button" class="btn btn-ghost" id="importCancelBtn">Cancel</button>
+</div>
+<p class="field-msg" id="importMsg" role="status" aria-live="polite"></p>
+</div>
+
+<div class="step-card">
+<div class="step-head"><span class="step-num">1</span><h3>Contact details</h3><span class="step-done" id="doneContact" hidden>✓ Done</span></div>
 <div class="field-row cols-2">
-<div><label for="fullName">Full name</label><input type="text" id="fullName" placeholder="e.g. Fahim Ahmed" autocomplete="name"></div>
-<div><label for="jobTitle">Job title</label><input type="text" id="jobTitle" placeholder="e.g. MERN Stack Developer"></div>
+<div><label for="fullName">Full name *</label><input type="text" id="fullName" placeholder="e.g. Fahim Ahmed" autocomplete="name"></div>
+<div><label for="jobTitle">Job title you want *</label><input type="text" id="jobTitle" placeholder="e.g. MERN Stack Developer"></div>
 </div>
 <div class="field-row cols-2">
-<div><label for="email">Email</label><input type="email" id="email" placeholder="you@example.com" autocomplete="email"></div>
-<div><label for="phone">Phone</label><input type="tel" id="phone" placeholder="+880 1XXX-XXXXXX" autocomplete="tel"></div>
+<div><label for="email">Email *</label><input type="email" id="email" placeholder="you@example.com" autocomplete="email"><p class="field-msg" id="emailMsg"></p></div>
+<div><label for="phone">Phone *</label><input type="tel" id="phone" placeholder="+880 1XXX-XXXXXX" autocomplete="tel"><p class="field-msg" id="phoneMsg"></p></div>
 </div>
 <div class="field-row cols-2">
 <div><label for="location">Location</label><input type="text" id="location" placeholder="Khulna, Bangladesh"></div>
 <div><label for="website">Website / LinkedIn / GitHub</label><input type="text" id="website" placeholder="github.com/yourname"></div>
 </div>
-<label for="summary">Professional summary</label>
-<textarea id="summary" style="min-height:84px" placeholder="2–3 lines: who you are, your strongest skills, and one proof of work."></textarea>
-<label for="skills">Skills (comma separated)</label>
-<textarea id="skills" style="min-height:64px" placeholder="React, Node.js, MongoDB, REST APIs, Git"></textarea>
+</div>
 
-<h3>2 · Experience</h3>
+<div class="step-card">
+<div class="step-head"><span class="step-num">2</span><h3>Professional summary</h3><span class="step-done" id="doneSummary" hidden>✓ Done</span></div>
+<p class="hint">2–3 lines: who you are, your strongest skills, one proof of work. Stuck? Pick your role and tap a starter — then make it yours.</p>
+<label for="roleSelect">I am applying as a…</label>
+<select id="roleSelect" class="role-select">
+<option value="developer">Software / web developer</option>
+<option value="designer">Designer</option>
+<option value="marketing">Marketing / social media</option>
+<option value="sales">Sales / customer support</option>
+<option value="fresher">Student / fresher</option>
+<option value="general">Something else</option>
+</select>
+<div id="summaryStarters"></div>
+<label for="summary">Your summary</label>
+<textarea id="summary" style="min-height:96px" placeholder="e.g. MERN stack developer with 3 years building e-commerce and booking platforms…"></textarea>
+<p class="counter" id="summaryCounter">0 words · aim for 40–80</p>
+</div>
+
+<div class="step-card">
+<div class="step-head"><span class="step-num">3</span><h3>Experience</h3><span class="step-done" id="doneExp" hidden>✓ Done</span></div>
+<p class="hint">Most recent first. Each achievement on its own line: <b>action verb + what you did + number</b>. Tap a verb to insert it where your cursor is.</p>
+<div class="chip-bank" id="verbBank" aria-label="Action verb bank"></div>
 <div id="expList"></div>
-<button type="button" class="btn btn-ghost" id="addExpBtn">+ Add experience</button>
+<button type="button" class="btn btn-ghost" id="addExpBtn">+ Add another job</button>
+</div>
 
-<h3>3 · Education</h3>
+<div class="step-card">
+<div class="step-head"><span class="step-num">4</span><h3>Projects</h3><span class="step-done" id="doneProj" hidden>✓ Done</span></div>
+<p class="hint">Especially powerful for developers, designers and freshers. Name, link, and 1–2 result lines each.</p>
+<div id="projList"></div>
+<button type="button" class="btn btn-ghost" id="addProjBtn">+ Add a project</button>
+</div>
+
+<div class="step-card">
+<div class="step-head"><span class="step-num">5</span><h3>Education</h3><span class="step-done" id="doneEdu" hidden>✓ Done</span></div>
 <div id="eduList"></div>
 <button type="button" class="btn btn-ghost" id="addEduBtn">+ Add education</button>
-
-<h3>4 · Template</h3>
-<div class="template-row" role="group" aria-label="Choose a resume template">
-<button type="button" class="chip" id="tplClassic" aria-pressed="true">Classic</button>
-<button type="button" class="chip" id="tplModern" aria-pressed="false">Modern</button>
 </div>
-<p class="hint">Both are single-column with standard headings — the layout applicant tracking systems parse most reliably.</p>
 
+<div class="step-card">
+<div class="step-head"><span class="step-num">6</span><h3>Skills &amp; extras</h3><span class="step-done" id="doneSkills" hidden>✓ Done</span></div>
+<p class="hint">Tap suggested skills for your role to add them, or type your own. Only list what you can back up in an interview.</p>
+<div class="chip-bank" id="skillChips" aria-label="Suggested skills"></div>
+<label for="skills">Your skills (comma separated)</label>
+<textarea id="skills" style="min-height:70px" placeholder="React, Node.js, MongoDB, REST APIs, Git"></textarea>
+<p class="counter" id="skillsCounter">0 skills · aim for 8–16</p>
+<div class="field-row cols-2">
+<div><label for="languages">Languages (one per line)</label><textarea id="languages" style="min-height:64px" placeholder="Bangla — native&#10;English — professional"></textarea></div>
+<div><label for="certifications">Certifications (one per line)</label><textarea id="certifications" style="min-height:64px" placeholder="e.g. Meta Front-End Developer Certificate, 2025"></textarea></div>
+</div>
+</div>
+
+<div class="step-card">
+<div class="step-head"><span class="step-num">7</span><h3>Template &amp; colour</h3></div>
+<p class="hint">All four are single-column with standard headings — the layout ATS parsers read most reliably. Switching updates the preview instantly.</p>
+<div class="template-gallery" id="templateGallery" role="group" aria-label="Choose a resume template"></div>
+<label>Accent colour</label>
+<div class="swatch-row" id="swatchRow" role="group" aria-label="Choose accent colour"></div>
+</div>
+
+<div class="step-card">
+<div class="step-head"><span class="step-num">8</span><h3>Download — free, no watermark</h3></div>
+<div class="btn-row" style="margin-top:6px">
+<button type="button" class="btn btn-accent" id="printBtn">⬇ Download PDF</button>
+<button type="button" class="btn btn-ghost" id="docBtn">⬇ Download Word (.doc)</button>
+<button type="button" class="btn btn-ghost" id="copyTextBtn">Copy plain text</button>
+</div>
 <div class="btn-row">
-<button type="button" class="btn btn-accent" id="printBtn">Download / Print PDF</button>
 <button type="button" class="btn btn-ghost" id="sampleBtn">Load sample data</button>
-<button type="button" class="btn btn-ghost" id="clearBtn">Clear / reset</button>
-<span class="copy-feedback" id="saveFeedback" role="status" aria-live="polite"></span>
+<button type="button" class="btn btn-ghost" id="clearBtn">Clear / start over</button>
+<span class="copy-feedback" id="actionFeedback" role="status" aria-live="polite"></span>
 </div>
-<p class="hint">Your draft auto-saves in this browser only, so you can close the tab and come back. Nothing is uploaded. In the print dialog, choose “Save as PDF”.</p>
+<p class="hint">PDF: in the print dialog choose “Save as PDF” — only the clean resume prints. Your draft auto-saves in this browser only; nothing is uploaded, ever.</p>
 </div>
 
-<div class="preview-wrap">
-<p class="preview-label">Live preview</p>
+</div><!-- /editor-col -->
+
+<div class="preview-col">
+<div class="preview-bar">
+<span class="preview-label">Live preview</span>
+<span class="page-badge" id="pageBadge">≈ 1 page</span>
+<span class="spacer"></span>
+<button type="button" class="chip" id="zoomFitBtn" aria-pressed="true">Fit</button>
+<button type="button" class="chip" id="zoomActualBtn" aria-pressed="false">100%</button>
+</div>
+<div class="sheet-viewport" id="sheetViewport">
+<div class="sheet-scale" id="sheetScale">
 <div class="resume-sheet tpl-classic" id="resumePreview" aria-label="Resume preview"></div>
 </div>
 </div>
+<p class="hint" style="margin-top:12px">This is exactly what downloads. On mobile, use the Preview tab above while you edit.</p>
+</div>
+
+</div><!-- /builder-grid -->
 </section>
 
-<section class="tool-panel" aria-label="Resume score checker">
-<h3 style="margin-top:0">Resume score checker</h3>
-<p>Paste your resume text below — or score the resume you just built above — and, for the most useful result, paste the job description too. This is a transparent <strong>rule-based checker, not AI</strong>: it scores the things applicant tracking systems and recruiters actually scan for, and tells you exactly what to fix.</p>
+<section class="tool-panel" aria-label="Resume score checker" id="scorePanel">
+<h3 style="margin-top:0;font-size:1.35rem">🎯 Resume score checker</h3>
+<p>Score the resume you just built — or paste any resume — and add the job description for keyword match. This is a transparent <strong>rule-based checker, not AI</strong>, and the number is our readiness gauge, not a score any employer's ATS assigns. Every flag names the exact line and why it matters.</p>
 <label for="scoreText">Your resume text</label>
-<textarea id="scoreText" style="min-height:180px" placeholder="Paste your resume here…"></textarea>
-<label for="jobText">Job description (optional, recommended)</label>
-<textarea id="jobText" style="min-height:120px" placeholder="Paste the job description here to check keyword match…"></textarea>
+<textarea id="scoreText" style="min-height:170px" placeholder="Paste your resume here — or press “Score my builder resume” and we fill this for you…"></textarea>
+<label for="jobText">Job description (recommended — unlocks keyword match)</label>
+<textarea id="jobText" style="min-height:120px" placeholder="Paste the full job description here…"></textarea>
 <div class="btn-row">
-<button type="button" class="btn btn-accent" id="scoreBtn">Check my score</button>
-<button type="button" class="btn btn-ghost" id="scoreBuiltBtn">Score my builder resume</button>
+<button type="button" class="btn btn-accent" id="scoreBuiltBtn">Score my builder resume</button>
+<button type="button" class="btn btn-ghost" id="scoreBtn">Score the pasted text</button>
 </div>
 <p class="error-msg" id="scoreError" hidden></p>
 <div id="scoreResults" hidden>
 <div class="score-head">
-<div class="score-ring"><span class="score-num" id="scoreNum">0</span><span class="score-of">/ 100</span></div>
-<div><p class="score-verdict" id="scoreVerdict"></p><p class="hint" id="scoreSub" style="margin:0"></p></div>
+<div class="dial-wrap" aria-hidden="true">
+<svg width="140" height="140" viewBox="0 0 140 140">
+<circle class="dial-bg" cx="70" cy="70" r="60"></circle>
+<circle class="dial-fg" id="dialFg" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377"></circle>
+</svg>
+<div class="dial-center"><span class="dial-num" id="scoreNum">0</span><span class="dial-of">/ 100</span></div>
+</div>
+<div>
+<p class="score-verdict" id="scoreVerdict"></p>
+<p class="hint" id="scoreSub" style="margin:0"></p>
+</div>
 </div>
 <div id="scoreRows"></div>
-<h3>Fix these first</h3>
+<div id="goodWrap" hidden><h3>✅ What's already working</h3><div id="goodList"></div></div>
+<h3>🔧 Fix these first (biggest impact first)</h3>
 <ul class="fix-list" id="fixList"></ul>
-<div id="missingKwWrap" hidden>
-<h3>Job keywords missing from your resume</h3>
-<p class="hint">Add the ones that are honestly true for you — in your skills list or inside experience bullets. Never paste keywords you cannot back up in an interview.</p>
+<div id="flagWrap" hidden><h3>Line-by-line flags</h3><div id="flagList"></div></div>
+<div id="kwWrap" hidden>
+<h3>Keywords from the job description</h3>
+<p class="hint"><strong>Missing</strong> — tap + to add one to your skills (only if honestly true for you). Never paste keywords you cannot back up in an interview; stuffing fools a scanner, not a human.</p>
 <div class="kw-chips" id="missingKw"></div>
+<p class="hint"><strong>Already on your resume</strong></p>
+<div class="kw-chips" id="matchedKw"></div>
 </div>
 </div>
 </section>
 
+<div class="prose">
 <h2>How to build a resume that survives the ATS</h2>
 <ol>
-<li><strong>Keep it single-column with standard headings.</strong> Summary, Experience, Education, Skills — the exact words parsers look for. Fancy two-column designs, tables, icons and photos are where resumes get misread or dropped.</li>
-<li><strong>Start every bullet with an action verb.</strong> “Built”, “Shipped”, “Reduced”, “Automated” — not “Responsible for”. The checker counts this, because recruiters scan for it too.</li>
+<li><strong>Keep it single-column with standard headings.</strong> Summary, Experience, Projects, Education, Skills — the exact words parsers look for. Fancy two-column designs, tables, icons and photos are where resumes get misread or dropped. All four templates above already follow this.</li>
+<li><strong>Start every bullet with an action verb.</strong> “Built”, “Shipped”, “Reduced”, “Automated” — not “Responsible for” or “Worked on”. The checker flags weak lines by name so you can fix them one by one.</li>
 <li><strong>Put a number on your results.</strong> “Cut page load time 40%”, “Served 200+ customers a week”, “Automated 5 hours of manual work”. Quantified bullets are the single fastest score-raiser.</li>
-<li><strong>Mirror the job description’s keywords — honestly.</strong> If the posting says “REST APIs” and you have built them, say “REST APIs”, not “backend stuff”. Paste the posting into the checker above and close the keyword gap before you apply.</li>
-<li><strong>One page, then proofread out loud.</strong> Roughly 400–800 words for most people. Download the PDF, read it once as a stranger, and fix anything you stumble over.</li>
+<li><strong>Mirror the job description’s keywords — honestly.</strong> If the posting says “REST APIs” and you have built them, say “REST APIs”, not “backend stuff”. Paste the posting into the checker and close the keyword gap before you apply — one tailored resume per job beats one generic resume for all.</li>
+<li><strong>One page, then proofread out loud.</strong> Roughly 400–800 words for most people. Watch the live page estimate, download the PDF, and read it once as a stranger.</li>
 </ol>
 
 <h2>Applying as a developer?</h2>
-<p>Developer resumes fail in a specific way: the stack is buried, projects have no links, and the matching job is on page two. Our guide to <a href="../blog/developer-resume-templates.html">developer resume templates</a> walks through the order that survives the thirty-second scan — stack first, proof of work second, history third.</p>
+<p>Developer resumes fail in a specific way: the stack is buried, projects have no links, and the matching job is on page two. Our guide to <a href="../blog/developer-resume-templates.html">developer resume templates</a> walks through the order that survives the thirty-second scan — stack first, proof of work second, history third. The Developer template above is built for exactly that.</p>
+</div>
 
 <!-- adsterra:300x250 -->
 <div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
@@ -218,6 +419,7 @@
 </div>
 <!-- /adsterra:300x250 -->
 
+<div class="prose">
 <div class="cta-box">
 <h2>Want ready-made developer templates?</h2>
 <p>The Developer Resume &amp; Career Pack gives you sharp, ready-to-fill resume templates built for developers — positioning, grouped skills, linked projects, results-first experience — $19. Fill in your stack, drop in your projects, tailor per role, and export.</p>
@@ -226,14 +428,16 @@
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
-<details><summary>What makes a resume ATS-friendly?</summary><p>A single-column layout, standard section headings (Summary, Experience, Education, Skills), plain text instead of images or tables, and keywords that match the job description. Both templates in this free builder follow those rules.</p></details>
-<details><summary>How does the resume score checker work?</summary><p>It is a transparent rule-based checker, not AI. It scores whether the standard sections are present, whether contact details are included, how many bullets start with action verbs, how many bullets carry numbers or results, overall length, and — if you paste a job description — what percentage of its keywords appear in your resume. Each check comes with a specific fix.</p></details>
-<details><summary>Is it really free, with no watermark?</summary><p>Yes — free, no signup, no watermark and no limit. The page carries small ads and links to NodeX products, which is how it stays free. Your resume data never leaves your browser; the draft only auto-saves in your own browser storage.</p></details>
-<details><summary>How do I download my resume as a PDF?</summary><p>Press “Download / Print PDF” and choose “Save as PDF” as the destination in the print dialog. Only the clean resume prints — no website header, ads or buttons appear on the PDF.</p></details>
-<details><summary>How long should my resume be?</summary><p>For most people one page (roughly 400 to 800 words) is right; senior roles with long histories can justify two. The score checker flags resumes that are far below or above that range.</p></details>
+<details><summary>What makes a resume ATS-friendly?</summary><p>A single-column layout, standard section headings (Summary, Experience, Education, Skills), plain text instead of images or tables, and keywords that match the job description. All four templates in this free builder follow those rules.</p></details>
+<details><summary>How does the resume score checker work?</summary><p>It is a transparent rule-based checker, not AI, and not the score any employer's ATS assigns. It scores sections and contact details, action-verb bullets, quantified results, length and readability, filler wording, and — if you paste a job description — hard-skill, soft-skill and keyword match, with line-by-line flags and fixes ordered by impact.</p></details>
+<details><summary>Is it really free, with no watermark?</summary><p>Yes — free, no signup, no watermark and no download limit, including PDF and Word export. The page carries small ads and links to NodeX products, which is how it stays free. Your resume data never leaves your browser; the draft only auto-saves in your own browser storage.</p></details>
+<details><summary>How do I download my resume as PDF or Word?</summary><p>Press “Download PDF” and choose “Save as PDF” in the print dialog — only the clean resume prints, no header, ads or buttons. Or press “Download Word (.doc)” for an editable Word file, or “Copy plain text” for application forms that ask you to paste your resume.</p></details>
+<details><summary>Can I import my existing resume?</summary><p>Yes. Press “Import my existing resume”, paste the text of your current resume, and the builder fills in your name, contact details, summary, skills, experience and education as a starting draft you can edit. It is a best-effort parse that runs entirely in your browser.</p></details>
+<details><summary>How long should my resume be?</summary><p>For most people one page (roughly 400 to 800 words) is right; senior roles with long histories can justify two. The builder shows a live page estimate and the score checker flags resumes that are far below or above that range.</p></details>
 </div>
 
 <p class="back"><a href="index.html">← All free tools</a></p>
+</div>
 </div></main>
 
 <footer class="tools-footer"><div class="container">
@@ -252,11 +456,18 @@
 
 <script>
 "use strict";
-/* Pure logic (also exercised by the local QA checks) */
+/* ============ Pure logic (unit-tested in Node) ============ */
 function escapeHtml(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function cleanLines(text) {
+  return String(text || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+}
+function wordCount(text) {
+  var t = String(text || "").trim();
+  return t ? t.split(/\s+/).length : 0;
 }
 
 var ACTION_VERBS = ("achieved automated built created cut delivered designed developed drove "
@@ -265,108 +476,215 @@ var ACTION_VERBS = ("achieved automated built created cut delivered designed dev
   + "trained transformed wrote analysed analyzed boosted completed coordinated deployed "
   + "engineered established expanded founded handled introduced maintained migrated monitored "
   + "planned presented programmed redesigned refactored scaled secured sold supported tested "
-  + "upgraded won mentored published presented").split(" ");
+  + "upgraded won mentored published automated integrated configured customized customised "
+  + "debugged documented executed facilitated generated identified installed launched "
+  + "modernised modernized oversaw partnered piloted prototyped rebuilt restructured "
+  + "reviewed simplified spearheaded supervised tailored troubleshot upgraded validated").split(" ");
+
+var WEAK_OPENERS = [
+  { re: /^responsible for\b/i, why: "“Responsible for” describes a duty, not a result. Start with what you actually did: Built, Led, Shipped…" },
+  { re: /^worked on\b/i, why: "“Worked on” is vague — say what changed because of you, with a number if you can." },
+  { re: /^helped( with| to)?\b/i, why: "“Helped” hides your contribution. Name your part: Designed, Built, Wrote, Ran…" },
+  { re: /^assisted( with| in)?\b/i, why: "“Assisted” undersells you. State the concrete thing you delivered." },
+  { re: /^involved in\b/i, why: "“Involved in” says nothing about your role. Lead with your action." },
+  { re: /^participated in\b/i, why: "“Participated in” is passive. What did you personally produce or change?" },
+  { re: /^duties included\b/i, why: "A duties list reads like a job description. Turn each duty into an achievement." },
+  { re: /^tasked with\b/i, why: "“Tasked with” is passive. Start with the verb: Delivered, Built, Managed…" }
+];
+var BUZZWORDS = ["team player", "hard worker", "hard-working", "self-starter", "go-getter",
+  "think outside the box", "synergy", "detail-oriented", "results-driven", "dynamic",
+  "passionate", "motivated", "fast learner", "people person", "best of breed",
+  "value-add", "leverage", "utilize", "utilise", "various", "numerous", "etc."];
+
+var HARD_SKILLS = ("javascript typescript react next.js node.js express mongodb postgresql mysql "
+  + "python java php laravel wordpress html css tailwind sass vue angular redux rest api graphql "
+  + "git github docker kubernetes aws azure firebase supabase figma photoshop illustrator "
+  + "canva seo google analytics meta ads facebook ads google ads email marketing copywriting "
+  + "content writing video editing premiere after effects excel google sheets sql power bi "
+  + "tableau salesforce hubspot crm accounting bookkeeping quickbooks data entry customer service "
+  + "project management agile scrum jira testing qa automation ci/cd linux nginx redis "
+  + "react native flutter android ios swift kotlin c++ c# .net django flask spring ruby rails "
+  + "shopify woocommerce stripe paypal bkash nagad ui design ux design wireframing prototyping "
+  + "brand identity logo design motion graphics illustration photography").split("  ").join(" ").split(/\s+/);
+HARD_SKILLS = ["javascript","typescript","react","next.js","node.js","express","mongodb","postgresql",
+  "mysql","python","java","php","laravel","wordpress","html","css","tailwind css","vue","angular",
+  "redux","rest api","rest apis","graphql","git","github","docker","kubernetes","aws","azure",
+  "firebase","supabase","figma","photoshop","illustrator","canva","seo","google analytics",
+  "meta ads","facebook ads","google ads","email marketing","copywriting","content writing",
+  "video editing","premiere pro","after effects","excel","google sheets","sql","power bi",
+  "tableau","salesforce","hubspot","crm","accounting","bookkeeping","quickbooks","data entry",
+  "customer service","project management","agile","scrum","jira","software testing","qa",
+  "automation","ci/cd","linux","nginx","redis","react native","flutter","android","ios","swift",
+  "kotlin","c++","c#",".net","django","flask","spring","ruby","rails","shopify","woocommerce",
+  "stripe","paypal","bkash","nagad","ui design","ux design","wireframing","prototyping",
+  "brand identity","logo design","motion graphics","illustration","photography","typescript",
+  "unit testing","jest","mongodb atlas","jwt","authentication","responsive design","webflow",
+  "social media marketing","influencer marketing","lead generation","cold calling","negotiation",
+  "inventory management","supply chain","logistics","procurement","hr","recruitment","payroll"];
+var SOFT_SKILLS = ["communication","leadership","teamwork","problem solving","time management",
+  "adaptability","creativity","critical thinking","attention to detail","collaboration",
+  "presentation","mentoring","stakeholder management","decision making","multitasking",
+  "customer focus","analytical thinking","organisation","organization","planning"];
 
 var STOPWORDS = {};
 ("the and for with you your our are will have has from this that who what work working "
   + "team years year experience required requirements responsibilities include including "
   + "ability strong good excellent plus etc job role candidate skills knowledge using use "
   + "used within across per all any can should would must about into over under more most "
-  + "other such than then them they their its it's we an a to of in on at is as be or by "
+  + "other such than then them they their its we an a to of in on at is as be or by "
   + "if do does did not no yes day days month months time full part remote office company "
   + "business customers clients products product services service support help ensure "
   + "looking join opportunity environment benefits salary apply application please send "
   + "resume cv cover letter email contact degree bachelor master related field fields "
   + "equivalent preferred desirable advantage familiarity understanding proficiency "
   + "proficient expert expertise level levels senior junior mid lead manager management "
-  + "development developing developer engineer engineering software applications web "
   + "based new well best high quality fast paced dynamic passionate motivated self "
-  + "need starter communication interpersonal problem solving analytical attention detail "
-  + "details oriented proven track record history background").split(" ")
+  + "need starter proven track record history background").split(" ")
   .forEach(function (w) { STOPWORDS[w] = true; });
 
-function extractKeywords(text, limit) {
+function termRegex(term) {
+  var esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(^|[^a-z0-9+#])" + esc + "s?([^a-z0-9+#]|$)", "gi");
+}
+function countTerm(textLower, term) {
+  var m = textLower.match(termRegex(term));
+  return m ? m.length : 0;
+}
+function extractJobKeywords(jobText) {
+  var lower = String(jobText || "").toLowerCase();
+  var found = [];
+  HARD_SKILLS.forEach(function (s) {
+    var c = countTerm(lower, s);
+    if (c) found.push({ term: s, kind: "hard", count: c });
+  });
+  SOFT_SKILLS.forEach(function (s) {
+    var c = countTerm(lower, s);
+    if (c) found.push({ term: s, kind: "soft", count: c });
+  });
+  /* Frequent meaningful words not already covered */
   var counts = {};
-  var words = String(text || "").toLowerCase().match(/[a-z][a-z0-9+#.-]{1,30}/g) || [];
-  words.forEach(function (w) {
+  (lower.match(/[a-z][a-z0-9+#.-]{2,30}/g) || []).forEach(function (w) {
     w = w.replace(/^[.-]+|[.-]+$/g, "");
-    if (w.length < 3 || STOPWORDS[w] || /^\d+$/.test(w)) return;
+    if (w.length < 4 || STOPWORDS[w] || /^\d+$/.test(w)) return;
     counts[w] = (counts[w] || 0) + 1;
   });
-  return Object.keys(counts)
-    .sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); })
-    .slice(0, limit || 25);
+  var covered = {};
+  found.forEach(function (f) { f.term.split(/\s+/).forEach(function (p) { covered[p] = true; }); });
+  Object.keys(counts)
+    .filter(function (w) { return counts[w] >= 2 && !covered[w]; })
+    .sort(function (a, b) { return counts[b] - counts[a]; })
+    .slice(0, 10)
+    .forEach(function (w) { found.push({ term: w, kind: "keyword", count: counts[w] }); });
+  found.sort(function (a, b) {
+    var rank = { hard: 0, soft: 1, keyword: 2 };
+    return rank[a.kind] - rank[b.kind] || b.count - a.count;
+  });
+  return found.slice(0, 30);
+}
+
+var HEADING_RE = /^(professional summary|summary|profile|objective|about( me)?|experience|work experience|employment( history)?|work history|career history|education|academic background|skills|technical skills|core competencies|competencies|technologies|tech stack|projects|personal projects|selected projects|languages|certifications|certificates|courses|achievements|awards|interests|hobbies|references)\s*:?$/i;
+
+function bulletLines(text) {
+  return cleanLines(text).filter(function (l) {
+    if (HEADING_RE.test(l)) return false;
+    if (/^[•\-*–]/.test(l)) return true;
+    if (/@/.test(l) && l.length < 90) return false;
+    if (l.length > 32 && !/^(https?:|www\.|github\.|linkedin\.)/i.test(l)) return true;
+    return false;
+  }).map(function (l) { return l.replace(/^[•\-*–]\s*/, ""); });
 }
 
 function scoreResume(text, jobText) {
   var raw = String(text || "");
   var lower = raw.toLowerCase();
-  var words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
-  var lines = raw.split(/\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-  var bullets = lines.filter(function (l) { return /^[•\-*–]/.test(l) || l.length > 25; });
-  var checks = [];
-  var fixes = [];
+  var words = wordCount(raw);
+  var bullets = bulletLines(raw);
+  var checks = [], fixes = [], flags = [], goods = [];
+  function fix(impact, msg) { fixes.push({ impact: impact, msg: msg }); }
 
-  /* Sections — 25 pts (5 each) */
-  var sections = [
-    { name: "Summary / profile", re: /\b(summary|profile|objective|about me)\b/, fix: "Add a “Professional Summary” heading with 2–3 lines: who you are, strongest skills, one proof of work." },
-    { name: "Experience", re: /\b(experience|employment|work history|career history)\b/, fix: "Add an “Experience” heading — it is the first section ATS parsers and recruiters look for." },
-    { name: "Education", re: /\b(education|academic|degree|university|college)\b/, fix: "Add an “Education” section with your degree, institution and years." },
-    { name: "Skills", re: /\b(skills|technologies|tech stack|competencies|tools)\b/, fix: "Add a “Skills” section listing your tools and technologies — keyword matching reads this first." },
-    { name: "Contact details", re: /[\w.+-]+@[\w-]+\.[\w.]+/, fix: "Put a professional email address at the top of your resume — no email, no interview invite." }
+  /* Sections & contact — 20 */
+  var sectionDefs = [
+    { name: "Summary", pts: 3, re: /\b(summary|profile|objective|about me)\b/, fix: "Add a “Professional Summary” heading with 2–3 lines: who you are, strongest skills, one proof of work." },
+    { name: "Experience", pts: 5, re: /\b(experience|employment|work history|career history)\b/, fix: "Add an “Experience” heading — the first section ATS parsers and recruiters look for." },
+    { name: "Skills", pts: 4, re: /\b(skills|technologies|tech stack|competencies)\b/, fix: "Add a “Skills” section — keyword matching reads this first." },
+    { name: "Education", pts: 3, re: /\b(education|academic|degree|university|college)\b/, fix: "Add an “Education” section with degree, institution and years." },
+    { name: "Email", pts: 3, re: /[\w.+-]+@[\w-]+\.[\w.]+/, fix: "Put a professional email at the top — no email, no interview invite." },
+    { name: "Phone", pts: 2, re: /(\+?\d[\d\s\-()]{7,}\d)/, fix: "Add a phone number next to your email so recruiters can call you." }
   ];
-  var sectionPts = 0;
-  sections.forEach(function (s) {
-    if (s.re.test(lower)) sectionPts += 5;
-    else fixes.push(s.fix);
+  var secPts = 0, secFound = [];
+  sectionDefs.forEach(function (s) {
+    if (s.re.test(lower) || s.re.test(raw)) { secPts += s.pts; secFound.push(s.name); }
+    else fix(s.pts * 2, s.fix);
   });
-  var hasPhone = /(\+?\d[\d\s\-()]{7,}\d)/.test(raw);
-  if (!hasPhone) fixes.push("Add a phone number next to your email so recruiters can actually call you.");
-  checks.push({ label: "Standard sections & contact", points: sectionPts, max: 25,
-    note: sections.filter(function (s) { return s.re.test(lower); }).length + " of 5 essentials found" + (hasPhone ? ", phone number present." : ", no phone number found.") });
+  if (secFound.length >= 5) goods.push({ line: "Standard sections & contact details found", why: secFound.join(", ") + " — parsers can file your resume correctly." });
+  checks.push({ label: "Standard sections & contact", points: secPts, max: 20,
+    note: secFound.length + " of 6 essentials found" + (secFound.length ? " (" + secFound.join(", ") + ")." : ".") });
 
-  /* Action verbs — 20 pts */
+  /* Action verbs — 20 */
   var verbHits = 0;
   bullets.forEach(function (l) {
-    var first = l.replace(/^[•\-*–\s]+/, "").split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "");
+    var first = l.split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "");
     if (ACTION_VERBS.indexOf(first) !== -1) verbHits++;
+    WEAK_OPENERS.forEach(function (w) {
+      if (w.re.test(l) && flags.length < 6) flags.push({ line: l.slice(0, 140), why: w.why });
+    });
   });
   var verbRatio = bullets.length ? verbHits / bullets.length : 0;
   var verbPts = Math.round(20 * Math.min(1, verbRatio / 0.6));
-  if (verbRatio < 0.6) fixes.push("Start more bullets with action verbs (Built, Shipped, Reduced, Automated…) — currently " + verbHits + " of " + bullets.length + " lines do. Drop “Responsible for”.");
+  if (verbRatio < 0.6) fix(14, "Start more bullets with action verbs (Built, Shipped, Reduced…) — " + verbHits + " of " + bullets.length + " lines do now. Aim for 60%+.");
+  else goods.push({ line: "Strong action-verb bullets", why: verbHits + " of " + bullets.length + " lines open with a verb recruiters scan for." });
   checks.push({ label: "Action-verb bullets", points: verbPts, max: 20,
-    note: verbHits + " of " + bullets.length + " lines start with a strong action verb (aim for 60%+)." });
+    note: verbHits + " of " + bullets.length + " achievement lines start with a strong verb (aim 60%+)." });
 
-  /* Quantified results — 20 pts */
+  /* Quantified — 15 */
   var quantified = bullets.filter(function (l) { return /\d/.test(l); }).length;
   var qRatio = bullets.length ? quantified / bullets.length : 0;
-  var qPts = Math.round(20 * Math.min(1, qRatio / 0.5));
-  if (qRatio < 0.5) fixes.push("Add numbers to your results — %, ৳/$, users, hours saved, team size. Only " + quantified + " of " + bullets.length + " lines carry a number (aim for half).");
-  checks.push({ label: "Quantified results", points: qPts, max: 20,
-    note: quantified + " of " + bullets.length + " lines include a number or measurable result (aim for 50%+)." });
+  var qPts = Math.round(15 * Math.min(1, qRatio / 0.5));
+  if (qRatio < 0.5) fix(13, "Add numbers to results — %, ৳/$, users, hours saved, team size. Only " + quantified + " of " + bullets.length + " lines carry a number (aim for half).");
+  else goods.push({ line: "Results are quantified", why: quantified + " of " + bullets.length + " lines carry a measurable number." });
+  checks.push({ label: "Quantified results", points: qPts, max: 15,
+    note: quantified + " of " + bullets.length + " lines include a number (aim 50%+)." });
 
-  /* Length — 15 pts */
+  /* Length & readability — 10 */
   var lenPts, lenNote;
-  if (words >= 300 && words <= 900) { lenPts = 15; lenNote = words + " words — right in the one-page sweet spot."; }
-  else if (words >= 200 && words < 300) { lenPts = 10; lenNote = words + " words — a little thin; add results and skills detail."; fixes.push("Your resume is short (" + words + " words). Expand experience bullets with results until you reach roughly 400–800 words."); }
-  else if (words > 900 && words <= 1300) { lenPts = 10; lenNote = words + " words — fine for senior roles, long for most others."; fixes.push("At " + words + " words this is heading for two pages. Cut the oldest or least relevant detail first."); }
-  else if (words > 1300) { lenPts = 5; lenNote = words + " words — too long; recruiters stop reading."; fixes.push("Cut this down from " + words + " words toward 400–800. One strong page beats three padded ones."); }
-  else { lenPts = Math.round(15 * words / 200); lenNote = words + " words — far too short to score well."; fixes.push("This is only " + words + " words. A scorable resume needs roughly 400–800 words of real detail."); }
-  checks.push({ label: "Length", points: lenPts, max: 15, note: lenNote });
+  if (words >= 350 && words <= 900) { lenPts = 7; lenNote = words + " words — one-page sweet spot."; }
+  else if (words >= 250 && words < 350) { lenPts = 5; lenNote = words + " words — a little thin."; fix(7, "At " + words + " words this is thin. Expand bullets with results toward 400–800 words."); }
+  else if (words > 900 && words <= 1300) { lenPts = 5; lenNote = words + " words — fine for senior roles, long for most."; fix(7, "At " + words + " words you are heading for two pages. Cut the oldest detail first."); }
+  else if (words > 1300) { lenPts = 3; lenNote = words + " words — too long; recruiters stop reading."; fix(9, "Cut from " + words + " words toward 400–800. One strong page beats three padded ones."); }
+  else { lenPts = Math.round(7 * words / 250); lenNote = words + " words — far too short to score well."; fix(10, "Only " + words + " words. A scorable resume needs roughly 400–800 words of real detail."); }
+  var longLines = bullets.filter(function (l) { return l.length > 175; }).length;
+  var readPts = longLines === 0 ? 3 : longLines <= 2 ? 2 : 1;
+  if (longLines > 2) fix(5, longLines + " bullets run over ~175 characters. Split or trim them — recruiters skim, they don't study.");
+  checks.push({ label: "Length & readability", points: lenPts + readPts, max: 10,
+    note: lenNote + (longLines ? " " + longLines + " over-long line(s)." : " No over-long lines.") });
 
-  /* Keyword match — 20 pts, only when a job description is given;
-     otherwise those points are redistributed by scaling the total. */
-  var missing = [];
-  var kwPct = null;
+  /* Filler & specificity — 10 */
+  var buzzHits = BUZZWORDS.filter(function (b) { return lower.indexOf(b) !== -1; });
+  var pronouns = (lower.match(/\b(i|me|my|we|our)\b/g) || []).length;
+  var fillerPts = Math.max(0, 10 - buzzHits.length * 2 - (pronouns > 6 ? 3 : pronouns > 3 ? 1 : 0));
+  if (buzzHits.length) fix(6, "Cut filler recruiters ignore: " + buzzHits.slice(0, 5).join(", ") + ". Replace each with a proof or a number.");
+  if (pronouns > 6) fix(4, "Drop first-person pronouns (“I”, “my”) — resumes use implied subject: “Built…”, not “I built…”.");
+  if (!buzzHits.length && pronouns <= 3) goods.push({ line: "Clean, specific wording", why: "No buzzword filler or first-person pronouns detected." });
+  checks.push({ label: "Specific wording (no filler)", points: fillerPts, max: 10,
+    note: buzzHits.length ? "Filler found: " + buzzHits.slice(0, 6).join(", ") + "." : "No common buzzwords found." });
+
+  /* Keyword match — 25 when JD given */
+  var missing = [], matched = [], kwPct = null;
   if (jobText && String(jobText).trim().length >= 80) {
-    var keywords = extractKeywords(jobText, 25);
-    var matched = keywords.filter(function (k) { return lower.indexOf(k) !== -1; });
-    missing = keywords.filter(function (k) { return lower.indexOf(k) === -1; });
-    kwPct = keywords.length ? Math.round(100 * matched.length / keywords.length) : 0;
-    var kwPts = Math.round(20 * (keywords.length ? matched.length / keywords.length : 0));
-    if (kwPct < 70) fixes.push("Keyword match is " + kwPct + "%. Work the missing job keywords below into your skills and bullets — only the ones honestly true for you.");
-    checks.push({ label: "Keyword match vs job description", points: kwPts, max: 20,
-      note: matched.length + " of the job's top " + keywords.length + " keywords appear in your resume (" + kwPct + "%)." });
+    var keywords = extractJobKeywords(jobText);
+    var totalWeight = 0, gotWeight = 0;
+    keywords.forEach(function (k) {
+      var w = k.kind === "hard" ? 3 : k.kind === "soft" ? 1.5 : 1;
+      totalWeight += w;
+      if (countTerm(lower, k.term)) { matched.push(k); gotWeight += w; }
+      else missing.push(k);
+    });
+    kwPct = totalWeight ? Math.round(100 * gotWeight / totalWeight) : 0;
+    var kwPts = Math.round(25 * (totalWeight ? gotWeight / totalWeight : 0));
+    if (kwPct < 70) fix(16, "Keyword match is " + kwPct + "% (target 70%+). Add the missing hard skills below to your Skills section and bullets — only ones honestly true for you.");
+    else goods.push({ line: "Strong keyword match (" + kwPct + "%)", why: "Your resume already speaks this job description's language." });
+    checks.push({ label: "Keyword match vs job description", points: kwPts, max: 25,
+      note: matched.length + " of " + keywords.length + " job keywords present (" + kwPct + "% weighted — hard skills count most)." });
   }
 
   var earned = checks.reduce(function (a, c) { return a + c.points; }, 0);
@@ -376,9 +694,13 @@ function scoreResume(text, jobText) {
     total >= 70 ? "Good — a few fixes from great" :
     total >= 50 ? "Fair — fix the items below before applying" :
     "Needs work — start with the fixes below";
-  if (!fixes.length) fixes.push("No structural fixes found. Tailor the summary and top bullets to each job, then proofread out loud once.");
+  fixes.sort(function (a, b) { return b.impact - a.impact; });
+  var fixMsgs = fixes.map(function (f) { return f.msg; });
+  if (!fixMsgs.length) fixMsgs.push("No structural fixes found. Tailor the summary and top bullets to each job, then proofread out loud once.");
   return { total: total, verdict: verdict, words: words, checks: checks,
-    fixes: fixes.slice(0, 6), missingKeywords: missing.slice(0, 15), keywordPct: kwPct };
+    fixes: fixMsgs.slice(0, 7), flags: flags, goods: goods.slice(0, 4),
+    missingKeywords: missing.slice(0, 18), matchedKeywords: matched.slice(0, 24),
+    keywordPct: kwPct };
 }
 
 function resumeToText(d) {
@@ -394,8 +716,15 @@ function resumeToText(d) {
     out.push("", "Experience");
     exp.forEach(function (e) {
       out.push([e.role, e.company].filter(Boolean).join(" — ") + (e.dates ? " (" + e.dates + ")" : ""));
-      String(e.bullets || "").split(/\n/).map(function (b) { return b.trim(); })
-        .filter(Boolean).forEach(function (b) { out.push("• " + b.replace(/^[•\-*–]\s*/, "")); });
+      cleanLines(e.bullets).forEach(function (b) { out.push("• " + b.replace(/^[•\-*–]\s*/, "")); });
+    });
+  }
+  var proj = (d.projects || []).filter(function (p) { return p.name; });
+  if (proj.length) {
+    out.push("", "Projects");
+    proj.forEach(function (p) {
+      out.push(p.name + (p.link ? " — " + p.link : ""));
+      cleanLines(p.bullets).forEach(function (b) { out.push("• " + b.replace(/^[•\-*–]\s*/, "")); });
     });
   }
   var edu = (d.education || []).filter(function (e) { return e.degree || e.school; });
@@ -406,104 +735,347 @@ function resumeToText(d) {
       if (e.note) out.push(e.note);
     });
   }
+  if (d.certifications && d.certifications.trim()) out.push("", "Certifications", d.certifications.trim());
+  if (d.languages && d.languages.trim()) out.push("", "Languages", d.languages.trim());
   return out.join("\n");
 }
 
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { scoreResume: scoreResume, extractKeywords: extractKeywords, resumeToText: resumeToText };
+/* Best-effort paste import */
+function parseResumeText(text) {
+  var lines = cleanLines(text);
+  var d = { fullName: "", jobTitle: "", email: "", phone: "", location: "", website: "",
+    summary: "", skills: "", languages: "", certifications: "",
+    experience: [], projects: [], education: [] };
+  if (!lines.length) return d;
+  var emailM = text.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+  if (emailM) d.email = emailM[0];
+  var phoneM = text.match(/(\+?\d[\d\s\-()]{8,}\d)/);
+  if (phoneM) d.phone = phoneM[0].trim();
+  var urlM = text.match(/(https?:\/\/[^\s|]+|(?:www\.|github\.com|linkedin\.com)[^\s|]*)/i);
+  if (urlM) d.website = urlM[0].replace(/[.,)]$/, "");
+  var sectionOf = function (l) {
+    var t = l.toLowerCase().replace(/[:\-–—]+$/, "").trim();
+    if (/^(professional summary|summary|profile|objective|about( me)?|career objective)$/.test(t)) return "summary";
+    if (/^(work experience|experience|employment( history)?|work history|career history|professional experience)$/.test(t)) return "experience";
+    if (/^(education|academic background|academic qualifications|qualifications)$/.test(t)) return "education";
+    if (/^(skills|technical skills|core competencies|competencies|technologies|tech stack|key skills)$/.test(t)) return "skills";
+    if (/^(projects|personal projects|selected projects|key projects)$/.test(t)) return "projects";
+    if (/^(languages|language skills)$/.test(t)) return "languages";
+    if (/^(certifications|certificates|courses|training)$/.test(t)) return "certifications";
+    return null;
+  };
+  var section = "head", headLines = [], buckets = { summary: [], skills: [], languages: [], certifications: [] };
+  var curExp = null, curProj = null, curEdu = null;
+  var dateRe = /((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?\d{4}\s*[-–—to]+\s*((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(\d{4}|present|current|now)/i;
+  lines.forEach(function (l) {
+    var sec = sectionOf(l);
+    if (sec) { section = sec; curExp = curProj = curEdu = null; return; }
+    if (section === "head") { headLines.push(l); return; }
+    if (buckets[section]) { buckets[section].push(l.replace(/^[•\-*–]\s*/, "")); return; }
+    var isBullet = /^[•\-*–]/.test(l);
+    var clean = l.replace(/^[•\-*–]\s*/, "");
+    if (section === "experience") {
+      if (!isBullet && (dateRe.test(l) || /—|–|\bat\b|\|/.test(l) || !curExp)) {
+        var dates = "";
+        var dm = l.match(dateRe);
+        if (dm) { dates = dm[0]; }
+        var head = l.replace(dateRe, "").replace(/[()|]+/g, " ").replace(/\s+/g, " ").trim();
+        var parts = head.split(/\s*[—–|]\s*|\s+at\s+/i).filter(Boolean);
+        curExp = { role: parts[0] || "", company: parts[1] || "", dates: dates, bullets: "" };
+        d.experience.push(curExp);
+      } else if (curExp) {
+        curExp.bullets += (curExp.bullets ? "\n" : "") + clean;
+      }
+    } else if (section === "projects") {
+      if (!isBullet) {
+        var linkM = l.match(/(https?:\/\/[^\s]+|(?:www\.|github\.com)[^\s]*)/i);
+        curProj = { name: l.replace(/(https?:\/\/[^\s]+)/i, "").replace(/[—–|-]+$/, "").trim(),
+          link: linkM ? linkM[0] : "", bullets: "" };
+        d.projects.push(curProj);
+      } else if (curProj) curProj.bullets += (curProj.bullets ? "\n" : "") + clean;
+    } else if (section === "education") {
+      if (!isBullet) {
+        var dm2 = l.match(/\d{4}\s*[-–—to]+\s*(\d{4}|present|current)/i) || l.match(/\b(19|20)\d{2}\b/);
+        var head2 = l.replace(/\d{4}\s*[-–—to]+\s*(\d{4}|present|current)/i, "").replace(/[()|]+/g, " ").replace(/\s+/g, " ").trim();
+        var p2 = head2.split(/\s*[—–|,]\s*/).filter(Boolean);
+        curEdu = { degree: p2[0] || "", school: p2.slice(1).join(", "), years: dm2 ? dm2[0] : "", note: "" };
+        d.education.push(curEdu);
+      } else if (curEdu) curEdu.note += (curEdu.note ? " " : "") + clean;
+    }
+  });
+  /* Head: name = first short line without contact markers; title = next short line */
+  var headUseful = headLines.filter(function (l) {
+    return !/@/.test(l) && !/^(\+?\d[\d\s\-()]{8,}\d)$/.test(l) && !/https?:|www\.|github\.|linkedin\./i.test(l);
+  });
+  if (headUseful.length && wordCount(headUseful[0]) <= 5) d.fullName = headUseful[0];
+  if (headUseful.length > 1 && wordCount(headUseful[1]) <= 7 && headUseful[1].length < 70)
+    d.jobTitle = headUseful[1];
+  var locLine = headLines.filter(function (l) {
+    return /,/.test(l) && l.length < 60 && !/@/.test(l) && wordCount(l) <= 6 &&
+      l !== d.fullName && l !== d.jobTitle && /\b(bangladesh|dhaka|khulna|chattogram|india|remote|city)\b/i.test(l);
+  })[0];
+  if (locLine) d.location = locLine.replace(/\|.*$/, "").trim();
+  d.summary = buckets.summary.join(" ").replace(/\s+/g, " ").trim();
+  d.skills = buckets.skills.join(", ").replace(/\s*,\s*,\s*/g, ", ").replace(/^,|,$/g, "").trim();
+  d.languages = buckets.languages.join("\n");
+  d.certifications = buckets.certifications.join("\n");
+  d.experience = d.experience.filter(function (e) { return e.role || e.company; });
+  d.projects = d.projects.filter(function (p) { return p.name; });
+  d.education = d.education.filter(function (e) { return e.degree || e.school; });
+  return d;
 }
 
+function completeness(d) {
+  var pts = 0;
+  if (d.fullName) pts += 10;
+  if (d.jobTitle) pts += 8;
+  if (/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(d.email || "")) pts += 8;
+  if ((d.phone || "").replace(/\D/g, "").length >= 9) pts += 7;
+  if (d.location) pts += 3;
+  if (d.website) pts += 4;
+  var sw = wordCount(d.summary);
+  pts += sw >= 40 ? 14 : sw >= 15 ? 8 : sw > 0 ? 4 : 0;
+  var exp = (d.experience || []).filter(function (e) { return e.role || e.company; });
+  var expBullets = exp.reduce(function (a, e) { return a + cleanLines(e.bullets).length; }, 0);
+  pts += exp.length ? 10 + Math.min(10, expBullets * 2) : 0;
+  var proj = (d.projects || []).filter(function (p) { return p.name; });
+  pts += proj.length ? 8 : 0;
+  var edu = (d.education || []).filter(function (e) { return e.degree || e.school; });
+  pts += edu.length ? 8 : 0;
+  var skillCount = (d.skills || "").split(",").filter(function (s) { return s.trim(); }).length;
+  pts += skillCount >= 8 ? 10 : skillCount >= 4 ? 6 : skillCount > 0 ? 3 : 0;
+  return Math.min(100, pts);
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { scoreResume: scoreResume, extractJobKeywords: extractJobKeywords,
+    resumeToText: resumeToText, parseResumeText: parseResumeText, completeness: completeness };
+}
+</script>
+
+<script>
+"use strict";
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
-  var FIELDS = ["fullName","jobTitle","email","phone","location","website","summary","skills"];
-  var STORAGE_KEY = "nodex-resume-draft-v1";
-  var template = "classic";
-  var saveFeedback = $("saveFeedback");
+  var FIELDS = ["fullName","jobTitle","email","phone","location","website","summary","skills","languages","certifications"];
+  var STORAGE_KEY = "nodex-resume-draft-v2";
+  var OLD_KEY = "nodex-resume-draft-v1";
+  var template = "classic", accent = "#b33f00", zoomMode = "fit";
+  var lastBulletBox = null;
 
+  var ROLE_HELP = {
+    developer: {
+      starters: [
+        "Full-stack developer with [X] years building [type of apps] for [who]. Shipped [number] production projects with [stack], serving [number] users. Strongest in [skill] and [skill]; known for [proof — speed, reliability, a result].",
+        "[Stack] developer who turns client ideas into working products fast. Built [project type] with [key feature — payments, dashboards, APIs] used by [number] people. Looking for a role where [what you want next].",
+        "Frontend developer specialising in fast, mobile-first interfaces with [framework]. Improved [metric] by [number]% on [project] and delivered [number] client sites on time."
+      ],
+      skills: ["JavaScript","TypeScript","React","Node.js","Express","MongoDB","REST APIs","HTML","CSS","Tailwind CSS","Git","GitHub","Next.js","PostgreSQL","Firebase","Responsive design","JWT authentication","bKash / Nagad payments"]
+    },
+    designer: {
+      starters: [
+        "UI/UX designer with [X] years crafting [web/mobile] products for [industry]. Designed [number] interfaces in Figma, including [project] that lifted [metric] by [number]%. Strong in design systems, prototyping and developer handoff.",
+        "Graphic designer specialising in brand identity and social media creative. Delivered [number]+ designs for [number] clients, with [result — engagement, sales, followers] growth. Fast turnaround, print and digital."
+      ],
+      skills: ["Figma","Photoshop","Illustrator","Canva","UI design","UX design","Wireframing","Prototyping","Brand identity","Logo design","Social media design","Design systems","Typography","Motion graphics"]
+    },
+    marketing: {
+      starters: [
+        "Digital marketer with [X] years growing [type of business] through Facebook/Instagram ads and content. Managed budgets of [amount], generating [number] leads at [cost] per lead. Strong in targeting, creative testing and reporting.",
+        "Social media marketer who grew [page/brand] from [number] to [number] followers in [time] with organic content and reels. Skilled in content planning, copywriting and analytics."
+      ],
+      skills: ["Meta Ads","Facebook Ads","Google Ads","SEO","Content writing","Copywriting","Social media marketing","Google Analytics","Email marketing","Canva","Video editing","Lead generation","Influencer marketing"]
+    },
+    sales: {
+      starters: [
+        "Sales executive with [X] years in [industry], consistently hitting [number]% of target. Built a pipeline of [number] clients through calls, visits and follow-ups. Known for honest advice that turns first buyers into repeat customers.",
+        "Customer support specialist handling [number]+ chats/calls a day with [number]% satisfaction. Fast, patient, and fluent in Bangla and English across phone, WhatsApp and email."
+      ],
+      skills: ["Customer service","Negotiation","Cold calling","Lead generation","CRM","Excel","Google Sheets","WhatsApp Business","Communication","Time management","Inventory management","Data entry"]
+    },
+    fresher: {
+      starters: [
+        "Recent [degree] graduate from [university] with hands-on project experience in [area]. Built [project] using [tools], and completed [internship/course]. Looking for a first role where I can [contribute X] and grow fast.",
+        "Final-year [subject] student with strong [skill] and [skill], proven through [project/competition/volunteering]. Quick learner, comfortable with deadlines, ready to start immediately."
+      ],
+      skills: ["Microsoft Office","Excel","Google Sheets","Communication","Teamwork","Time management","Data entry","Canva","Social media","English","Problem solving","Presentation"]
+    },
+    general: {
+      starters: [
+        "[Job title] with [X] years of experience in [industry]. Known for [strongest skill] and [result with a number]. Looking for a role where I can [what you bring] for [type of company].",
+        "Reliable [job title] who has [achievement] for [employer/clients]. Strong in [skill], [skill] and dealing with people. Ready to start and quick to learn your way of working."
+      ],
+      skills: ["Communication","Teamwork","Time management","Excel","Google Sheets","Customer service","Data entry","Problem solving","Leadership","Planning"]
+    }
+  };
+  var VERBS = ["Built","Shipped","Delivered","Increased","Reduced","Automated","Designed","Launched","Led","Improved","Created","Managed","Sold","Grew","Cut","Saved","Trained","Resolved","Developed","Implemented"];
+  var TEMPLATES = [
+    { id: "classic", name: "Classic", desc: "Centred serif header. Safe everywhere." },
+    { id: "modern", name: "Modern", desc: "Accent headings, clean sans." },
+    { id: "minimal", name: "Minimal", desc: "Quiet, lots of white space." },
+    { id: "developer", name: "Developer", desc: "Compact, mono headings, dense." }
+  ];
+  var ACCENTS = [
+    { hex: "#b33f00", name: "Burnt orange" }, { hex: "#1d4ed8", name: "Blue" },
+    { hex: "#047857", name: "Green" }, { hex: "#6d28d9", name: "Purple" },
+    { hex: "#be123c", name: "Rose" }, { hex: "#111827", name: "Black" }
+  ];
+
+  var SAMPLE = {
+    fullName: "Arif Rahman", jobTitle: "MERN Stack Developer",
+    email: "arif.rahman@example.com", phone: "+880 1712-345678",
+    location: "Khulna, Bangladesh", website: "github.com/arifrahman",
+    summary: "MERN stack developer with 3 years building e-commerce, booking and management platforms for small businesses in Bangladesh and remote clients. Shipped 12 production web apps with React, Node.js, Express and MongoDB serving 5,000+ monthly users, including bKash and Nagad payment flows, role-based admin dashboards and WhatsApp order notifications. Known for fast delivery and turning vague client ideas into working products within weeks.",
+    skills: "React, Node.js, Express, MongoDB, REST APIs, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Git, GitHub, JWT authentication, bKash and Nagad payment integration, responsive design, SEO",
+    languages: "Bangla — native\nEnglish — professional",
+    certifications: "Meta Front-End Developer Certificate, 2025",
+    experience: [
+      { role: "Full-Stack Developer", company: "NodeX Station", dates: "Jan 2024 – Present",
+        bullets: "Built an e-commerce platform processing 1,200+ orders a month with bKash and Nagad checkout\nCut average page load time 42% by code-splitting and image optimisation\nAutomated invoice generation, saving the team 6 hours of manual work every week\nLed a 3-person team shipping a gym management system used by 40+ gyms\nImproved checkout conversion 18% by simplifying the order form from 9 fields to 4" },
+      { role: "Frontend Developer", company: "Freelance", dates: "Jun 2022 – Dec 2023",
+        bullets: "Delivered 15 client websites with 100% on-time completion across 9 repeat clients\nIncreased a salon client's online bookings 65% with a one-tap WhatsApp booking flow\nReduced support messages 30% by adding an FAQ chatbot to client sites\nBuilt 8 landing pages that generated 300+ qualified leads for local service businesses" }
+    ],
+    projects: [
+      { name: "ShopBD — multi-vendor marketplace", link: "github.com/arifrahman/shopbd",
+        bullets: "Built vendor dashboards, order tracking and bKash escrow flow for 60+ sellers\nScaled MongoDB queries to keep search under 200ms across 25,000+ products" }
+    ],
+    education: [
+      { degree: "BSc in Computer Science", school: "Northern University of Business and Technology Khulna", years: "2021 – 2025", note: "Final-year project: real-time inventory system for small shops" }
+    ],
+    template: "modern", accent: "#b33f00", role: "developer"
+  };
+
+  /* ---------- Entry cards ---------- */
+  var ENTRY_DEFS = {
+    exp: { list: "expList", title: "Job", fields: [
+      { cls: "e-role", label: "Job title", ph: "e.g. Frontend Developer", half: true },
+      { cls: "e-company", label: "Company", ph: "Company name", half: true },
+      { cls: "e-dates", label: "Dates", ph: "e.g. Jan 2024 – Present" },
+      { cls: "e-bullets", label: "Achievements — one per line: verb + what + number", area: true,
+        ph: "Built a checkout flow used by 2,000+ customers a month\nCut page load time 40% by lazy-loading images" }
+    ], keys: ["role","company","dates","bullets"] },
+    proj: { list: "projList", title: "Project", fields: [
+      { cls: "e-name", label: "Project name", ph: "e.g. ShopBD marketplace", half: true },
+      { cls: "e-link", label: "Link (GitHub / live site)", ph: "github.com/you/project", half: true },
+      { cls: "e-bullets", label: "What you built and the result — one per line", area: true,
+        ph: "Built vendor dashboards used by 60+ sellers\nKept search under 200ms across 25,000+ products" }
+    ], keys: ["name","link","bullets"] },
+    edu: { list: "eduList", title: "Education", fields: [
+      { cls: "e-degree", label: "Degree / qualification", ph: "e.g. BSc in Computer Science", half: true },
+      { cls: "e-school", label: "Institution", ph: "University / college", half: true },
+      { cls: "e-years", label: "Years", ph: "e.g. 2021 – 2025", half: true },
+      { cls: "e-note", label: "Note (optional)", ph: "e.g. CGPA 3.8, thesis on…", half: true }
+    ], keys: ["degree","school","years","note"] }
+  };
+  var uid = 0;
   function entryCard(kind, data) {
     data = data || {};
+    var def = ENTRY_DEFS[kind];
     var card = document.createElement("div");
-    card.className = "entry-card";
-    card.dataset.kind = kind;
-    if (kind === "exp") {
-      card.innerHTML =
-        '<div class="entry-head"><strong>Role</strong><button type="button" class="remove-item" aria-label="Remove this experience" title="Remove">×</button></div>' +
-        '<div class="field-row cols-2">' +
-        '<div><label>Job title</label><input type="text" class="e-role" placeholder="e.g. Frontend Developer"></div>' +
-        '<div><label>Company</label><input type="text" class="e-company" placeholder="Company name"></div></div>' +
-        '<label>Dates</label><input type="text" class="e-dates" placeholder="e.g. Jan 2024 – Present">' +
-        '<label>Achievements — one per line, start with a verb, add numbers</label>' +
-        '<textarea class="e-bullets" style="min-height:84px" placeholder="Built a checkout flow used by 2,000+ customers a month&#10;Cut page load time 40% by lazy-loading images"></textarea>';
-      card.querySelector(".e-role").value = data.role || "";
-      card.querySelector(".e-company").value = data.company || "";
-      card.querySelector(".e-dates").value = data.dates || "";
-      card.querySelector(".e-bullets").value = data.bullets || "";
-    } else {
-      card.innerHTML =
-        '<div class="entry-head"><strong>Education</strong><button type="button" class="remove-item" aria-label="Remove this education" title="Remove">×</button></div>' +
-        '<div class="field-row cols-2">' +
-        '<div><label>Degree / qualification</label><input type="text" class="e-degree" placeholder="e.g. BSc in Computer Science"></div>' +
-        '<div><label>Institution</label><input type="text" class="e-school" placeholder="University / college"></div></div>' +
-        '<div class="field-row cols-2">' +
-        '<div><label>Years</label><input type="text" class="e-years" placeholder="e.g. 2021 – 2025"></div>' +
-        '<div><label>Note (optional)</label><input type="text" class="e-note" placeholder="e.g. CGPA 3.8, thesis on…"></div></div>';
-      card.querySelector(".e-degree").value = data.degree || "";
-      card.querySelector(".e-school").value = data.school || "";
-      card.querySelector(".e-years").value = data.years || "";
-      card.querySelector(".e-note").value = data.note || "";
-    }
+    card.className = "entry-card"; card.dataset.kind = kind;
+    var html = '<div class="entry-head"><strong>' + def.title + '</strong><div class="entry-tools">' +
+      '<button type="button" class="icon-btn move-up" aria-label="Move up" title="Move up">↑</button>' +
+      '<button type="button" class="icon-btn move-down" aria-label="Move down" title="Move down">↓</button>' +
+      '<button type="button" class="icon-btn remove-item" aria-label="Remove" title="Remove">×</button></div></div>';
+    var halfOpen = false;
+    def.fields.forEach(function (f, i) {
+      var id = "f" + (++uid);
+      if (f.half && !halfOpen) { html += '<div class="field-row cols-2">'; halfOpen = true; }
+      if (!f.half && halfOpen) { html += "</div>"; halfOpen = false; }
+      var val = escapeHtml(data[def.keys[i]] || "");
+      html += "<div><label for=\"" + id + "\">" + f.label + "</label>" +
+        (f.area
+          ? '<textarea id="' + id + '" class="' + f.cls + '" style="min-height:88px" placeholder="' + escapeHtml(f.ph) + '">' + val + "</textarea>" +
+            '<p class="bullet-hint" aria-live="polite"></p>'
+          : '<input type="text" id="' + id + '" class="' + f.cls + '" placeholder="' + escapeHtml(f.ph) + '" value="' + val + '">') +
+        "</div>";
+      if (f.half && (i === def.fields.length - 1 || !def.fields[i + 1].half)) { html += "</div>"; halfOpen = false; }
+    });
+    card.innerHTML = html;
+    var list = $(def.list);
     card.querySelector(".remove-item").addEventListener("click", function () {
-      var list = kind === "exp" ? $("expList") : $("eduList");
       if (list.children.length > 1) card.remove();
       else card.querySelectorAll("input,textarea").forEach(function (i) { i.value = ""; });
       update();
     });
+    card.querySelector(".move-up").addEventListener("click", function () {
+      if (card.previousElementSibling) list.insertBefore(card, card.previousElementSibling);
+      update();
+    });
+    card.querySelector(".move-down").addEventListener("click", function () {
+      if (card.nextElementSibling) list.insertBefore(card.nextElementSibling, card);
+      update();
+    });
     card.addEventListener("input", update);
+    card.addEventListener("focusin", function (e) {
+      if (e.target.classList.contains("e-bullets")) lastBulletBox = e.target;
+    });
     return card;
   }
   function readEntries(kind) {
-    var list = kind === "exp" ? $("expList") : $("eduList");
-    return Array.prototype.map.call(list.children, function (card) {
-      if (kind === "exp") return {
-        role: card.querySelector(".e-role").value,
-        company: card.querySelector(".e-company").value,
-        dates: card.querySelector(".e-dates").value,
-        bullets: card.querySelector(".e-bullets").value
-      };
-      return {
-        degree: card.querySelector(".e-degree").value,
-        school: card.querySelector(".e-school").value,
-        years: card.querySelector(".e-years").value,
-        note: card.querySelector(".e-note").value
-      };
+    var def = ENTRY_DEFS[kind];
+    return Array.prototype.map.call($(def.list).children, function (card) {
+      var obj = {};
+      def.fields.forEach(function (f, i) { obj[def.keys[i]] = card.querySelector("." + f.cls).value; });
+      return obj;
     });
   }
   function collect() {
-    var data = { template: template, experience: readEntries("exp"), education: readEntries("edu") };
-    FIELDS.forEach(function (f) { data[f] = $(f).value; });
+    var data = { template: template, accent: accent, role: $("roleSelect").value,
+      experience: readEntries("exp"), projects: readEntries("proj"), education: readEntries("edu") };
+    FIELDS.forEach(function (f) { data[f] = $(f).value.trim ? $(f).value : $(f).value; });
     return data;
   }
+  function hasContent(d) {
+    return !!(d.fullName || d.summary || d.skills ||
+      d.experience.some(function (e) { return e.role || e.company; }));
+  }
+
+  /* ---------- Preview rendering ---------- */
+  function bulletListHtml(text) {
+    var items = cleanLines(text).map(function (b) { return b.replace(/^[•\-*–]\s*/, ""); });
+    return items.length ? "<ul>" + items.map(function (b) { return "<li>" + escapeHtml(b) + "</li>"; }).join("") + "</ul>" : "";
+  }
   function renderResume(d) {
-    var contact = [d.email, d.phone, d.location, d.website].filter(Boolean)
-      .map(escapeHtml).join(" &nbsp;|&nbsp; ");
-    var html = "<h1>" + escapeHtml(d.fullName || "Your Name") + "</h1>";
-    if (d.jobTitle) html += '<div class="rs-title">' + escapeHtml(d.jobTitle) + "</div>";
+    var contact = [d.email, d.phone, d.location, d.website].filter(function (s) { return s && s.trim(); })
+      .map(function (s) { return escapeHtml(s.trim()); }).join(" &nbsp;|&nbsp; ");
+    var html = "<h1>" + escapeHtml(d.fullName.trim() || "Your Name") + "</h1>";
+    html += '<div class="rs-title">' + escapeHtml(d.jobTitle.trim() || "Your Job Title") + "</div>";
     if (contact) html += '<div class="rs-contact">' + contact + "</div>";
-    if (d.summary) html += "<h2>Professional Summary</h2><p>" + escapeHtml(d.summary) + "</p>";
-    if (d.skills) html += "<h2>Skills</h2><p class=\"rs-skills\">" +
-      d.skills.split(",").map(function (s) { return escapeHtml(s.trim()); }).filter(Boolean).join(" · ") + "</p>";
     var exp = d.experience.filter(function (e) { return e.role || e.company; });
+    var proj = d.projects.filter(function (p) { return p.name; });
+    var edu = d.education.filter(function (e) { return e.degree || e.school; });
+    var empty = !d.summary.trim() && !d.skills.trim() && !exp.length && !proj.length && !edu.length;
+    if (empty) {
+      html += '<h2 class="rs-ghost">Professional Summary</h2>' +
+        '<div class="rs-ghost-line"></div><div class="rs-ghost-line mid"></div><div class="rs-ghost-line short"></div>' +
+        '<h2 class="rs-ghost">Experience</h2>' +
+        '<div class="rs-ghost-line mid"></div><div class="rs-ghost-line"></div><div class="rs-ghost-line short"></div>' +
+        '<h2 class="rs-ghost">Skills</h2><div class="rs-ghost-line mid"></div>' +
+        '<p class="rs-ghost" style="margin-top:26px;font-style:italic">Your resume appears here as you type. ' +
+        'Press “See a finished example” at the top, or “Import my existing resume” to start from what you already have.</p>';
+      return html;
+    }
+    if (d.summary.trim()) html += "<h2>Professional Summary</h2><p>" + escapeHtml(d.summary.trim()) + "</p>";
+    if (d.skills.trim()) html += "<h2>Skills</h2><p>" +
+      d.skills.split(",").map(function (s) { return escapeHtml(s.trim()); }).filter(Boolean).join(" · ") + "</p>";
     if (exp.length) {
       html += "<h2>Experience</h2>";
       exp.forEach(function (e) {
         html += '<p style="margin-bottom:2px"><span class="rs-role">' +
           escapeHtml([e.role, e.company].filter(Boolean).join(" — ")) + "</span>" +
-          (e.dates ? ' <span class="rs-meta">(' + escapeHtml(e.dates) + ")</span>" : "") + "</p>";
-        var bullets = String(e.bullets || "").split(/\n/).map(function (b) { return b.trim().replace(/^[•\-*–]\s*/, ""); }).filter(Boolean);
-        if (bullets.length) html += "<ul>" + bullets.map(function (b) { return "<li>" + escapeHtml(b) + "</li>"; }).join("") + "</ul>";
+          (e.dates ? ' <span class="rs-meta">(' + escapeHtml(e.dates) + ")</span>" : "") + "</p>" +
+          bulletListHtml(e.bullets);
       });
     }
-    var edu = d.education.filter(function (e) { return e.degree || e.school; });
+    if (proj.length) {
+      html += "<h2>Projects</h2>";
+      proj.forEach(function (p) {
+        html += '<p style="margin-bottom:2px"><span class="rs-role">' + escapeHtml(p.name) + "</span>" +
+          (p.link ? ' <span class="rs-meta">— ' + escapeHtml(p.link) + "</span>" : "") + "</p>" +
+          bulletListHtml(p.bullets);
+      });
+    }
     if (edu.length) {
       html += "<h2>Education</h2>";
       edu.forEach(function (e) {
@@ -513,138 +1085,452 @@ if (typeof document !== "undefined") {
         if (e.note) html += "<p>" + escapeHtml(e.note) + "</p>";
       });
     }
-    if (!d.summary && !d.skills && !exp.length && !edu.length)
-      html += '<p class="rs-empty" style="margin-top:18px">Start typing on the left — or press “Load sample data” to see a finished resume instantly.</p>';
+    if (d.certifications.trim()) html += "<h2>Certifications</h2>" + bulletListHtml(d.certifications);
+    if (d.languages.trim()) html += "<h2>Languages</h2><p>" +
+      cleanLines(d.languages).map(escapeHtml).join(" · ") + "</p>";
     return html;
   }
+  function fitPreview() {
+    var viewport = $("sheetViewport"), scaleEl = $("sheetScale"), sheet = $("resumePreview");
+    var avail = viewport.clientWidth - 32;
+    var scale = zoomMode === "fit" ? Math.min(1, avail / 794) : 1;
+    scaleEl.style.transform = "scale(" + scale + ")";
+    scaleEl.style.width = "794px";
+    viewport.style.height = (sheet.offsetHeight * scale + 32) + "px";
+    viewport.style.overflowX = zoomMode === "actual" ? "auto" : "hidden";
+    var pages = Math.max(1, Math.ceil((sheet.offsetHeight - 40) / 1123));
+    var badge = $("pageBadge");
+    badge.textContent = "≈ " + pages + (pages === 1 ? " page" : " pages");
+    badge.classList.toggle("over", pages > 1);
+    badge.title = pages > 1 ? "Over one page — trim bullets or use the Developer (compact) template" : "One page — ideal for most roles";
+  }
+
+  /* ---------- Live feedback ---------- */
+  function bulletHint(text) {
+    var lines = cleanLines(text).map(function (l) { return l.replace(/^[•\-*–]\s*/, ""); });
+    if (!lines.length) return "";
+    var verbs = lines.filter(function (l) {
+      return ACTION_VERBS.indexOf(l.split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "")) !== -1;
+    }).length;
+    var nums = lines.filter(function (l) { return /\d/.test(l); }).length;
+    var weak = lines.filter(function (l) {
+      return WEAK_OPENERS.some(function (w) { return w.re.test(l); });
+    }).length;
+    var msg = "<b>" + lines.length + "</b> bullet" + (lines.length > 1 ? "s" : "") +
+      " · <b>" + verbs + "</b> start with a verb · <b>" + nums + "</b> have a number";
+    if (weak) msg += " · ⚠ " + weak + " weak opener (\"Responsible for…\")";
+    else if (verbs === lines.length && nums >= Math.ceil(lines.length / 2)) msg += " · ✓ strong";
+    return msg;
+  }
   var saveTimer = null;
-  function saveDraft() {
+  function update() {
+    var d = collect();
+    var sheet = $("resumePreview");
+    sheet.className = "resume-sheet tpl-" + template;
+    sheet.style.setProperty("--rs-accent", accent);
+    sheet.innerHTML = renderResume(d);
+    fitPreview();
+    /* completeness + step badges */
+    var pct = completeness(d);
+    $("progressBar").style.width = pct + "%";
+    $("progressBarWrap").setAttribute("aria-valuenow", pct);
+    $("progressLabel").textContent = "Resume completeness: " + pct + "%" +
+      (pct >= 90 ? " — ready to download 🎉" : pct >= 60 ? " — nearly there" : "");
+    $("doneContact").hidden = !(d.fullName && d.jobTitle && /@/.test(d.email) && d.phone.replace(/\D/g, "").length >= 9);
+    $("doneSummary").hidden = wordCount(d.summary) < 25;
+    $("doneExp").hidden = !d.experience.some(function (e) { return (e.role || e.company) && cleanLines(e.bullets).length >= 2; });
+    $("doneProj").hidden = !d.projects.some(function (p) { return p.name; });
+    $("doneEdu").hidden = !d.education.some(function (e) { return e.degree || e.school; });
+    $("doneSkills").hidden = d.skills.split(",").filter(function (s) { return s.trim(); }).length < 6;
+    /* counters + validation */
+    $("summaryCounter").textContent = wordCount(d.summary) + " words · aim for 40–80";
+    $("skillsCounter").textContent = d.skills.split(",").filter(function (s) { return s.trim(); }).length + " skills · aim for 8–16";
+    var em = $("emailMsg");
+    if (!d.email) { em.textContent = ""; em.className = "field-msg"; }
+    else if (/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(d.email.trim())) { em.textContent = "✓ Looks valid"; em.className = "field-msg good"; }
+    else { em.textContent = "⚠ This email doesn't look complete"; em.className = "field-msg bad"; }
+    var pm = $("phoneMsg"), digits = d.phone.replace(/\D/g, "").length;
+    if (!d.phone) { pm.textContent = ""; pm.className = "field-msg"; }
+    else if (digits >= 9) { pm.textContent = "✓ Looks valid"; pm.className = "field-msg good"; }
+    else { pm.textContent = "⚠ Phone number looks too short"; pm.className = "field-msg bad"; }
+    /* bullet hints */
+    document.querySelectorAll(".e-bullets").forEach(function (box) {
+      var hint = box.parentElement.querySelector(".bullet-hint");
+      if (hint) hint.innerHTML = bulletHint(box.value);
+    });
+    syncSkillChips();
+    /* autosave */
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
-        saveFeedback.textContent = "Draft saved in this browser ✓";
-        setTimeout(function () { saveFeedback.textContent = ""; }, 2200);
-      } catch (e) { /* storage unavailable — tool still works */ }
-    }, 400);
-  }
-  function setTemplate(t) {
-    template = t;
-    $("tplClassic").setAttribute("aria-pressed", t === "classic" ? "true" : "false");
-    $("tplModern").setAttribute("aria-pressed", t === "modern" ? "true" : "false");
-    $("resumePreview").className = "resume-sheet tpl-" + t;
-  }
-  function update() {
-    var d = collect();
-    $("resumePreview").innerHTML = renderResume(d);
-    saveDraft();
+        var t = new Date();
+        $("saveState").textContent = "✓ Saved in this browser · " +
+          t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      } catch (e) { $("saveState").textContent = ""; }
+    }, 450);
     return d;
   }
+
   function loadData(d) {
     FIELDS.forEach(function (f) { $(f).value = d[f] || ""; });
-    $("expList").innerHTML = "";
-    (d.experience && d.experience.length ? d.experience : [{}]).forEach(function (e) {
-      $("expList").appendChild(entryCard("exp", e));
+    if (d.role && ROLE_HELP[d.role]) $("roleSelect").value = d.role;
+    renderRoleHelp();
+    ["exp","proj","edu"].forEach(function (kind) {
+      var key = kind === "exp" ? "experience" : kind === "proj" ? "projects" : "education";
+      var list = $(ENTRY_DEFS[kind].list);
+      list.innerHTML = "";
+      (d[key] && d[key].length ? d[key] : [{}]).forEach(function (e) {
+        list.appendChild(entryCard(kind, e));
+      });
     });
-    $("eduList").innerHTML = "";
-    (d.education && d.education.length ? d.education : [{}]).forEach(function (e) {
-      $("eduList").appendChild(entryCard("edu", e));
-    });
-    setTemplate(d.template === "modern" ? "modern" : "classic");
+    template = TEMPLATES.some(function (t) { return t.id === d.template; }) ? d.template : "classic";
+    accent = ACCENTS.some(function (a) { return a.hex === d.accent; }) ? d.accent : "#b33f00";
+    syncTemplateGallery(); syncSwatches();
     update();
   }
 
-  var SAMPLE = {
-    fullName: "Arif Rahman", jobTitle: "MERN Stack Developer",
-    email: "arif.rahman@example.com", phone: "+880 1712-345678",
-    location: "Khulna, Bangladesh", website: "github.com/arifrahman",
-    summary: "MERN stack developer with 3 years building e-commerce, booking and management platforms for small businesses in Bangladesh and remote clients. Shipped 12 production web apps with React, Node.js, Express and MongoDB serving 5,000+ monthly users, including bKash and Nagad payment flows, role-based admin dashboards and WhatsApp order notifications. Known for fast delivery, clean REST API design and turning vague client ideas into working products within weeks, not months.",
-    skills: "React, Node.js, Express, MongoDB, REST APIs, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Git, GitHub, JWT authentication, bKash and Nagad payment integration, responsive design, SEO basics",
-    experience: [
-      { role: "Full-Stack Developer", company: "NodeX Station", dates: "Jan 2024 – Present",
-        bullets: "Built an e-commerce platform processing 1,200+ orders a month with bKash and Nagad checkout\nCut average page load time 42% by code-splitting and image optimisation\nAutomated invoice generation, saving the team 6 hours of manual work every week\nLed a 3-person team shipping a gym management system used by 40+ gyms\nDesigned REST APIs and MongoDB schemas supporting 25,000+ product and order records\nImproved checkout conversion 18% by simplifying the order form from 9 fields to 4" },
-      { role: "Frontend Developer", company: "Freelance", dates: "Jun 2022 – Dec 2023",
-        bullets: "Delivered 15 client websites with 100% on-time completion across 9 repeat clients\nIncreased a salon client's online bookings 65% with a one-tap WhatsApp booking flow\nReduced support messages 30% by adding an FAQ chatbot to client sites\nBuilt 8 landing pages that generated 300+ qualified leads for local service businesses\nMaintained 99% uptime across client sites with weekly backups and monitoring checks" }
-    ],
-    education: [
-      { degree: "BSc in Computer Science", school: "Northern University of Business and Technology Khulna", years: "2021 – 2025", note: "Final-year project: real-time inventory system for small shops" }
-    ],
-    template: "classic"
-  };
-
-  /* Init: restore draft or start blank with one entry each */
-  var restored = null;
-  try { restored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
-  loadData(restored || { experience: [{}], education: [{}] });
-
-  FIELDS.forEach(function (f) { $(f).addEventListener("input", update); });
-  $("addExpBtn").addEventListener("click", function () {
-    var card = entryCard("exp", {});
-    $("expList").appendChild(card);
-    card.querySelector(".e-role").focus();
-    update();
+  /* ---------- Writing help ---------- */
+  function renderRoleHelp() {
+    var help = ROLE_HELP[$("roleSelect").value] || ROLE_HELP.general;
+    $("summaryStarters").innerHTML = help.starters.map(function (s, i) {
+      return '<button type="button" class="starter-card" data-starter="' + i + '">' +
+        "<b>Tap to use this starter</b>" + escapeHtml(s) + "</button>";
+    }).join("");
+    $("summaryStarters").querySelectorAll("[data-starter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = help.starters[Number(btn.dataset.starter)];
+        if ($("summary").value.trim() && !confirm("Replace your current summary with this starter?")) return;
+        $("summary").value = text;
+        update();
+        $("summary").focus();
+        feedback("Starter inserted — replace the [brackets] with your real numbers ✓");
+      });
+    });
+    $("skillChips").innerHTML = help.skills.map(function (s) {
+      return '<button type="button" class="chip" data-skill="' + escapeHtml(s) + '" aria-pressed="false">+ ' + escapeHtml(s) + "</button>";
+    }).join("");
+    $("skillChips").querySelectorAll("[data-skill]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var skill = chip.dataset.skill;
+        var current = $("skills").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        var idx = current.map(function (s) { return s.toLowerCase(); }).indexOf(skill.toLowerCase());
+        if (idx === -1) current.push(skill); else current.splice(idx, 1);
+        $("skills").value = current.join(", ");
+        update();
+      });
+    });
+    syncSkillChips();
+  }
+  function syncSkillChips() {
+    var current = $("skills").value.split(",").map(function (s) { return s.trim().toLowerCase(); });
+    document.querySelectorAll("#skillChips [data-skill]").forEach(function (chip) {
+      var on = current.indexOf(chip.dataset.skill.toLowerCase()) !== -1;
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+      chip.textContent = (on ? "✓ " : "+ ") + chip.dataset.skill;
+    });
+  }
+  $("verbBank").innerHTML = VERBS.map(function (v) {
+    return '<button type="button" class="chip" data-verb="' + v + '">' + v + "</button>";
+  }).join("");
+  $("verbBank").querySelectorAll("[data-verb]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var box = lastBulletBox || document.querySelector("#expList .e-bullets");
+      if (!box) return;
+      var verb = chip.dataset.verb + " ";
+      var start = box.selectionStart || 0;
+      box.value = box.value.slice(0, start) + verb + box.value.slice(box.selectionEnd || start);
+      box.focus();
+      box.setSelectionRange(start + verb.length, start + verb.length);
+      update();
+    });
   });
-  $("addEduBtn").addEventListener("click", function () {
-    var card = entryCard("edu", {});
-    $("eduList").appendChild(card);
-    card.querySelector(".e-degree").focus();
-    update();
+
+  /* ---------- Templates & accents ---------- */
+  function syncTemplateGallery() {
+    document.querySelectorAll("#templateGallery .tpl-card").forEach(function (card) {
+      card.setAttribute("aria-pressed", card.dataset.tpl === template ? "true" : "false");
+    });
+  }
+  $("templateGallery").innerHTML = TEMPLATES.map(function (t) {
+    return '<button type="button" class="tpl-card" data-tpl="' + t.id + '" aria-pressed="false">' +
+      '<span class="tpl-mini"><i class="dark"></i><i class="accent"></i><i></i><i class="short"></i></span>' +
+      '<span class="tpl-name">' + t.name + '</span><span class="tpl-desc">' + t.desc + "</span></button>";
+  }).join("");
+  $("templateGallery").querySelectorAll(".tpl-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      template = card.dataset.tpl;
+      syncTemplateGallery();
+      update();
+      if (window.innerWidth < 980) setTab("preview");
+    });
   });
-  $("tplClassic").addEventListener("click", function () { setTemplate("classic"); update(); });
-  $("tplModern").addEventListener("click", function () { setTemplate("modern"); update(); });
-  $("sampleBtn").addEventListener("click", function () {
+  function syncSwatches() {
+    document.querySelectorAll("#swatchRow .swatch").forEach(function (s) {
+      s.setAttribute("aria-pressed", s.dataset.hex === accent ? "true" : "false");
+    });
+  }
+  $("swatchRow").innerHTML = ACCENTS.map(function (a) {
+    return '<button type="button" class="swatch" data-hex="' + a.hex + '" aria-pressed="false" ' +
+      'aria-label="Accent colour: ' + a.name + '" title="' + a.name + '" style="background:' + a.hex + '"></button>';
+  }).join("");
+  $("swatchRow").querySelectorAll(".swatch").forEach(function (s) {
+    s.addEventListener("click", function () { accent = s.dataset.hex; syncSwatches(); update(); });
+  });
+
+  /* ---------- Mobile tabs ---------- */
+  function setTab(tab) {
+    document.body.dataset.tab = tab === "score" ? "edit" : tab;
+    $("tabEdit").setAttribute("aria-pressed", tab === "edit" ? "true" : "false");
+    $("tabPreview").setAttribute("aria-pressed", tab === "preview" ? "true" : "false");
+    $("tabScore").setAttribute("aria-pressed", tab === "score" ? "true" : "false");
+    if (tab === "preview") fitPreview();
+    if (tab === "score") $("scorePanel").scrollIntoView({ behavior: "smooth" });
+  }
+  $("tabEdit").addEventListener("click", function () { setTab("edit"); });
+  $("tabPreview").addEventListener("click", function () { setTab("preview"); });
+  $("tabScore").addEventListener("click", function () { setTab("score"); });
+  $("zoomFitBtn").addEventListener("click", function () {
+    zoomMode = "fit";
+    $("zoomFitBtn").setAttribute("aria-pressed", "true");
+    $("zoomActualBtn").setAttribute("aria-pressed", "false");
+    fitPreview();
+  });
+  $("zoomActualBtn").addEventListener("click", function () {
+    zoomMode = "actual";
+    $("zoomFitBtn").setAttribute("aria-pressed", "false");
+    $("zoomActualBtn").setAttribute("aria-pressed", "true");
+    fitPreview();
+  });
+  window.addEventListener("resize", fitPreview);
+
+  /* ---------- Actions ---------- */
+  function feedback(msg) {
+    $("actionFeedback").textContent = msg;
+    setTimeout(function () { $("actionFeedback").textContent = ""; }, 3500);
+  }
+  function loadSample() {
+    if (hasContent(collect()) && !confirm("Load the sample? Your current draft will be replaced (it auto-saves, so this overwrites it).")) return;
     loadData(JSON.parse(JSON.stringify(SAMPLE)));
-    saveFeedback.textContent = "Sample loaded — edit anything ✓";
+    feedback("Sample loaded — edit anything, it's yours now ✓");
+    if (window.innerWidth < 980) setTab("preview");
+  }
+  $("sampleBtn").addEventListener("click", loadSample);
+  $("startSampleBtn").addEventListener("click", function () {
+    loadSample();
+    $("builderPanel").scrollIntoView({ behavior: "smooth" });
+  });
+  $("startBlankBtn").addEventListener("click", function () {
+    $("builderPanel").scrollIntoView({ behavior: "smooth" });
+    setTab("edit");
+    setTimeout(function () { $("fullName").focus(); }, 450);
+  });
+  function openImport() {
+    $("importCard").hidden = false;
+    setTab("edit");
+    $("importCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function () { $("importText").focus(); }, 450);
+  }
+  $("startImportBtn").addEventListener("click", openImport);
+  $("importCancelBtn").addEventListener("click", function () { $("importCard").hidden = true; });
+  $("importBtn").addEventListener("click", function () {
+    var text = $("importText").value;
+    var msg = $("importMsg");
+    if (wordCount(text) < 30) {
+      msg.textContent = "⚠ Paste more of your resume first — at least a few sections.";
+      msg.className = "field-msg bad";
+      return;
+    }
+    if (hasContent(collect()) && !confirm("Import will replace your current draft. Continue?")) return;
+    var d = parseResumeText(text);
+    d.template = template; d.accent = accent; d.role = $("roleSelect").value;
+    loadData(d);
+    var bits = [];
+    if (d.fullName) bits.push("name");
+    if (d.email) bits.push("email");
+    if (d.summary) bits.push("summary");
+    if (d.skills) bits.push("skills");
+    if (d.experience.length) bits.push(d.experience.length + " job(s)");
+    if (d.projects.length) bits.push(d.projects.length + " project(s)");
+    if (d.education.length) bits.push(d.education.length + " education entr" + (d.education.length > 1 ? "ies" : "y"));
+    msg.textContent = "✓ Imported: " + (bits.join(", ") || "very little — the text may not have standard headings") +
+      ". Now check every field and fix anything the parser misread.";
+    msg.className = "field-msg good";
+    feedback("Resume imported ✓");
+    if (window.innerWidth < 980) setTab("preview");
   });
   $("clearBtn").addEventListener("click", function () {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    loadData({ experience: [{}], education: [{}] });
-    saveFeedback.textContent = "Cleared ✓";
+    if (hasContent(collect()) && !confirm("Clear everything and start over? Your saved draft will be deleted.")) return;
+    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OLD_KEY); } catch (e) {}
+    loadData({ experience: [{}], projects: [{}], education: [{}] });
+    feedback("Cleared — fresh start ✓");
+    setTab("edit");
   });
+  ["exp","proj","edu"].forEach(function (kind) {
+    var btnId = kind === "exp" ? "addExpBtn" : kind === "proj" ? "addProjBtn" : "addEduBtn";
+    $(btnId).addEventListener("click", function () {
+      var card = entryCard(kind, {});
+      $(ENTRY_DEFS[kind].list).appendChild(card);
+      var first = card.querySelector("input,textarea");
+      if (first) first.focus();
+      update();
+    });
+  });
+  FIELDS.forEach(function (f) { $(f).addEventListener("input", update); });
+  $("roleSelect").addEventListener("change", function () { renderRoleHelp(); update(); });
+
+  /* ---------- Export ---------- */
+  function fileBase(d) {
+    return ((d.fullName || "resume").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "resume") + "-resume";
+  }
   $("printBtn").addEventListener("click", function () {
     var d = update();
-    $("printSheet").innerHTML = '<div class="resume-sheet tpl-' + template + '">' + renderResume(d) + "</div>";
+    if (!d.fullName.trim() && !confirm("Your name is empty — the PDF will say “Your Name”. Download anyway?")) return;
+    $("printSheet").innerHTML = '<div class="resume-sheet tpl-' + template + '" style="--rs-accent:' + accent + '">' + renderResume(d) + "</div>";
     window.print();
   });
+  $("docBtn").addEventListener("click", function () {
+    var d = update();
+    var css = "body{font-family:Arial,Helvetica,sans-serif;color:#1c1c1c;font-size:11pt;line-height:1.5}" +
+      "h1{font-size:22pt;margin:0;color:#111}.rs-title{font-size:13pt;font-weight:bold;color:" + accent + ";margin:2pt 0 4pt}" +
+      ".rs-contact{font-size:10pt;color:#555}h2{font-size:11.5pt;text-transform:uppercase;letter-spacing:1.5pt;color:" + accent +
+      ";border-bottom:1.5pt solid " + accent + ";padding-bottom:3pt;margin:16pt 0 7pt}" +
+      "p{margin:0 0 6pt}ul{margin:3pt 0 9pt 16pt;padding:0}li{margin-bottom:3pt}" +
+      ".rs-role{font-weight:bold}.rs-meta{color:#555;font-size:10pt}.rs-ghost{color:#999}";
+    var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">' +
+      '<head><meta charset="utf-8"><title>' + escapeHtml(d.fullName || "Resume") + "</title><style>" + css + "</style></head>" +
+      "<body>" + renderResume(d) + "</body></html>";
+    var blob = new Blob(["\ufeff", doc], { type: "application/msword" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileBase(d) + ".doc";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    feedback("Word file downloaded ✓");
+  });
+  $("copyTextBtn").addEventListener("click", function () {
+    var text = resumeToText(collect());
+    function done() { feedback("Plain-text resume copied ✓ — paste it into any application form"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
 
+  /* ---------- Score checker UI ---------- */
   function runScore() {
     var text = $("scoreText").value;
     var err = $("scoreError");
-    if (!text.trim() || text.trim().split(/\s+/).length < 30) {
-      err.textContent = "Paste a fuller resume first (at least a few sections) — or press “Score my builder resume”.";
+    if (wordCount(text) < 30) {
+      err.textContent = "Paste a fuller resume first — or press “Score my builder resume” and we fill it from the builder above.";
       err.hidden = false;
       $("scoreResults").hidden = true;
       return;
     }
     err.hidden = true;
     var r = scoreResume(text, $("jobText").value);
-    $("scoreNum").textContent = r.total;
     $("scoreVerdict").textContent = r.verdict;
     $("scoreSub").textContent = r.words + " words" +
-      (r.keywordPct != null ? " · " + r.keywordPct + "% keyword match" : " · paste a job description for keyword match");
+      (r.keywordPct != null
+        ? " · " + r.keywordPct + "% keyword match (aim 70%+)"
+        : " · paste a job description above to unlock keyword match");
     $("scoreRows").innerHTML = r.checks.map(function (c) {
       var pct = c.max ? Math.round(100 * c.points / c.max) : 0;
       return '<div class="score-row"><span class="sr-label">' + escapeHtml(c.label) + "</span>" +
         '<span class="sr-points">' + c.points + " / " + c.max + "</span>" +
-        '<div class="score-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="score-bar"><i data-w="' + pct + '"></i></div>' +
         '<span class="sr-note">' + escapeHtml(c.note) + "</span></div>";
     }).join("");
+    $("goodWrap").hidden = !r.goods.length;
+    $("goodList").innerHTML = r.goods.map(function (g) {
+      return '<div class="flag-card good-card"><p class="flag-line">✓ ' + escapeHtml(g.line) +
+        '</p><p class="flag-why">' + escapeHtml(g.why) + "</p></div>";
+    }).join("");
     $("fixList").innerHTML = r.fixes.map(function (f) { return "<li>" + escapeHtml(f) + "</li>"; }).join("");
-    var kwWrap = $("missingKwWrap");
-    if (r.missingKeywords.length) {
-      kwWrap.hidden = false;
-      $("missingKw").innerHTML = r.missingKeywords.map(function (k) {
-        return '<span class="kw-chip">' + escapeHtml(k) + "</span>";
-      }).join("");
-    } else kwWrap.hidden = true;
+    $("flagWrap").hidden = !r.flags.length;
+    $("flagList").innerHTML = r.flags.map(function (f) {
+      return '<div class="flag-card"><p class="flag-line">“' + escapeHtml(f.line) + '”</p>' +
+        '<p class="flag-why">' + escapeHtml(f.why) + "</p></div>";
+    }).join("");
+    var hasKw = r.missingKeywords.length || r.matchedKeywords.length;
+    $("kwWrap").hidden = !hasKw;
+    $("missingKw").innerHTML = r.missingKeywords.length ? r.missingKeywords.map(function (k) {
+      return '<span class="kw-chip">' + escapeHtml(k.term) +
+        (k.kind === "hard" ? " · hard skill" : k.kind === "soft" ? " · soft skill" : "") +
+        '<button type="button" data-add-kw="' + escapeHtml(k.term) + '" aria-label="Add ' + escapeHtml(k.term) + ' to my skills" title="Add to my skills">+</button></span>';
+    }).join("") : '<span class="hint">Nothing missing — every job keyword is already on your resume 🎉</span>';
+    $("matchedKw").innerHTML = r.matchedKeywords.map(function (k) {
+      return '<span class="kw-chip matched">✓ ' + escapeHtml(k.term) + "</span>";
+    }).join("");
+    $("missingKw").querySelectorAll("[data-add-kw]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var kw = btn.dataset.addKw;
+        var current = $("skills").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        if (current.map(function (s) { return s.toLowerCase(); }).indexOf(kw.toLowerCase()) === -1) {
+          current.push(kw.replace(/\b\w/g, function (c) { return c.toUpperCase(); }));
+          $("skills").value = current.join(", ");
+          update();
+        }
+        btn.closest(".kw-chip").classList.add("matched");
+        btn.remove();
+        feedback("Added to your skills ✓ — now prove it in a bullet too");
+      });
+    });
     $("scoreResults").hidden = false;
+    /* animate dial + bars + count */
+    var dial = $("dialFg"), circumference = 377;
+    dial.style.strokeDashoffset = circumference;
+    requestAnimationFrame(function () {
+      dial.style.strokeDashoffset = circumference * (1 - r.total / 100);
+      document.querySelectorAll("#scoreRows .score-bar i").forEach(function (bar) {
+        bar.style.width = bar.dataset.w + "%";
+      });
+    });
+    var numEl = $("scoreNum"), start = null;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / 900);
+      numEl.textContent = Math.round(r.total * p);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
     $("scoreResults").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   $("scoreBtn").addEventListener("click", runScore);
   $("scoreBuiltBtn").addEventListener("click", function () {
-    $("scoreText").value = resumeToText(collect());
+    var d = collect();
+    if (!hasContent(d)) {
+      var err = $("scoreError");
+      err.textContent = "Your builder resume is still empty — load the sample, import your resume, or fill a few fields first.";
+      err.hidden = false;
+      $("builderPanel").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    $("scoreText").value = resumeToText(d);
     runScore();
   });
+
+  /* ---------- Init: restore v2 draft, migrate v1, else blank ---------- */
+  var restored = null;
+  try { restored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
+  if (!restored) {
+    try {
+      var old = JSON.parse(localStorage.getItem(OLD_KEY) || "null");
+      if (old && (old.fullName || old.summary)) restored = old;
+    } catch (e) {}
+  }
+  loadData(restored || { experience: [{}], projects: [{}], education: [{}] });
+  if (restored && hasContent(collect()))
+    $("saveState").textContent = "✓ Draft restored from this browser";
 }
 </script>
 </body>
