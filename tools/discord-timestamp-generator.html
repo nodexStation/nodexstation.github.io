@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Timestamp Generator — Copy &lt;t:UNIX:F&gt; Codes Free | NodeX</title>
+<meta name="description" content="Free Discord timestamp generator: pick a date, time and timezone, then copy any format code — short time, full date or relative countdown. Every member sees it in their own timezone.">
+<link rel="canonical" href="https://nodexstation.github.io/tools/discord-timestamp-generator.html">
+<meta name="theme-color" content="#100904">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nodexstation.github.io/tools/discord-timestamp-generator.html">
+<meta property="og:title" content="Discord Timestamp Generator — Copy Timestamp Codes Free">
+<meta property="og:description" content="Pick a date, time and timezone and copy any Discord timestamp format. Every member sees the event in their own timezone.">
+<meta property="og:site_name" content="NodeX Station">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do Discord timestamps work?","acceptedAnswer":{"@type":"Answer","text":"A Discord timestamp is a short code like <t:1735689600:F> that you paste into any message. Discord replaces it with the date and time in each reader's own timezone and language, so an event announced once reads correctly for members in every country."}},
+{"@type":"Question","name":"Which Discord timestamp format should I use for events?","acceptedAnswer":{"@type":"Answer","text":"Use F (full date and time) for the exact start, plus R (relative) so members see a live countdown like 'in 3 days'. The event announcement combo on this page copies both together in one line."}},
+{"@type":"Question","name":"What does the R format do?","acceptedAnswer":{"@type":"Answer","text":"The R format shows relative time — 'in 2 hours', 'in 3 days' or '5 minutes ago' — and Discord keeps it updated as time passes. It is the best format for deadlines, giveaways and event countdowns."}},
+{"@type":"Question","name":"Do Discord timestamps work in embeds and bot messages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Timestamp codes work in normal messages, embeds, announcement channels and bot messages. Paste the code exactly as copied, with no spaces inside the angle brackets."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="../index.html" aria-label="NodeX Station — home"><img src="../favicon.svg" alt="" width="34" height="34" aria-hidden="true"><span>NodeX <strong>Station</strong></span></a>
+<nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../blog/index.html">Blog</a><a href="index.html">Tools</a><a href="mailto:nodexstation@gmail.com">Contact</a></nav>
+</div></header>
+
+<main class="tools-main"><div class="container">
+<p class="meta"><a href="index.html">Free tools</a> · For Discord server owners</p>
+<h1>Discord Timestamp Generator</h1>
+<p class="lead">Pick the date, time and timezone of your event, then copy the timestamp code and paste it into Discord. Every member sees the start time in their own timezone — no more “wait, is that 8pm your time or mine?”</p>
+<p class="privacy-note">Free, no signup — runs entirely in your browser</p>
+
+<!-- adsterra:728x90 -->
+<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
+<script>
+  atOptions = {
+    'key' : 'cf922e502436c84c9008061857750944',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/cf922e502436c84c9008061857750944"></script>
+</div>
+<!-- /adsterra:728x90 -->
+
+<section class="tool-panel" aria-label="Discord timestamp generator tool">
+<div class="field-row cols-3">
+<div>
+<label for="dateInput">Date</label>
+<input type="date" id="dateInput">
+</div>
+<div>
+<label for="timeInput">Time</label>
+<input type="time" id="timeInput">
+</div>
+<div>
+<label for="tzInput">Timezone (event’s timezone)</label>
+<select id="tzInput"></select>
+</div>
+</div>
+<p class="hint" id="epochHint"></p>
+<p class="error-msg" id="timeError" hidden></p>
+
+<div class="btn-row">
+<button type="button" class="btn btn-ghost" id="nowBtn">Use current time</button>
+<button type="button" class="btn btn-accent" id="copyComboBtn">Copy event announcement (date + countdown)</button>
+<span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+</div>
+
+<div class="format-list" id="formatList" aria-live="polite"></div>
+</section>
+
+<h2>How to use Discord timestamps</h2>
+<ol>
+<li><strong>Set the event’s date and time</strong> in the timezone the event is planned in — your timezone, or the streamer’s. The generator converts it to the exact Unix time Discord needs.</li>
+<li><strong>Copy a format.</strong> For announcements, the combo button copies the full date plus a live relative countdown in one line. For a schedule list, short time (t) or short date (d) keeps things tidy.</li>
+<li><strong>Paste it into Discord</strong> — a message, announcement channel, embed or bot post. Discord renders it in each reader’s own timezone automatically. The preview on this page shows how it will look to you.</li>
+</ol>
+
+<h2>Which format for which job</h2>
+<ul>
+<li><strong>F — full date and time:</strong> the safest choice for event starts, stream schedules and deadlines. Nobody can misread it.</li>
+<li><strong>R — relative:</strong> “in 3 days”, “in 2 hours”, updated live by Discord. Perfect next to F, and for giveaway endings.</li>
+<li><strong>t / T — short / long time:</strong> daily schedules and recurring sessions where the date is already known.</li>
+<li><strong>d / D — short / long date:</strong> birthdays, server anniversaries, release dates.</li>
+<li><strong>f — date and time, short:</strong> a compact middle ground for pinned posts and rules channels.</li>
+</ul>
+<p>Running a growing server takes more than timestamps. Our guide to a <a href="../blog/discord-bot-moderation-tickets.html">Discord bot for moderation, tickets and leveling</a> covers the three jobs that stop a busy server turning into housekeeping at 2am.</p>
+
+<!-- adsterra:300x250 -->
+<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
+<script>
+  atOptions = {
+    'key' : '2edb6bbff5fc6a2f04e861a8bd7adecd',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/2edb6bbff5fc6a2f04e861a8bd7adecd"></script>
+</div>
+<!-- /adsterra:300x250 -->
+
+<div class="cta-box">
+<h2>Moderation, tickets and leveling — in one bot</h2>
+<p>The Discord Bot Starter is a complete Discord bot in Node.js (discord.js v14): moderation commands with a log, a private ticket system for member support, and leveling that rewards real activity. Built full, not a demo — you configure it for your server instead of writing the plumbing from scratch. $39.</p>
+<p><a class="btn btn-accent" href="https://nodex5.gumroad.com/l/discord-bot-starter">Get the Discord Bot Starter →</a></p>
+<p>Want it custom-built for your community instead? Email <a href="mailto:nodexstation@gmail.com">nodexstation@gmail.com</a>.</p>
+</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How do Discord timestamps work?</summary><p>A Discord timestamp is a short code like <code>&lt;t:1735689600:F&gt;</code> that you paste into any message. Discord replaces it with the date and time in each reader’s own timezone and language, so an event announced once reads correctly for members in every country.</p></details>
+<details><summary>Which format should I use for events?</summary><p>Use <strong>F</strong> (full date and time) for the exact start, plus <strong>R</strong> (relative) so members see a live countdown like “in 3 days”. The event announcement button above copies both together in one line.</p></details>
+<details><summary>What does the R format do?</summary><p>The R format shows relative time — “in 2 hours”, “in 3 days” or “5 minutes ago” — and Discord keeps it updated as time passes. It is the best format for deadlines, giveaways and event countdowns.</p></details>
+<details><summary>Do timestamps work in embeds and bot messages?</summary><p>Yes. Timestamp codes work in normal messages, embeds, announcement channels and bot messages. Paste the code exactly as copied, with no spaces inside the angle brackets.</p></details>
+</div>
+
+<p class="back"><a href="index.html">← All free tools</a></p>
+</div></main>
+
+<footer class="tools-footer"><div class="container">
+<p>© 2026 NodeX Station · Khulna, Bangladesh · Working worldwide</p>
+<nav aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../blog/index.html">Blog</a><a href="index.html">Free tools</a><a href="mailto:nodexstation@gmail.com">Email</a></nav>
+</div></footer>
+
+<!-- adsterra:socialbar -->
+<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
+<script data-cfasync="false" src="https://bauval.org/14/157284458b40cbce32599e404352006d"></script>
+</div>
+<!-- /adsterra:socialbar -->
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the local QA checks) */
+var FORMATS = [
+  { code: "t", name: "Short time" },
+  { code: "T", name: "Long time" },
+  { code: "d", name: "Short date" },
+  { code: "D", name: "Long date" },
+  { code: "f", name: "Short date & time" },
+  { code: "F", name: "Full date & time" },
+  { code: "R", name: "Relative (countdown)" }
+];
+function timestampCode(epochSeconds, format) {
+  return "<t:" + Math.floor(epochSeconds) + ":" + format + ">";
+}
+function comboCode(epochSeconds) {
+  return timestampCode(epochSeconds, "F") + " (" + timestampCode(epochSeconds, "R") + ")";
+}
+/* Convert a wall-clock date/time in an IANA timezone to epoch seconds.
+   Iterates the UTC offset twice so DST boundaries settle correctly. */
+function zonedTimeToEpoch(dateStr, timeStr, timeZone) {
+  var dp = dateStr.split("-").map(Number);
+  var tp = timeStr.split(":").map(Number);
+  if (dp.length !== 3 || tp.length < 2 || dp.some(isNaN) || tp.some(isNaN)) return null;
+  var guess = Date.UTC(dp[0], dp[1] - 1, dp[2], tp[0], tp[1], tp[2] || 0);
+  for (var i = 0; i < 3; i++) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: timeZone, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).formatToParts(new Date(guess));
+    var p = {};
+    parts.forEach(function (x) { p[x.type] = Number(x.value); });
+    var asUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second);
+    var diff = Date.UTC(dp[0], dp[1] - 1, dp[2], tp[0], tp[1], tp[2] || 0) - asUTC;
+    if (diff === 0) break;
+    guess += diff;
+  }
+  return Math.floor(guess / 1000);
+}
+function previewFor(epochSeconds, format) {
+  var d = new Date(epochSeconds * 1000);
+  var opts = {
+    t: { hour: "numeric", minute: "2-digit" },
+    T: { hour: "numeric", minute: "2-digit", second: "2-digit" },
+    d: { day: "2-digit", month: "2-digit", year: "numeric" },
+    D: { day: "numeric", month: "long", year: "numeric" },
+    f: { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" },
+    F: { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" }
+  }[format];
+  if (format === "R") {
+    var diff = epochSeconds - Math.floor(Date.now() / 1000);
+    var abs = Math.abs(diff);
+    var units = [[31536000, "year"], [2592000, "month"], [604800, "week"], [86400, "day"], [3600, "hour"], [60, "minute"], [1, "second"]];
+    for (var i = 0; i < units.length; i++) {
+      if (abs >= units[i][0]) {
+        var n = Math.round(abs / units[i][0]);
+        var label = n + " " + units[i][1] + (n === 1 ? "" : "s");
+        return diff >= 0 ? "in " + label : label + " ago";
+      }
+    }
+    return "now";
+  }
+  return new Intl.DateTimeFormat(undefined, opts).format(d);
+}
+
+if (typeof document !== "undefined") {
+  var dateEl = document.getElementById("dateInput");
+  var timeEl = document.getElementById("timeInput");
+  var tzEl = document.getElementById("tzInput");
+  var listEl = document.getElementById("formatList");
+  var errEl = document.getElementById("timeError");
+  var hintEl = document.getElementById("epochHint");
+  var feedbackEl = document.getElementById("copyFeedback");
+  var currentEpoch = null;
+
+  var zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf("timeZone") : ["UTC"]);
+  var localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  if (zones.indexOf(localZone) === -1) zones.unshift(localZone);
+  zones.forEach(function (z) {
+    var o = document.createElement("option");
+    o.value = z; o.textContent = z.replace(/_/g, " ");
+    if (z === localZone) o.selected = true;
+    tzEl.appendChild(o);
+  });
+  if (!tzEl.value) tzEl.value = "UTC";
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function setToNow() {
+    var now = new Date();
+    dateEl.value = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    timeEl.value = pad(now.getHours()) + ":" + pad(now.getMinutes());
+    tzEl.value = localZone;
+    update();
+  }
+  function flash(text) {
+    feedbackEl.textContent = text;
+    setTimeout(function () { feedbackEl.textContent = ""; }, 2600);
+  }
+  function copyText(text, doneMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); flash(doneMsg); }
+      catch (e) { flash("Copy failed — select the code and copy manually."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(doneMsg); }, fallback);
+    } else fallback();
+  }
+  function update() {
+    if (!dateEl.value || !timeEl.value) {
+      errEl.textContent = "Pick a date and time to generate the codes.";
+      errEl.hidden = false; listEl.innerHTML = ""; hintEl.textContent = "";
+      currentEpoch = null; return;
+    }
+    var epoch = zonedTimeToEpoch(dateEl.value, timeEl.value, tzEl.value);
+    if (epoch === null || isNaN(epoch)) {
+      errEl.textContent = "That date/time could not be read — check it and try again.";
+      errEl.hidden = false; listEl.innerHTML = ""; currentEpoch = null; return;
+    }
+    errEl.hidden = true;
+    currentEpoch = epoch;
+    hintEl.textContent = "Unix time: " + epoch + " · Preview below is in your timezone (" + localZone.replace(/_/g, " ") + "), exactly as Discord will show it to you.";
+    listEl.innerHTML = "";
+    FORMATS.forEach(function (f) {
+      var code = timestampCode(epoch, f.code);
+      var row = document.createElement("div");
+      row.className = "format-row";
+      var left = document.createElement("div");
+      var name = document.createElement("div");
+      name.className = "fmt-name";
+      name.textContent = f.name + "  ·  :" + f.code;
+      var prev = document.createElement("div");
+      prev.className = "fmt-preview";
+      prev.textContent = previewFor(epoch, f.code);
+      var codeEl = document.createElement("code");
+      codeEl.textContent = code;
+      left.appendChild(name); left.appendChild(prev); left.appendChild(codeEl);
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "btn btn-ghost";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy " + f.name + " timestamp code");
+      btn.addEventListener("click", function () { copyText(code, f.name + " code copied ✓"); });
+      row.appendChild(left); row.appendChild(btn);
+      listEl.appendChild(row);
+    });
+  }
+  [dateEl, timeEl, tzEl].forEach(function (el) {
+    el.addEventListener("input", update);
+    el.addEventListener("change", update);
+  });
+  document.getElementById("nowBtn").addEventListener("click", setToNow);
+  document.getElementById("copyComboBtn").addEventListener("click", function () {
+    if (currentEpoch === null) { flash("Pick a date and time first."); return; }
+    copyText(comboCode(currentEpoch), "Announcement copied ✓");
+  });
+  /* Default: tomorrow at 20:00 local — a typical event slot */
+  var dflt = new Date(Date.now() + 24 * 3600 * 1000);
+  dateEl.value = dflt.getFullYear() + "-" + pad(dflt.getMonth() + 1) + "-" + pad(dflt.getDate());
+  timeEl.value = "20:00";
+  update();
+}
+</script>
+</body>
+</html>

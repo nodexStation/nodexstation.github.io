@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Link Generator — Free wa.me Click-to-Chat Link Maker | NodeX</title>
+<meta name="description" content="Free WhatsApp link generator: create a wa.me click-to-chat link with a pre-filled message in Bangla or English. Bangladesh +880 by default. Copy the link or HTML button code — no signup.">
+<link rel="canonical" href="https://nodexstation.github.io/tools/whatsapp-link-generator.html">
+<meta name="theme-color" content="#100904">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nodexstation.github.io/tools/whatsapp-link-generator.html">
+<meta property="og:title" content="WhatsApp Link Generator — Free wa.me Click-to-Chat Link Maker">
+<meta property="og:description" content="Make a WhatsApp click-to-chat link with a pre-filled Bangla or English message. Bangladesh +880 by default, copy link or HTML button code, no signup.">
+<meta property="og:site_name" content="NodeX Station">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I create a WhatsApp link for my business?","acceptedAnswer":{"@type":"Answer","text":"Enter your WhatsApp number with its country code, add an optional pre-filled message, and copy the generated wa.me link. Paste it into your Facebook page, Instagram bio, Google profile or website — anyone who taps it opens a chat with you, message already typed."}},
+{"@type":"Question","name":"What is the correct WhatsApp number format for Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"Use the full international format without plus sign, spaces or the leading zero: 880 followed by your 10-digit number, for example 8801XXXXXXXXX. This generator cleans 01..., +880... and spaced numbers into that format automatically."}},
+{"@type":"Question","name":"Does the customer need to save my number first?","acceptedAnswer":{"@type":"Answer","text":"No. A wa.me click-to-chat link opens a conversation with your number directly, even if the customer has never saved it in their contacts. They only need WhatsApp installed."}},
+{"@type":"Question","name":"Can I put a WhatsApp button on my website?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Copy HTML button code option and paste the snippet into your page where you want the button. It is a plain link styled inline, so it works on WordPress, Blogger, Shopify and hand-built sites without any plugin."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="../index.html" aria-label="NodeX Station — home"><img src="../favicon.svg" alt="" width="34" height="34" aria-hidden="true"><span>NodeX <strong>Station</strong></span></a>
+<nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../blog/index.html">Blog</a><a href="index.html">Tools</a><a href="mailto:nodexstation@gmail.com">Contact</a></nav>
+</div></header>
+
+<main class="tools-main"><div class="container">
+<p class="meta"><a href="index.html">Free tools</a> · For shops, salons &amp; clinics</p>
+<h1>WhatsApp Link Generator</h1>
+<p class="lead">Create a wa.me click-to-chat link with a pre-filled message, ready for your Facebook page, Instagram bio or website button. Bangladesh +880 is set by default, with Bangla and English message templates for price enquiries, orders and appointments.</p>
+<p class="privacy-note">Free, no signup — your number stays in your browser</p>
+
+<!-- adsterra:728x90 -->
+<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
+<script>
+  atOptions = {
+    'key' : 'cf922e502436c84c9008061857750944',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/cf922e502436c84c9008061857750944"></script>
+</div>
+<!-- /adsterra:728x90 -->
+
+<section class="tool-panel" aria-label="WhatsApp link generator tool">
+<div class="field-row cols-2">
+<div>
+<label for="countryCode">Country</label>
+<select id="countryCode">
+<option value="880" selected>Bangladesh (+880)</option>
+<option value="91">India (+91)</option>
+<option value="92">Pakistan (+92)</option>
+<option value="94">Sri Lanka (+94)</option>
+<option value="977">Nepal (+977)</option>
+<option value="60">Malaysia (+60)</option>
+<option value="65">Singapore (+65)</option>
+<option value="971">UAE (+971)</option>
+<option value="966">Saudi Arabia (+966)</option>
+<option value="974">Qatar (+974)</option>
+<option value="965">Kuwait (+965)</option>
+<option value="44">United Kingdom (+44)</option>
+<option value="1">USA / Canada (+1)</option>
+<option value="61">Australia (+61)</option>
+<option value="49">Germany (+49)</option>
+<option value="33">France (+33)</option>
+<option value="39">Italy (+39)</option>
+<option value="34">Spain (+34)</option>
+<option value="81">Japan (+81)</option>
+<option value="82">South Korea (+82)</option>
+<option value="86">China (+86)</option>
+<option value="62">Indonesia (+62)</option>
+<option value="63">Philippines (+63)</option>
+<option value="234">Nigeria (+234)</option>
+<option value="27">South Africa (+27)</option>
+<option value="55">Brazil (+55)</option>
+<option value="52">Mexico (+52)</option>
+<option value="90">Turkey (+90)</option>
+<option value="7">Russia / Kazakhstan (+7)</option>
+</select>
+</div>
+<div>
+<label for="phoneNumber">WhatsApp number</label>
+<input type="tel" id="phoneNumber" inputmode="tel" autocomplete="tel" placeholder="01XXX-XXXXXX" value="">
+<p class="hint">Type it the way you normally write it — 01…, +880… or with spaces. We clean it up.</p>
+</div>
+</div>
+<p class="error-msg" id="phoneError" hidden></p>
+
+<label>Pre-filled message templates</label>
+<div class="template-row" role="group" aria-label="Message templates">
+<button type="button" class="chip" data-template="price-bn" aria-pressed="false">দাম জানতে চাই (price)</button>
+<button type="button" class="chip" data-template="order-bn" aria-pressed="false">অর্ডার করতে চাই (order)</button>
+<button type="button" class="chip" data-template="appointment-bn" aria-pressed="false">অ্যাপয়েন্টমেন্ট (appointment)</button>
+<button type="button" class="chip" data-template="price-en" aria-pressed="false">Price enquiry (EN)</button>
+<button type="button" class="chip" data-template="order-en" aria-pressed="false">Place an order (EN)</button>
+<button type="button" class="chip" data-template="appointment-en" aria-pressed="false">Book appointment (EN)</button>
+<button type="button" class="chip" data-template="none" aria-pressed="false">No message</button>
+</div>
+
+<label for="messageText">Pre-filled message (optional, edit freely)</label>
+<textarea id="messageText" placeholder="আসসালামু আলাইকুম! এই পণ্যটির দাম জানতে চাই।"></textarea>
+<p class="hint">This text appears already typed in the customer’s chat box. They just press send.</p>
+
+<div class="output-box">
+<p class="output-label">Your WhatsApp link</p>
+<code id="linkOutput">Enter your number above to generate the link.</code>
+</div>
+<div class="btn-row">
+<button type="button" class="btn btn-accent" id="copyLinkBtn">Copy link</button>
+<button type="button" class="btn btn-ghost" id="copyHtmlBtn">Copy HTML button code</button>
+<a class="btn btn-ghost" id="testLinkBtn" href="#" target="_blank" rel="noopener">Test link ↗</a>
+<span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+</div>
+</section>
+
+<h2>How to use your WhatsApp link</h2>
+<ol>
+<li><strong>Pick your country and type your number.</strong> Bangladesh (+880) is selected by default. Write the number however you normally do — the generator removes spaces, dashes, the plus sign and the leading zero, and builds the correct international format WhatsApp expects.</li>
+<li><strong>Choose a message template, then edit it.</strong> A price-enquiry, order or appointment message in Bangla or English saves your customer typing — and tells you exactly what they want the moment the chat opens. Change any word; add your shop name or product.</li>
+<li><strong>Copy the link and paste it everywhere customers find you:</strong> your Facebook page’s message button or posts, Instagram bio, Google Business Profile, packaging, and your website. Website owners can use the HTML button code instead for a proper “Chat on WhatsApp” button.</li>
+<li><strong>Test it once</strong> with the Test link button, ideally from a phone that is not your own, so you see exactly what a customer sees.</li>
+</ol>
+
+<h2>Why a click-to-chat link beats posting your number</h2>
+<p>A plain phone number in a post makes the customer copy it, save it as a contact, open WhatsApp and type the first message themselves — four chances to give up. A wa.me link is one tap, and the pre-filled message means the conversation starts with context: not “hi”, but “I want to order this”. For a shop, salon or clinic taking orders and bookings through chat, that difference is real enquiries you would otherwise never receive.</p>
+<p>One honest limit: the link starts the conversation, but someone still has to answer it. If messages arrive faster than you can reply — evenings, Fridays, during a sale — read our guide to an <a href="../blog/ai-chatbot-small-business.html">AI chatbot for small business</a>, which answers the same ten questions at 2am and captures the lead when a customer is ready to buy.</p>
+
+<!-- adsterra:300x250 -->
+<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
+<script>
+  atOptions = {
+    'key' : '2edb6bbff5fc6a2f04e861a8bd7adecd',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/2edb6bbff5fc6a2f04e861a8bd7adecd"></script>
+</div>
+<!-- /adsterra:300x250 -->
+
+<div class="cta-box">
+<h2>Answering every message yourself?</h2>
+<p>The link brings customers to your chat. The <a href="../ai-receptionist/index.html">NodeX AI Receptionist</a> answers them — a 24/7 chat receptionist for your business that replies to price, timing and booking questions from your own business information, and hands you the serious enquiries. Built by NodeX Station in Khulna, working worldwide.</p>
+<p><a class="btn btn-accent" href="../ai-receptionist/index.html">See the AI Receptionist →</a></p>
+<p>Prefer to build your own? The AI Chatbot Starter is $39 on Gumroad — <a href="https://nodex5.gumroad.com/l/mern-ai-chatbot">get it here</a>.</p>
+</div>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How do I create a WhatsApp link for my business?</summary><p>Enter your WhatsApp number with its country code, add an optional pre-filled message, and copy the generated wa.me link. Paste it into your Facebook page, Instagram bio, Google profile or website — anyone who taps it opens a chat with you, message already typed.</p></details>
+<details><summary>What is the correct WhatsApp number format for Bangladesh?</summary><p>Use the full international format without plus sign, spaces or the leading zero: 880 followed by your 10-digit number, for example 8801XXXXXXXXX. This generator cleans 01…, +880… and spaced numbers into that format automatically.</p></details>
+<details><summary>Does the customer need to save my number first?</summary><p>No. A wa.me click-to-chat link opens a conversation with your number directly, even if the customer has never saved it in their contacts. They only need WhatsApp installed.</p></details>
+<details><summary>Can I put a WhatsApp button on my website?</summary><p>Yes. Use the “Copy HTML button code” option and paste the snippet into your page where you want the button. It is a plain link styled inline, so it works on WordPress, Blogger, Shopify and hand-built sites without any plugin.</p></details>
+</div>
+
+<p class="back"><a href="index.html">← All free tools</a></p>
+</div></main>
+
+<footer class="tools-footer"><div class="container">
+<p>© 2026 NodeX Station · Khulna, Bangladesh · Working worldwide</p>
+<nav aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../blog/index.html">Blog</a><a href="index.html">Free tools</a><a href="mailto:nodexstation@gmail.com">Email</a></nav>
+</div></footer>
+
+<!-- adsterra:socialbar -->
+<div class="adsterra-slot" style="text-align:center;margin:24px auto;max-width:100%;overflow:hidden;">
+<script data-cfasync="false" src="https://bauval.org/14/157284458b40cbce32599e404352006d"></script>
+</div>
+<!-- /adsterra:socialbar -->
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the local QA checks) */
+function cleanNumber(raw, countryCode) {
+  var digits = String(raw || "").replace(/\D/g, "");
+  if (!digits) return { ok: false, error: "Enter your WhatsApp number first." };
+  if (digits.indexOf("00") === 0) digits = digits.slice(2);
+  if (digits.indexOf(countryCode) === 0 && digits.length > countryCode.length + 6) {
+    /* already full international format */
+  } else {
+    digits = digits.replace(/^0+/, "");
+    digits = countryCode + digits;
+  }
+  if (digits.length < 8 || digits.length > 15) {
+    return { ok: false, error: "That number looks too " + (digits.length < 8 ? "short" : "long") + " — check it and try again." };
+  }
+  if (countryCode === "880" && !/^8801[3-9]\d{8}$/.test(digits)) {
+    return { ok: false, error: "Bangladeshi mobile numbers are 01 followed by 9 digits (e.g. 01712-345678). Check the number." };
+  }
+  return { ok: true, digits: digits };
+}
+function buildWaLink(digits, message) {
+  var link = "https://wa.me/" + digits;
+  var msg = String(message || "").trim();
+  if (msg) link += "?text=" + encodeURIComponent(msg);
+  return link;
+}
+function buildButtonHtml(link) {
+  return '<a href="' + link + '" target="_blank" rel="noopener" ' +
+    'style="display:inline-block;background:#25D366;color:#fff;font-family:Arial,sans-serif;' +
+    'font-weight:bold;padding:12px 22px;border-radius:999px;text-decoration:none;">' +
+    'Chat on WhatsApp</a>';
+}
+var TEMPLATES = {
+  "price-bn": "আসসালামু আলাইকুম! এই পণ্যটির দাম জানতে চাই।",
+  "order-bn": "আসসালামু আলাইকুম! আমি এই পণ্যটি অর্ডার করতে চাই।",
+  "appointment-bn": "আসসালামু আলাইকুম! আমি একটি অ্যাপয়েন্টমেন্ট নিতে চাই। কোন সময় available আছে?",
+  "price-en": "Hello! I would like to know the price of this product.",
+  "order-en": "Hello! I would like to place an order.",
+  "appointment-en": "Hello! I would like to book an appointment. What times are available?",
+  "none": ""
+};
+
+if (typeof document !== "undefined") {
+  var countryEl = document.getElementById("countryCode");
+  var phoneEl = document.getElementById("phoneNumber");
+  var msgEl = document.getElementById("messageText");
+  var outEl = document.getElementById("linkOutput");
+  var errEl = document.getElementById("phoneError");
+  var testEl = document.getElementById("testLinkBtn");
+  var feedbackEl = document.getElementById("copyFeedback");
+  var currentLink = "";
+
+  function update() {
+    var res = cleanNumber(phoneEl.value, countryEl.value);
+    if (!phoneEl.value.trim()) {
+      errEl.hidden = true; currentLink = "";
+      outEl.textContent = "Enter your number above to generate the link.";
+      testEl.href = "#"; return;
+    }
+    if (!res.ok) {
+      errEl.textContent = res.error; errEl.hidden = false; currentLink = "";
+      outEl.textContent = "Fix the number above to generate the link.";
+      testEl.href = "#"; return;
+    }
+    errEl.hidden = true;
+    currentLink = buildWaLink(res.digits, msgEl.value);
+    outEl.textContent = currentLink;
+    testEl.href = currentLink;
+  }
+  function flash(text) {
+    feedbackEl.textContent = text;
+    setTimeout(function () { feedbackEl.textContent = ""; }, 2600);
+  }
+  function copyText(text, doneMsg) {
+    if (!currentLink) { flash("Enter a valid number first."); phoneEl.focus(); return; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); flash(doneMsg); }
+      catch (e) { flash("Copy failed — select the link and copy manually."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(doneMsg); }, fallback);
+    } else fallback();
+  }
+  document.querySelectorAll("[data-template]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-template]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      msgEl.value = TEMPLATES[btn.getAttribute("data-template")] || "";
+      update();
+    });
+  });
+  [countryEl, phoneEl, msgEl].forEach(function (el) {
+    el.addEventListener("input", update);
+    el.addEventListener("change", update);
+  });
+  document.getElementById("copyLinkBtn").addEventListener("click", function () { copyText(currentLink, "Link copied ✓"); });
+  document.getElementById("copyHtmlBtn").addEventListener("click", function () { copyText(buildButtonHtml(currentLink), "Button code copied ✓"); });
+  testEl.addEventListener("click", function (e) {
+    if (!currentLink) { e.preventDefault(); flash("Enter a valid number first."); phoneEl.focus(); }
+  });
+  update();
+}
+</script>
+</body>
+</html>
