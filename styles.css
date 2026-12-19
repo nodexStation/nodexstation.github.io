@@ -23,6 +23,7 @@
   --max:1240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 /* Cinematic film grain — an SVG-noise wash over the whole page at a
@@ -296,6 +297,26 @@ a.price-tag:hover{background:var(--accent);border-color:var(--accent);color:#fff
 .site-footer nav a{color:var(--muted-text);text-decoration:none;padding:6px 0;min-height:36px}
 .site-footer nav a:hover{color:var(--cream)}
 .footer-bottom{border-top:1px solid var(--border);padding:22px 32px 28px;font-size:.92rem;color:var(--muted)}
+
+/* ── Free tools highlight (homepage) ────────────────────────────────── */
+.tools-highlight{padding:110px 0}
+.tools-highlight .section-title em{font-style:normal;color:var(--accent)}
+.tools-highlight .section-lead{margin-bottom:44px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tool-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:30px 28px;display:flex;flex-direction:column;box-shadow:var(--panel-shadow);transition:border-color .25s,transform .25s}
+.tool-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.tool-badge{align-self:flex-start;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:6px 12px;margin-bottom:20px}
+.tool-card h3{font-size:1.42rem;font-weight:700;letter-spacing:-.02em;line-height:1.22;margin-bottom:12px}
+.tool-card p{color:var(--muted-text);margin-bottom:26px}
+.tool-link{margin-top:auto;font-weight:700;color:var(--accent);text-decoration:none;font-size:1.02rem;min-height:44px;display:inline-flex;align-items:center}
+.tool-link:hover{color:#ef5d0a}
+.tools-hub-link{margin-top:34px;font-weight:600}
+.tools-hub-link a{color:var(--cream)}
+@media (max-width:900px){.tools-grid{grid-template-columns:1fr}.tools-highlight{padding:80px 0}}
+
+/* Blog index: make the free-tools card stand out from article cards */
+.blog-card-tools{border-color:rgba(220,80,0,.55);background:linear-gradient(180deg,rgba(220,80,0,.10),rgba(220,80,0,.02)),var(--surface-2)}
+.blog-card-tools .meta{color:#ffb287;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
 
 /* ── Responsive ─────────────────────────────────────────────────────── */
 @media (max-width:1020px){
