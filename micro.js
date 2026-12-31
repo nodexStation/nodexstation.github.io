@@ -142,9 +142,11 @@
   document.body.appendChild(backdrop);
   document.body.appendChild(sheet);
   var lastFocus = null;
+  var savedScrollY = 0;
 
   function openSheet(html) {
     lastFocus = document.activeElement;
+    savedScrollY = window.scrollY;
     sheet.innerHTML = '<div class="mx-grab" aria-hidden="true"></div>' + html +
       '<button type="button" class="mx-sheet-close">Close</button>';
     sheet.hidden = false;
@@ -156,14 +158,17 @@
       });
     });
     sheet.querySelector(".mx-sheet-close").addEventListener("click", closeSheet);
-    sheet.querySelector(".mx-sheet-close").focus();
+    sheet.querySelector(".mx-sheet-close").focus({ preventScroll: true });
   }
   function closeSheet() {
     sheet.classList.remove("mx-open");
     backdrop.classList.remove("mx-open");
     document.body.classList.remove("mx-sheet-open");
     setTimeout(function () { sheet.hidden = true; }, reduced ? 0 : 430);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    /* The recede transform shifts the visual page; pin the scroll back
+       to where the sheet was opened so closing never jumps. */
+    window.scrollTo({ top: savedScrollY, behavior: "instant" });
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   backdrop.addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) {
