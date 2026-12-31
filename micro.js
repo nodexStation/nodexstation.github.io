@@ -169,6 +169,14 @@
        to where the sheet was opened so closing never jumps. */
     window.scrollTo({ top: savedScrollY, behavior: "instant" });
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    /* And once more after the recede transition settles, in case the
+       browser re-anchored during the animation. */
+    var restoreY = savedScrollY;
+    setTimeout(function () {
+      if (Math.abs(window.scrollY - restoreY) > 4) {
+        window.scrollTo({ top: restoreY, behavior: "instant" });
+      }
+    }, reduced ? 0 : 460);
   }
   backdrop.addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) {

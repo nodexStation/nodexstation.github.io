@@ -5,6 +5,7 @@
    6 haptic detents · 7 number roll · 8 stack recede 0.92 ·
    9 hold-to-confirm 1s · 10 button-to-progress + checkmark. */
 [hidden]{display:none!important}
+body{overflow-anchor:none}
 
 /* 1 — skeleton handoff: exact card shape, crossfade 200ms */
 .tool-card{position:relative;overflow:hidden}
