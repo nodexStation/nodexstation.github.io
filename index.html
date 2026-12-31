@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="micro.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -944,7 +945,12 @@
             <textarea id="cf-message" name="message" rows="6" placeholder="Tell us about your business and what you want to build…" required></textarea>
             <p class="field-error" id="err-message" role="alert" hidden>Please write a message of at least 10 characters so we know how to help.</p>
           </div>
-          <button type="submit" class="btn btn-accent btn-block">Send via email</button>
+          <div class="field">
+            <label for="cf-budget">Project budget range: <span class="mx-budget-out" id="cf-budget-out">$1,000 – $2,500</span></label>
+            <input id="cf-budget" name="budget" type="range" min="0" max="4" step="1" value="2" aria-label="Project budget range">
+            <div class="mx-detents" aria-hidden="true"><span>Under $500</span><span>$1k</span><span>$2.5k</span><span>$5k</span><span>$5k+</span></div>
+          </div>
+          <button type="submit" class="btn btn-accent btn-block" id="cf-send">Hold to send via email</button>
           <p class="form-note" id="formNote" role="status" hidden>Opening your email app with your message addressed to nodexstation@gmail.com…</p>
         </form>
       </div>
@@ -986,6 +992,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="animations.js"></script>
+  <script src="micro.js"></script>
   <!-- Adsterra Banner 320x50 (ID 31931709) — site monetization, footer placement -->
   <div style="text-align:center; margin: 24px auto;">
     <script>
