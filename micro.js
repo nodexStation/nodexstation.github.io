@@ -147,6 +147,13 @@
   function openSheet(html) {
     lastFocus = document.activeElement;
     savedScrollY = window.scrollY;
+    /* Recede around the current viewport centre, not the page top —
+       scaling a very tall <main> from its top shifts content by
+       8% of the scroll depth and the browser re-anchors the scroll. */
+    var origin = "50% " + (savedScrollY + window.innerHeight / 2) + "px";
+    document.querySelectorAll("main, .site-footer").forEach(function (el) {
+      el.style.transformOrigin = origin;
+    });
     sheet.innerHTML = '<div class="mx-grab" aria-hidden="true"></div>' + html +
       '<button type="button" class="mx-sheet-close">Close</button>';
     sheet.hidden = false;
